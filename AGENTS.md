@@ -11,11 +11,16 @@ JA Sanborn created [Asterweave](https://github.com/ja-sanborn/asterweave). The p
 Before proposing or performing work, inspect the current repository, applicable GitHub issues and relevant authoritative documentation.
 
 - [README.md](README.md) provides the project overview.
+- [DOC_INDEX.md](DOC_INDEX.md) provides central documentation navigation.
 - [LICENSE](LICENSE) governs licensing.
-- [LANGUAGE_RUNTIME_STANDARDS.md](LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
-- [ISSUE_MANAGEMENT.md](ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done).
+- [AUTHORS.md](AUTHORS.md) acknowledges the original creator and contributors.
+- [NOTICE](NOTICE) records project copyright, attribution and licensing notices.
+- [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
+- [ISSUE_MANAGEMENT.md](docs/development/ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
 
 GitHub Issues are the authoritative backlog. Applicable issues establish approved scope, requirements, acceptance criteria, approved decisions and evidence. Follow current approved requirements and explicit supersession. Treat historical implementation, retired documentation and unapproved proposals as context. Surface missing, ambiguous or conflicting requirements and seek maintainer resolution when necessary.
+
+The central documentation index and directory README files provide navigation and describe approved organizational responsibilities. Consult authoritative documents for substantive governing requirements.
 
 ## Maintainer Authorization
 
@@ -23,9 +28,26 @@ Inspect, research, discuss and propose within read-only scope. Obtain explicit a
 
 A defined batch can authorize routine steps, reporting, decision recording and verification. Stay within its scope and follow repository protections. Acceptance, assignment, priority, disposition or native status confers no implementation authority. Obtain distinct authorization for implementation, PR creation, merge and closure.
 
+## Repository Organization
+
+Place resources according to their primary responsibilities. Consult the applicable directory README before introducing or reorganizing resources.
+
+- [src/](src/README.md) contains first-party product source code and associated implementation resources.
+- [docs/](docs/README.md) contains organized project documentation, subject to justified repository-level exceptions.
+- [tests/](tests/README.md) contains test implementations and supporting verification resources.
+- [samples/](samples/README.md) contains samples, examples and demonstration resources.
+
+Use the [central documentation index](DOC_INDEX.md) and directory README files to locate applicable documentation. Maintain authoritative documents in their approved locations and cross-reference rather than duplicate governing requirements.
+
+Follow the approved directory responsibilities, documentation naming conventions and navigation structure. Obtain maintainer approval for material organizational changes, including changes to principal directory responsibilities, documentation hierarchy and authoritative document locations. Do not introduce premature source, test or sample hierarchies.
+
+Maintain README files in established project-content directories and update affected navigation when significant resources or organizational responsibilities change. Verify affected references and distinguish established organization from implemented capabilities.
+
+Follow the repository's [.gitignore](.gitignore) exclusions. Do not commit credentials, private game content, local saves, generated distributions or other excluded local artifacts. Ignore rules do not constitute a security boundary or authorize technologies and dependencies.
+
 ## Programming Language and Runtime
 
-Follow the authoritative [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md).
+Follow the authoritative [language and runtime standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md).
 
 - Use standard ECMAScript and native ES modules.
 - Use only finalized language features supported by applicable target environments.
@@ -37,7 +59,7 @@ Follow the authoritative [language and runtime standards](LANGUAGE_RUNTIME_STAND
 
 ## Issue Management
 
-Follow [Issue Management](ISSUE_MANAGEMENT.md). Check for duplicates and overlaps. Use approved native classifications, identifiers, labels, canonical content and sizing. Preserve issue identity, history and attribution during triage and in-place promotion. Keep sensitive vulnerability details out of public issues and distinguish investigation from corrective development acceptance.
+Follow [Issue Management](docs/development/ISSUE_MANAGEMENT.md). Check for duplicates and overlaps. Use approved native classifications, identifiers, labels, canonical content and sizing. Preserve issue identity, history and attribution during triage and in-place promotion. Keep sensitive vulnerability details out of public issues and distinguish investigation from corrective development acceptance.
 
 Before activation, verify approved scope, applicable criteria, prerequisite outcomes, development sequence, parent, metadata and predecessor handoffs. After authorized activation, verify native In progress status and confirm the issue and applicable parent appear in the shared Active work view. GitHub can change statuses automatically. Maintainer authorization governs whether work may proceed. Use native sub-issues and direct dependencies. Record prerequisite rationale and external context where needed. Apply priority, dispositions and workflow exceptions under their approved rules. Seek approval before adding planning structures.
 
@@ -51,8 +73,8 @@ Record critical and final approved decisions, supersession and material handoffs
 
 Independently retrieve and verify issue mutations, branch changes, configuration and outcomes. Report significant progress, material blockers, partial failures, checks and actual results in the issue. Link supporting evidence and disclose limitations. Preserve valid changes when a later operation fails and use authorized recovery.
 
-Check acceptance criteria only after verified satisfaction. Apply the [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done) to accepted stories and defects and the [epic closure requirements](ISSUE_MANAGEMENT.md#epic-completion-and-closure) to epics. Verify applicable requirements in the intended target, record final evidence and obtain explicit closure authorization. Independently verify authorized closure. Use closing keywords only within approved closure authority.
+Check acceptance criteria only after verified satisfaction. Apply the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) to accepted stories and defects and the [epic closure requirements](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) to epics. Verify applicable requirements in the intended target, record final evidence and obtain explicit closure authorization. Independently verify authorized closure. Use closing keywords only within approved closure authority.
 
 ## Maintaining These Instructions
 
-When approved standards change, assess effects on these instructions, the Definition of Done, authoritative references and downstream work. Update affected guidance within scope using concise instructions and links. Verify changes and affected references. Keep issue-specific decisions, evidence and handoffs in the applicable GitHub issues.
+When approved standards or repository organization change, assess effects on these instructions, the Definition of Done, authoritative references, central documentation index, affected directory README files and downstream work. Update affected guidance within scope using concise instructions and links. Verify changes and affected references. Keep issue-specific decisions, evidence and handoffs in the applicable GitHub issues.

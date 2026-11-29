@@ -1,0 +1,36 @@
+# Technical Contracts
+
+## Purpose
+
+This directory contains normative technical specifications and contracts defining required Asterweave interfaces, data and behavior.
+
+## Responsibilities
+
+Maintain approved technical contracts applicable to Asterweave, including specifications for:
+
+- Public interfaces and integration boundaries.
+- Data formats and schemas.
+- Runtime behavior and invariants.
+- Persistence and interoperability.
+- Error and diagnostic behavior.
+- Other approved technical obligations.
+
+## Boundaries
+
+Technical contracts define required behavior and obligations rather than merely explain design rationale.
+
+Maintain architectural overviews and implementation designs in their appropriate architecture documentation locations. Maintain significant decision rationale in the architectural decision records.
+
+The authority of a technical contract is determined by its approved scope and subject, not its directory location.
+
+## Contents
+
+No technical contracts are currently present. Contracts will be introduced through subsequent approved architectural and documentation work.
+
+## Related Documentation
+
+- [Central Documentation Index](../../../DOC_INDEX.md)
+- [Architecture](../README.md)
+- [Decision Records](../decisions/README.md)
+- [Requirements](../../requirements/README.md)
+- [Programming Language and Runtime Standards](../../development/LANGUAGE_RUNTIME_STANDARDS.md)

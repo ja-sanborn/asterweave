@@ -35,11 +35,11 @@ GitHub Issues are Asterweave's authoritative development backlog. This standard 
 
 | Source | Authority |
 | --- | --- |
-| [LICENSE](LICENSE) | Licensing |
-| [README.md](README.md) | Project overview |
+| [LICENSE](../../LICENSE) | Licensing |
+| [README.md](../../README.md) | Project overview |
 | [LANGUAGE_RUNTIME_STANDARDS.md](LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability and dependencies |
 | Issue Management | Issue management, lifecycle, workflow and completion |
-| [AGENTS.md](AGENTS.md) | AI contributor instructions and navigation to authoritative references |
+| [AGENTS.md](../../AGENTS.md) | AI contributor instructions and navigation to authoritative references |
 | GitHub Issues | Approved scope, acceptance criteria, decisions and implementation evidence |
 | Native GitHub metadata | Actual issue identity, classification, state, status, closure reason and relationships |
 | GitHub label configuration, forms and chooser settings | Operational implementation of this standard |
@@ -130,11 +130,11 @@ Prefer one cohesive pull request per implementation story. Work without reposito
 
 Use the required descriptive title field in each form. The tables define canonical Markdown body headings and their relative order for both forms and programmatic creation. Required sections must contain meaningful content. Include applicable optional sections and omit irrelevant ones. Material supplemental sections are permitted if they preserve canonical requirements and approved scope.
 
-The four YAML forms may specify their corresponding native issue type where supported. An authorized creator must assign and verify the type if it cannot be set by the form. The forms must not prepopulate titles or assign labels, assignees, priorities, dispositions, milestones, projects or activation. The [chooser configuration](.github/ISSUE_TEMPLATE/config.yml) disables the ordinary blank option. GitHub may still expose it to maintainers or allow other creation paths. Add contact links only for approved, existing destinations.
+The four YAML forms may specify their corresponding native issue type where supported. An authorized creator must assign and verify the type if it cannot be set by the form. The forms must not prepopulate titles or assign labels, assignees, priorities, dispositions, milestones, projects or activation. The [chooser configuration](../../.github/ISSUE_TEMPLATE/config.yml) disables the ordinary blank option. GitHub may still expose it to maintainers or allow other creation paths. Add contact links only for approved, existing destinations.
 
 ### Epic
 
-Use the [Epic form](.github/ISSUE_TEMPLATE/epic.yml) for authorized development work defining a major objective. Use a descriptive title. Authorized creation is followed by assigning EPIC, native Epic type, accepted disposition, applicable labels and authorized relationships. Priority is optional. Use the native sub-issue inventory and omit separate acceptance criteria and a Definition of Done.
+Use the [Epic form](../../.github/ISSUE_TEMPLATE/epic.yml) for authorized development work defining a major objective. Use a descriptive title. Authorized creation is followed by assigning EPIC, native Epic type, accepted disposition, applicable labels and authorized relationships. Priority is optional. Use the native sub-issue inventory and omit separate acceptance criteria and a Definition of Done.
 
 | Heading | Required | Content |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ Use the [Epic form](.github/ISSUE_TEMPLATE/epic.yml) for authorized development 
 
 ### User Story
 
-Use the [User Story form](.github/ISSUE_TEMPLATE/user_story.yml) for authorized, independently verifiable development work. Prefer an action-oriented title. Use a single multiline User Story section with **As a / I want / So that**. Beneficiaries may be players, authors, developers, maintainers or other meaningful roles.
+Use the [User Story form](../../.github/ISSUE_TEMPLATE/user_story.yml) for authorized, independently verifiable development work. Prefer an action-oriented title. Use a single multiline User Story section with **As a / I want / So that**. Beneficiaries may be players, authors, developers, maintainers or other meaningful roles.
 
 | Heading | Required | Content |
 | --- | --- | --- |
@@ -164,7 +164,7 @@ Acceptance criteria must use Markdown checklists, initially unchecked for new wo
 
 ### Bug Report
 
-Use the [Bug Report form](.github/ISSUE_TEMPLATE/bug_report.yml) to report an actual or suspected defect. Version is a single-line input. Other body fields use textareas. Unknown versions and intermittent problems can be described honestly.
+Use the [Bug Report form](../../.github/ISSUE_TEMPLATE/bug_report.yml) to report an actual or suspected defect. Version is a single-line input. Other body fields use textareas. Unknown versions and intermittent problems can be described honestly.
 
 | Heading | Required | Content |
 | --- | --- | --- |
@@ -181,7 +181,7 @@ Reporters do not need to diagnose the issue, propose fixes or provide formal acc
 
 ### Feature Request
 
-Use the [Feature Request form](.github/ISSUE_TEMPLATE/feature_request.yml) to propose a capability or improvement. Focus on the need, desired outcome and benefit. Contributors may suggest implementation ideas for evaluation.
+Use the [Feature Request form](../../.github/ISSUE_TEMPLATE/feature_request.yml) to propose a capability or improvement. Focus on the need, desired outcome and benefit. Contributors may suggest implementation ideas for evaluation.
 
 | Heading | Required | Content |
 | --- | --- | --- |
@@ -329,7 +329,7 @@ Apply all applicable obligations to accepted User Stories and confirmed and acce
 11. **Limitations and exceptions.** Disclose applicable exceptions and limitations and resolve any requirement or verification failure that prevents completion.
 12. **Final acceptance and closure readiness.** Independently review and evidence final completion requirements before requesting explicit closure authorization.
 
-Apply this standard, the project [license](LICENSE), the [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md), [AI contributor instructions](AGENTS.md) where applicable, and approved issue records. Applicable technical work follows standard ECMAScript and native ESM, finalized features supported by the applicable environments, the approved Node.js 26.x LTS development runtime, engine platform independence, boundary runtime validation, zero third-party engine runtime dependencies, explicit approval of permitted application or development dependencies, and evidence-backed compatibility claims. Use existing approved standards for applicable work.
+Apply this standard, the project [license](../../LICENSE), the [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md), [AI contributor instructions](../../AGENTS.md) where applicable, and approved issue records. Applicable technical work follows standard ECMAScript and native ESM, finalized features supported by the applicable environments, the approved Node.js 26.x LTS development runtime, engine platform independence, boundary runtime validation, zero third-party engine runtime dependencies, explicit approval of permitted application or development dependencies, and evidence-backed compatibility claims. Use existing approved standards for applicable work.
 
 Match verification to the deliverable. Documentation requires content and reference checks. Research may require neither a commit nor a PR. Source, testing, licensing, repository and PR checks apply as relevant. Disclose limitations. Required Failed, Incomplete and Not performed checks prevent successful completion. Use Not applicable only for checks genuinely outside applicable scope. For an exception within maintainer authority, record the approved requirement, rationale, consequences, alternative or conditions, and any required follow-up. Obtain explicit approval and formally reconcile affected standards, scope or criteria where needed. Exceptions cannot waive licensing or obligations outside maintainer authority or substitute for evidence.
 
@@ -397,6 +397,8 @@ Use existing operational evidence where sufficient. Obtain explicit approval for
 
 ISSUE_MANAGEMENT.md is the authoritative living issue management, workflow and completion standard. Native metadata, label configuration, forms and chooser settings must conform. Obtain explicit maintainer approval and record rationale for material changes to classifications, identifiers, labels, content, workflow, completion or other governing requirements.
 
-When approved governing requirements are established or revised, assess effects on authoritative standards, lifecycle, the [Definition of Done](#definition-of-done), [AGENTS.md](AGENTS.md), contributor guidance, forms, configuration, issue metadata, index and references, and downstream work and dependencies. Update only affected artifacts within scope. Use concise agent instructions and authoritative references. A reference may be sufficient for a new standard. Update and independently verify affected links on renaming, relocation or retirement. Reconcile approved supersession and report temporary discrepancies or partial implementation.
+When approved governing requirements or repository organization are established or revised, assess effects on authoritative standards, lifecycle, the [Definition of Done](#definition-of-done), [AGENTS.md](../../AGENTS.md), contributor guidance, forms, configuration, issue metadata, the central documentation index, affected directory README files and references, and downstream work and dependencies. Update only affected artifacts within scope. Use concise agent instructions and authoritative references. A reference may be sufficient for a new standard. Update and independently verify affected links on renaming, relocation or retirement. Reconcile approved supersession and report temporary discrepancies or partial implementation.
 
-Record material handoffs, approved decisions and implementation evidence in the originating issue. Inspect relevant predecessor requirements and handoffs before subsequent work. Any material receiving-scope amendment requires authorization. Maintain the Definition of Done in this document. A central index provides navigation when established. Independently verify documentation and configuration before claiming conformity. Obtain approval before introducing governance tooling or automation.
+The [central documentation index](../../DOC_INDEX.md) provides project-wide navigation. Directory README files describe approved organizational responsibilities and provide local navigation. Maintain affected navigation as significant resources and organizational responsibilities evolve. Preserve subject-specific documentation authority and obtain explicit maintainer approval for material organizational changes.
+
+Record material handoffs, approved decisions and implementation evidence in the originating issue. Inspect relevant predecessor requirements and handoffs before subsequent work. Any material receiving-scope amendment requires authorization. Maintain the Definition of Done in this document. Independently verify documentation and configuration before claiming conformity. Obtain approval before introducing governance tooling or automation.

@@ -1,0 +1,67 @@
+# Documentation Index
+
+This is the central documentation index for the Asterweave Interactive Fiction Engine. It provides navigation to project documentation and relevant repository resources for human and AI contributors.
+
+Governing requirements are maintained in their respective authoritative documents. This index provides navigation and does not establish additional requirements or implementation authorization. [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) are the authoritative project backlog.
+
+## Documentation Organization
+
+See [Documentation](docs/README.md) for the responsibilities and organization of the documentation directory.
+
+| Directory | Purpose |
+| --- | --- |
+| [Development](docs/development/README.md) | Project governance, development standards, engineering processes and infrastructure documentation. |
+| [Requirements](docs/requirements/README.md) | Product vision, scope and requirements. |
+| [Architecture](docs/architecture/README.md) | System architecture and technical design documentation. |
+| [Technical Contracts](docs/architecture/contracts/README.md) | Normative technical specifications and contracts. |
+| [Decision Records](docs/architecture/decisions/README.md) | Enduring architectural and technical decision records. |
+| [Planning](docs/planning/README.md) | Development roadmap and high-level project planning. |
+| [Guides](docs/guides/README.md) | Instructional documentation for applicable audiences. |
+
+Directory organization does not imply that corresponding product documentation or functionality has been implemented. Consult each directory's README for its responsibilities and available documentation.
+
+## Essential Documentation
+
+| Document or Section | Responsibility |
+| --- | --- |
+| [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Authoritative issue management, development lifecycle and completion requirements. |
+| [Issue Classification Model](docs/development/ISSUE_MANAGEMENT.md#issue-classification-model) | Approved issue classifications. |
+| [Identifier and Title Conventions](docs/development/ISSUE_MANAGEMENT.md#identifier-and-title-conventions) | Approved issue identification and naming conventions. |
+| [Label Catalog and Assignment Rules](docs/development/ISSUE_MANAGEMENT.md#label-catalog-and-assignment-rules) | Approved labels and assignment requirements. |
+| [Issue Lifecycle and Native Statuses](docs/development/ISSUE_MANAGEMENT.md#issue-lifecycle-and-native-statuses) | Approved issue lifecycle and native workflow statuses. |
+| [Activation and Backlog Management](docs/development/ISSUE_MANAGEMENT.md#activation-and-backlog-management) | Issue activation and backlog management requirements. |
+| [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Repository-wide completion requirements for applicable development work. |
+| [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
+| [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
+| [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
+
+## Reading Paths
+
+| Audience | Recommended Starting Points |
+| --- | --- |
+| Human contributors | Issue Management, Programming Language and Runtime Standards, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, applicable authoritative documentation, and applicable GitHub issues. |
+| Maintainers | Issue Management, Definition of Done, and applicable issue requirements and verification evidence. |
+
+These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
+
+## Repository Resources
+
+| Resource | Purpose |
+| --- | --- |
+| [Project README](README.md) | Project introduction. |
+| [License](LICENSE) | Governing project licensing terms. |
+| [Authors](AUTHORS.md) | Creator attribution and contributor acknowledgment. |
+| [Notice](NOTICE) | Project attribution and licensing notices. |
+| [Source Code](src/README.md) | Source code organization and responsibilities. |
+| [Tests](tests/README.md) | Test resource organization and responsibilities. |
+| [Samples](samples/README.md) | Samples, examples and demonstration resources. |
+| [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved issue scope, decisions and verification evidence. |
+
+## Maintaining Documentation Navigation
+
+Maintain documentation navigation as approved project requirements, documentation and repository organization evolve.
+
+Update affected directory indexes and central references when documentation is introduced, relocated, renamed or retired. Verify affected links and preserve the authority and substantive requirements of referenced documents.
+
+Follow the applicable [maintenance requirements](docs/development/ISSUE_MANAGEMENT.md#maintenance-and-evolution) and [AI contributor instructions](AGENTS.md).
