@@ -1,0 +1,39 @@
+# Development Documentation
+
+## Purpose
+
+This directory contains documentation governing and supporting the development, verification and maintenance of Asterweave.
+
+## Responsibilities
+
+Maintain approved documentation covering:
+
+- Project governance and issue management.
+- Development and technical standards.
+- Engineering processes and development workflows.
+- Development environment and infrastructure.
+- Verification and maintenance procedures.
+
+## Boundaries
+
+Product requirements belong in `docs/requirements/`. Product architecture, technical contracts and architectural decision records belong in their designated architecture documentation areas.
+
+Repository-level contributor, community and security documents may remain at the repository root where justified.
+
+Maintain substantive governing requirements in their respective authoritative documents rather than duplicating them in this README.
+
+## Contents
+
+| Document | Responsibility |
+| --- | --- |
+| [Issue Management](ISSUE_MANAGEMENT.md) | Authoritative issue taxonomy, lifecycle, development workflow and completion requirements. |
+| [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative programming language, runtime, portability, compatibility and dependency requirements. |
+
+Additional development documentation will be introduced through subsequent approved work.
+
+## Related Documentation
+
+- [Central Documentation Index](../../DOC_INDEX.md)
+- [Documentation](../README.md)
+- [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
+- [AI Contributor Instructions](../../AGENTS.md)

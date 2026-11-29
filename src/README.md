@@ -1,0 +1,36 @@
+# Source Code
+
+## Purpose
+
+This directory contains the first-party product source code for the Asterweave Interactive Fiction Engine and its associated applications.
+
+## Responsibilities
+
+Maintain source code and associated implementation resources for approved Asterweave components, including:
+
+- The interactive fiction engine.
+- Creator.
+- Official host implementations.
+- Other approved first-party product components.
+
+Application-specific markup, styling, configuration and supporting resources may accompany their associated implementations.
+
+## Boundaries
+
+Preserve engine platform independence in accordance with the approved programming language and runtime standards.
+
+Maintain test implementations and test-specific resources in `tests/`, demonstration resources in `samples/`, and project documentation in `docs/`.
+
+Do not introduce unapproved architectural structures, technologies or dependencies.
+
+## Contents
+
+No product source implementation is currently present. Internal source organization will be established through subsequent approved architectural and development work.
+
+## Related Documentation
+
+- [Central Documentation Index](../DOC_INDEX.md)
+- [Programming Language and Runtime Standards](../docs/development/LANGUAGE_RUNTIME_STANDARDS.md)
+- [Architecture](../docs/architecture/README.md)
+- [Tests](../tests/README.md)
+- [AI Contributor Instructions](../AGENTS.md)
