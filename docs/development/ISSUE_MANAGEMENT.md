@@ -37,6 +37,8 @@ GitHub Issues are Asterweave's authoritative development backlog. This standard 
 | --- | --- |
 | [LICENSE](../../LICENSE) | Licensing |
 | [README.md](../../README.md) | Project overview |
+| [CONTRIBUTING.md](../../CONTRIBUTING.md) | Contributor participation, responsibilities, accountability and community communication |
+| [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) | Community conduct, confidential reporting and moderation |
 | [LANGUAGE_RUNTIME_STANDARDS.md](LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability and dependencies |
 | [SECURITY.md](../../SECURITY.md) | Project security policy, vulnerability reporting, coordinated disclosure, information protection and incident response |
 | Issue Management | Issue management, lifecycle, workflow and completion |
@@ -216,6 +218,8 @@ For unevaluated submissions, consider classification, information sufficiency, d
 
 Use `needs information` for missing information and `decision required` for a significant outstanding maintainer decision. Remove these independent exceptions when resolved. Follow the [security policy](../../SECURITY.md) for suspected vulnerabilities, security incidents and sensitive-information handling. Use the designated private reporting mechanism for security concerns and keep sensitive security information out of public requests and reports.
 
+Follow [CONTRIBUTING.md](../../CONTRIBUTING.md) for community submission and communication requirements. Direct ordinary questions, assistance requests and exploratory conversations to the approved community discussion channel. Follow the [Code of Conduct](../../CODE_OF_CONDUCT.md) for conduct concerns. Confidential conduct reports must not enter the public development backlog. Preserve relevant contribution information and follow applicable authorization requirements before converting or materially changing existing issues.
+
 ## Community Submission and Promotion Principles
 
 ### Feature evaluation and promotion
@@ -293,6 +297,8 @@ The issue body records approved requirements, scope and criteria. Use issue comm
 
 Report significant milestones, blockers or partial failures, verification, implementation references, PR creation and checks, merge and resulting state, post-merge verification, final acceptance and suspension or cancellation. Consolidate related events. Include applicable deliverables, branch or configuration, criteria addressed, actual checks and results, evidence, limitations and unresolved deviations. Keep credentials, sensitive vulnerability details and unauthorized private information out of public records.
 
+Record material AI involvement in accordance with [CONTRIBUTING.md](../../CONTRIBUTING.md). Generated statements or summaries do not independently constitute verification evidence. Protect confidential conduct reports and assessment records according to the [Code of Conduct](../../CODE_OF_CONDUCT.md). Development traceability requirements do not authorize publication of confidential conduct information. Record only necessary, appropriately sanitized information when documenting applicable public project actions.
+
 Match evidence to the deliverable. Review documentation and links, independently retrieve native metadata and configuration, verify operational behavior, exercise source and architecture requirements, test defect corrections and regressions, verify compatibility in applicable environments and record research findings and limitations as appropriate. Preserve reproducibility evidence. Distinguish proposed, approved, implemented, verified, merged and completed work.
 
 | Result | Meaning |
@@ -324,13 +330,13 @@ Apply all applicable obligations to accepted User Stories and confirmed and acce
 5. **Quality and verification.** Perform applicable verification successfully with sufficient evidence for the deliverable and scope.
 6. **Documentation and instructions.** Review affected authoritative documentation, references and contributor instructions and update them as required.
 7. **Licensing and attribution.** Preserve applicable licensing requirements, copyright notices and creator and contributor attribution.
-8. **Security and information protection.** Satisfy the applicable [security policy](../../SECURITY.md) and other approved security requirements. Protect credentials, sensitive information and unauthorized private content from introduction or disclosure.
+8. **Security and information protection.** Satisfy the applicable [security policy](../../SECURITY.md) and other approved security requirements. Protect credentials, sensitive information and unauthorized private content from introduction or disclosure. Protect confidential conduct reports and related information in accordance with the [Code of Conduct](../../CODE_OF_CONDUCT.md).
 9. **Repository and configuration integrity.** Verify authorized changes in the intended repository, branch or configuration and preserve unrelated files, settings, protections and work.
-10. **Evidence and traceability.** Record significant progress, approved decisions, applicable implementation references and verification results in the relevant issue.
+10. **Evidence and traceability.** Record significant progress, approved decisions, applicable implementation references and verification results in the relevant issue. Disclose material AI involvement in accordance with [CONTRIBUTING.md](../../CONTRIBUTING.md). Preserve confidential reporting boundaries and exclude sensitive conduct information from public evidence.
 11. **Limitations and exceptions.** Disclose applicable exceptions and limitations and resolve any requirement or verification failure that prevents completion.
 12. **Final acceptance and closure readiness.** Independently review and evidence final completion requirements before requesting explicit closure authorization.
 
-Apply this standard, the project [license](../../LICENSE), the [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md), the [security policy](../../SECURITY.md), [AI contributor instructions](../../AGENTS.md) where applicable, and approved issue records. Applicable technical work follows standard ECMAScript and native ESM, finalized features supported by the applicable environments, the approved Node.js 26.x LTS development runtime, engine platform independence, boundary runtime validation, zero third-party engine runtime dependencies, explicit approval of permitted application or development dependencies, and evidence-backed compatibility claims. Use existing approved standards for applicable work.
+Apply this standard, the project [license](../../LICENSE), [contributor policy](../../CONTRIBUTING.md), [Code of Conduct](../../CODE_OF_CONDUCT.md), [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md), [security policy](../../SECURITY.md), [AI contributor instructions](../../AGENTS.md) where applicable, and approved issue records. Applicable technical work follows standard ECMAScript and native ESM, finalized features supported by the applicable environments, the approved Node.js 26.x LTS development runtime, engine platform independence, boundary runtime validation, zero third-party engine runtime dependencies, explicit approval of permitted application or development dependencies, and evidence-backed compatibility claims. Use existing approved standards for applicable work.
 
 Match verification to the deliverable. Documentation requires content and reference checks. Research may require neither a commit nor a PR. Source, testing, licensing, repository and PR checks apply as relevant. Disclose limitations. Required Failed, Incomplete and Not performed checks prevent successful completion. Use Not applicable only for checks genuinely outside applicable scope. For an exception within maintainer authority, record the approved requirement, rationale, consequences, alternative or conditions, and any required follow-up. Obtain explicit approval and formally reconcile affected standards, scope or criteria where needed. Exceptions cannot waive licensing or obligations outside maintainer authority or substitute for evidence.
 
@@ -398,7 +404,7 @@ Use existing operational evidence where sufficient. Obtain explicit approval for
 
 ISSUE_MANAGEMENT.md is the authoritative living issue management, workflow and completion standard. Native metadata, label configuration, forms and chooser settings must conform. Obtain explicit maintainer approval and record rationale for material changes to classifications, identifiers, labels, content, workflow, completion or other governing requirements.
 
-When approved governing requirements or repository organization are established or revised, assess effects on authoritative standards, lifecycle, the [Definition of Done](#definition-of-done), [AGENTS.md](../../AGENTS.md), contributor guidance, forms, configuration, issue metadata, the central documentation index, affected directory README files and references, and downstream work and dependencies. Update only affected artifacts within scope. Use concise agent instructions and authoritative references. A reference may be sufficient for a new standard. Update and independently verify affected links on renaming, relocation or retirement. Reconcile approved supersession and report temporary discrepancies or partial implementation.
+When approved governing requirements or repository organization are established or revised, assess effects on authoritative standards, lifecycle, the [Definition of Done](#definition-of-done), [AGENTS.md](../../AGENTS.md), [contributor guidance](../../CONTRIBUTING.md), the [community conduct policy](../../CODE_OF_CONDUCT.md), forms, configuration, issue metadata, the central documentation index, affected directory README files and references, and downstream work and dependencies. Update only affected artifacts within scope. Use concise agent instructions and authoritative references. A reference may be sufficient for a new standard. Update and independently verify affected links on renaming, relocation or retirement. Reconcile approved supersession and report temporary discrepancies or partial implementation.
 
 The [central documentation index](../../DOC_INDEX.md) provides project-wide navigation. Directory README files describe approved organizational responsibilities and provide local navigation. Maintain affected navigation as significant resources and organizational responsibilities evolve. Preserve subject-specific documentation authority and obtain explicit maintainer approval for material organizational changes.
 

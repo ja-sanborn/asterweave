@@ -1,1 +1,9 @@
 blank_issues_enabled: false
+
+contact_links:
+  - name: Community Questions and Discussion
+    url: https://github.com/ja-sanborn/asterweave/discussions
+    about: Ask questions, seek community assistance, or discuss ideas.
+  - name: Code of Conduct Concerns
+    url: https://github.com/ja-sanborn/asterweave/blob/main/CODE_OF_CONDUCT.md
+    about: Follow the private conduct reporting procedure.

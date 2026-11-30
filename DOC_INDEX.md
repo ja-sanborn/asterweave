@@ -24,6 +24,8 @@ Directory organization does not imply that corresponding product documentation o
 
 | Document or Section | Responsibility |
 | --- | --- |
+| [Contributor Policy](CONTRIBUTING.md) | Authoritative contributor participation, responsibilities, accountability, licensing practices and community communication. |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Authoritative community conduct, confidential reporting and moderation requirements. |
 | [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Authoritative issue management, development lifecycle and completion requirements. |
 | [Issue Classification Model](docs/development/ISSUE_MANAGEMENT.md#issue-classification-model) | Approved issue classifications. |
 | [Identifier and Title Conventions](docs/development/ISSUE_MANAGEMENT.md#identifier-and-title-conventions) | Approved issue identification and naming conventions. |
@@ -40,9 +42,10 @@ Directory organization does not imply that corresponding product documentation o
 
 | Audience | Recommended Starting Points |
 | --- | --- |
-| Human contributors | Issue Management, Programming Language and Runtime Standards, Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Issue Management, Definition of Done, Security Policy, and applicable issue requirements and verification evidence. |
+| Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
+| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Programming Language and Runtime Standards, Security Policy, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, applicable authoritative documentation, and applicable GitHub issues. |
+| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
 
@@ -58,6 +61,7 @@ These reading paths provide initial guidance. Consult all authoritative document
 | [Tests](tests/README.md) | Test resource organization and responsibilities. |
 | [Samples](samples/README.md) | Samples, examples and demonstration resources. |
 | [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved issue scope, decisions and verification evidence. |
+| [GitHub Discussions](https://github.com/ja-sanborn/asterweave/discussions) | General community questions, assistance, exploratory ideas and project-related conversations. |
 
 ## Maintaining Documentation Navigation
 
