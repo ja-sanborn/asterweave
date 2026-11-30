@@ -35,6 +35,8 @@ Additional development documentation will be introduced through subsequent appro
 
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Documentation](../README.md)
+- [Contributor Policy](../../CONTRIBUTING.md)
+- [Code of Conduct](../../CODE_OF_CONDUCT.md)
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
 - [Security Policy](../../SECURITY.md)
 - [AI Contributor Instructions](../../AGENTS.md)
