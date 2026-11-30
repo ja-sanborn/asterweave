@@ -35,4 +35,5 @@ Consult each directory's README for its responsibilities and available documenta
 - [Central Documentation Index](../DOC_INDEX.md)
 - [Issue Management](development/ISSUE_MANAGEMENT.md)
 - [Programming Language and Runtime Standards](development/LANGUAGE_RUNTIME_STANDARDS.md)
+- [Security Policy](../SECURITY.md)
 - [AI Contributor Instructions](../AGENTS.md)
