@@ -36,4 +36,5 @@ Additional development documentation will be introduced through subsequent appro
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Documentation](../README.md)
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
+- [Security Policy](../../SECURITY.md)
 - [AI Contributor Instructions](../../AGENTS.md)

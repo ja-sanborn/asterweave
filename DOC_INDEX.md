@@ -33,15 +33,16 @@ Directory organization does not imply that corresponding product documentation o
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Repository-wide completion requirements for applicable development work. |
 | [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
+| [Security Policy](SECURITY.md) | Authoritative vulnerability reporting, coordinated disclosure, contributor security, information protection and incident response requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
 
 ## Reading Paths
 
 | Audience | Recommended Starting Points |
 | --- | --- |
-| Human contributors | Issue Management, Programming Language and Runtime Standards, and applicable GitHub issues. |
+| Human contributors | Issue Management, Programming Language and Runtime Standards, Security Policy, and applicable GitHub issues. |
 | AI contributors | AI Contributor Instructions, applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Issue Management, Definition of Done, and applicable issue requirements and verification evidence. |
+| Maintainers | Issue Management, Definition of Done, Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
 

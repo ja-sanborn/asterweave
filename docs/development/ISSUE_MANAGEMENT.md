@@ -38,6 +38,7 @@ GitHub Issues are Asterweave's authoritative development backlog. This standard 
 | [LICENSE](../../LICENSE) | Licensing |
 | [README.md](../../README.md) | Project overview |
 | [LANGUAGE_RUNTIME_STANDARDS.md](LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability and dependencies |
+| [SECURITY.md](../../SECURITY.md) | Project security policy, vulnerability reporting, coordinated disclosure, information protection and incident response |
 | Issue Management | Issue management, lifecycle, workflow and completion |
 | [AGENTS.md](../../AGENTS.md) | AI contributor instructions and navigation to authoritative references |
 | GitHub Issues | Approved scope, acceptance criteria, decisions and implementation evidence |
@@ -213,7 +214,7 @@ Use the approved type and creation path. Approved major objectives enter as Epic
 
 For unevaluated submissions, consider classification, information sufficiency, duplicates among open and closed issues, project alignment, benefit and impact, feasibility, material constraints and dependencies, sensitive information and proposed disposition. A maintainer or authorized contributor may triage. The maintainer approves final disposition. Record material findings and rationale, preserve attribution and link the canonical issue for duplicates. A submission may remain without a disposition until evaluated. Assign priority only to eligible work and obtain separate activation authorization.
 
-Use `needs information` for missing information and `decision required` for a significant outstanding maintainer decision. Remove these independent exceptions when resolved. Follow approved security reporting guidance when available. Escalate sensitive information to the maintainer and keep sensitive vulnerability details out of public requests and reports.
+Use `needs information` for missing information and `decision required` for a significant outstanding maintainer decision. Remove these independent exceptions when resolved. Follow the [security policy](../../SECURITY.md) for suspected vulnerabilities, security incidents and sensitive-information handling. Use the designated private reporting mechanism for security concerns and keep sensitive security information out of public requests and reports.
 
 ## Community Submission and Promotion Principles
 
@@ -323,13 +324,13 @@ Apply all applicable obligations to accepted User Stories and confirmed and acce
 5. **Quality and verification.** Perform applicable verification successfully with sufficient evidence for the deliverable and scope.
 6. **Documentation and instructions.** Review affected authoritative documentation, references and contributor instructions and update them as required.
 7. **Licensing and attribution.** Preserve applicable licensing requirements, copyright notices and creator and contributor attribution.
-8. **Security and information protection.** Satisfy approved applicable security requirements and protect credentials, sensitive information and unauthorized private content from introduction or disclosure.
+8. **Security and information protection.** Satisfy the applicable [security policy](../../SECURITY.md) and other approved security requirements. Protect credentials, sensitive information and unauthorized private content from introduction or disclosure.
 9. **Repository and configuration integrity.** Verify authorized changes in the intended repository, branch or configuration and preserve unrelated files, settings, protections and work.
 10. **Evidence and traceability.** Record significant progress, approved decisions, applicable implementation references and verification results in the relevant issue.
 11. **Limitations and exceptions.** Disclose applicable exceptions and limitations and resolve any requirement or verification failure that prevents completion.
 12. **Final acceptance and closure readiness.** Independently review and evidence final completion requirements before requesting explicit closure authorization.
 
-Apply this standard, the project [license](../../LICENSE), the [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md), [AI contributor instructions](../../AGENTS.md) where applicable, and approved issue records. Applicable technical work follows standard ECMAScript and native ESM, finalized features supported by the applicable environments, the approved Node.js 26.x LTS development runtime, engine platform independence, boundary runtime validation, zero third-party engine runtime dependencies, explicit approval of permitted application or development dependencies, and evidence-backed compatibility claims. Use existing approved standards for applicable work.
+Apply this standard, the project [license](../../LICENSE), the [language and runtime standards](LANGUAGE_RUNTIME_STANDARDS.md), the [security policy](../../SECURITY.md), [AI contributor instructions](../../AGENTS.md) where applicable, and approved issue records. Applicable technical work follows standard ECMAScript and native ESM, finalized features supported by the applicable environments, the approved Node.js 26.x LTS development runtime, engine platform independence, boundary runtime validation, zero third-party engine runtime dependencies, explicit approval of permitted application or development dependencies, and evidence-backed compatibility claims. Use existing approved standards for applicable work.
 
 Match verification to the deliverable. Documentation requires content and reference checks. Research may require neither a commit nor a PR. Source, testing, licensing, repository and PR checks apply as relevant. Disclose limitations. Required Failed, Incomplete and Not performed checks prevent successful completion. Use Not applicable only for checks genuinely outside applicable scope. For an exception within maintainer authority, record the approved requirement, rationale, consequences, alternative or conditions, and any required follow-up. Obtain explicit approval and formally reconcile affected standards, scope or criteria where needed. Exceptions cannot waive licensing or obligations outside maintainer authority or substitute for evidence.
 
