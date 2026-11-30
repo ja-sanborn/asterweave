@@ -28,6 +28,7 @@ Maintain substantive governing requirements in their respective authoritative do
 | --- | --- |
 | [Issue Management](ISSUE_MANAGEMENT.md) | Authoritative issue taxonomy, lifecycle, development workflow and completion requirements. |
 | [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative programming language, runtime, portability, compatibility and dependency requirements. |
+| [Documentation Standards](DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
 
 Additional development documentation will be introduced through subsequent approved work.
 

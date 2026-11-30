@@ -35,6 +35,7 @@ Directory organization does not imply that corresponding product documentation o
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Repository-wide completion requirements for applicable development work. |
 | [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
+| [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
 | [Security Policy](SECURITY.md) | Authoritative vulnerability reporting, coordinated disclosure, contributor security, information protection and incident response requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
 
@@ -43,9 +44,9 @@ Directory organization does not imply that corresponding product documentation o
 | Audience | Recommended Starting Points |
 | --- | --- |
 | Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
-| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Programming Language and Runtime Standards, Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Security Policy, and applicable issue requirements and verification evidence. |
+| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Programming Language and Runtime Standards, Documentation Standards, Security Policy, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Documentation Standards, applicable authoritative documentation, and applicable GitHub issues. |
+| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Documentation Standards, Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
 
@@ -69,4 +70,4 @@ Maintain documentation navigation as approved project requirements, documentatio
 
 Update affected directory indexes and central references when documentation is introduced, relocated, renamed or retired. Verify affected links and preserve the authority and substantive requirements of referenced documents.
 
-Follow the applicable [maintenance requirements](docs/development/ISSUE_MANAGEMENT.md#maintenance-and-evolution) and [AI contributor instructions](AGENTS.md).
+Follow the applicable [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md), [maintenance requirements](docs/development/ISSUE_MANAGEMENT.md#maintenance-and-evolution) and [AI contributor instructions](AGENTS.md).
