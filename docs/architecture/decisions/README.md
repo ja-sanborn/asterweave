@@ -20,7 +20,11 @@ Follow explicit approved supersession and applicable subject-specific documentat
 
 ## Contents
 
-No architectural decision records are currently present. Decision-record conventions and substantive architectural decisions will be established through subsequent approved work.
+No architectural decision records are currently present.
+
+Architectural decision records will be introduced through subsequent approved work in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
+
+As decision records are established, maintain their catalog here using their approved identifiers, descriptive titles, lifecycle statuses and applicable supersession references.
 
 ## Related Documentation
 
@@ -29,3 +33,4 @@ No architectural decision records are currently present. Decision-record convent
 - [Technical Contracts](../contracts/README.md)
 - [Requirements](../../requirements/README.md)
 - [Issue Management](../../development/ISSUE_MANAGEMENT.md)
+- [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md)

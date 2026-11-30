@@ -18,6 +18,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [CONTRIBUTING.md](CONTRIBUTING.md) governs contributor participation, responsibilities, accountability, licensing practices and community communication.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) governs community conduct, confidential conduct reporting and moderation.
 - [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
+- [DOCUMENTATION_STANDARDS.md](docs/development/DOCUMENTATION_STANDARDS.md) governs documentation authority, organization, naming, presentation, technical decision records, references, accountability, review, maintenance and verification.
 - [ISSUE_MANAGEMENT.md](docs/development/ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
 - [SECURITY.md](SECURITY.md) governs vulnerability reporting, coordinated disclosure, contributor security responsibilities, sensitive-information protection and security incident response.
 
@@ -54,7 +55,7 @@ Place resources according to their primary responsibilities. Consult the applica
 
 Use the [central documentation index](DOC_INDEX.md) and directory README files to locate applicable documentation. Maintain authoritative documents in their approved locations and cross-reference rather than duplicate governing requirements.
 
-Follow the approved directory responsibilities, documentation naming conventions and navigation structure. Obtain maintainer approval for material organizational changes, including changes to principal directory responsibilities, documentation hierarchy and authoritative document locations. Do not introduce premature source, test or sample hierarchies.
+Follow the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) and approved directory responsibilities when creating, organizing, identifying, formatting, referencing and maintaining documentation. Obtain maintainer approval for material organizational changes, including changes to principal directory responsibilities, documentation hierarchy and authoritative document locations. Do not introduce premature source, test or sample hierarchies.
 
 Maintain README files in established project-content directories and update affected navigation when significant resources or organizational responsibilities change. Verify affected references and distinguish established organization from implemented capabilities.
 
@@ -98,6 +99,8 @@ Follow the authoritative [security policy](SECURITY.md).
 Inspect repository state, applicable requirements, existing changes and dependencies before making changes. Stay within approved scope, prefer cohesive reviewable work and preserve unrelated files, configuration and work. Surface material assumptions, risks, dependencies and newly discovered requirements. Preserve applicable licensing notices and creator attribution. Obtain maintainer approval before adding new architecture, dependencies, tooling or requirements.
 
 Record critical and final approved decisions, supersession and material handoffs in the relevant issue. Assess impacts and obtain approval before materially amending requirements, criteria or scope. Reconcile approved changes and independently verify them.
+
+Apply the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) to applicable documentation work. Preserve approved substantive requirements and exact approved wording when consolidating decisions. Distinguish routine maintenance from material changes requiring approval. Maintain applicable enduring decision records and affected documentation, and verify actual content, material claims, references and resulting repository state.
 
 ## Verification and Reporting
 
