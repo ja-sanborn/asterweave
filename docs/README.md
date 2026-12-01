@@ -36,6 +36,7 @@ Consult each directory's README for its responsibilities and available documenta
 - [Contributor Policy](../CONTRIBUTING.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Issue Management](development/ISSUE_MANAGEMENT.md)
+- [Git and Pull Request Workflow](development/GIT_WORKFLOW.md)
 - [Programming Language and Runtime Standards](development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Documentation Standards](development/DOCUMENTATION_STANDARDS.md)
 - [Coding Standards](development/CODE_STYLE.md)

@@ -24,6 +24,7 @@ This document is the authoritative reference for project-level contributor parti
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community behavior, conduct reporting and moderation. |
 | [Security Policy](SECURITY.md) | Security reporting, coordinated disclosure and information protection. |
 | [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Issue management, development lifecycle, authorization and completion requirements. |
+| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, contribution review, approval, integration and repository protection requirements. |
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Applicable development completion requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
 | [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
@@ -51,9 +52,11 @@ Follow the authorization, activation, lifecycle and completion requirements esta
 
 Obtain explicit maintainer authorization for activities requiring approval under applicable project policies. Participation, repository access, issue creation, acceptance, assignment, priority, disposition or native issue status do not independently authorize implementation.
 
-Significant requirements and architectural decisions, material changes to approved scope, repository or configuration implementation, pull request creation, merging and issue closure require applicable maintainer authorization.
+Significant requirements and architectural decisions, material changes to approved scope, repository or configuration implementation, pull request creation, contribution approval, merging and issue closure require applicable maintainer authorization.
 
-Approval of a proposal, policy, requirement or design does not independently authorize its implementation. Implementation, pull request creation, merge and closure remain distinct authorization boundaries.
+Approval of a proposal, policy, requirement or design does not independently authorize its implementation. Implementation, pull request creation, revision-specific contribution approval, merge authorization and issue closure remain distinct authorization boundaries.
+
+Follow the applicable authorization and contribution disposition requirements established in the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md).
 
 ### Contributor Autonomy
 
@@ -73,7 +76,11 @@ Human and AI contributors are responsible for following applicable requirements,
 
 Contributors must not represent themselves as maintainers or act on behalf of the project beyond their applicable authority.
 
-Repository permissions and technical capabilities do not constitute project authorization. Do not bypass repository protections or other applicable safeguards.
+Repository permissions and technical capabilities do not constitute project authorization.
+
+Do not circumvent repository protections or other applicable safeguards. Use native administrative or bypass mechanisms only through expressly approved governing procedures or applicable explicitly approved exceptions, in accordance with the authoritative Git and Pull Request Workflow.
+
+The availability of privileged repository capabilities does not independently authorize their use or waive applicable review, verification, approval or integration requirements.
 
 The project may authorize contributors to perform defined responsibilities without transferring final maintainer decision-making authority. No formal contributor membership or additional governance structure is established by this policy.
 
@@ -122,6 +129,14 @@ Perform work within explicitly authorized scope and follow the applicable contri
 
 Discuss proposed changes and obtain applicable authorization before opening pull requests targeting the canonical project. Independently developed changes do not establish an obligation for the project to accept or integrate those changes.
 
+Follow the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) when preparing applicable branches, commits, pull requests and integration changes.
+
+Use the approved [pull request template](.github/pull_request_template.md) for ordinary authorized pull requests. Maintain accurate development associations, actual verification evidence and applicable contribution disclosures.
+
+Authorized contributions may originate from contributor-controlled forks. Repository write access is not required solely to prepare or submit an authorized external contribution.
+
+Participate constructively in applicable contribution review. Resolve ordinary findings within authorized scope and obtain maintainer resolution for material requirements conflicts, scope changes, exceptions or other reserved decisions.
+
 ### Verification and Contribution Completion
 
 Follow the applicable acceptance criteria, authoritative standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done). Apply the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) to applicable verification design, execution, evidence, review and maintenance responsibilities.
@@ -130,7 +145,11 @@ Contributors are responsible for completing approved deliverables, performing ap
 
 Record significant progress, approved decisions, material discoveries, verification evidence and limitations in the applicable development issue. Distinguish proposed, approved, implemented and verified work. Do not represent unperformed or unsuccessful verification as successful.
 
-Completion and integration remain subject to the applicable maintainer authorization, independent verification and issue management requirements. Implementation authorization does not independently authorize pull request creation, merging or issue closure.
+Apply the applicable contribution review pathway established in the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md).
+
+Contributors must perform meaningful self-review. Preserve actual maintainer review, applicable independent verification, revision-specific contribution approval and separate merge authorization.
+
+Completion and integration remain subject to the applicable maintainer authorization, independent verification and issue management requirements. Implementation authorization does not independently authorize pull request creation, contribution approval, merging or issue closure.
 
 Consult the [central documentation index](DOC_INDEX.md) for applicable development standards and workflows as they are established.
 
@@ -274,7 +293,7 @@ Use [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) for ordinar
 
 Record applicable approved decisions, development scope, acceptance criteria, significant progress and verification evidence in the relevant development issue.
 
-Use pull requests for review of applicable authorized repository changes. Follow the established authorization requirements and applicable development workflows.
+Use pull requests for review of applicable authorized repository changes. Follow the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) and maintain applicable development references, review findings, contribution dispositions and verification evidence.
 
 When a submission is directed to an inappropriate communication channel, provide constructive guidance toward the appropriate channel. Preserve relevant contribution information and follow applicable issue management and authorization requirements before converting or materially changing existing development records.
 

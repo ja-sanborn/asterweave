@@ -22,6 +22,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [CODE_STYLE.md](docs/development/CODE_STYLE.md) governs source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting resource formats, coding accountability, review and maintenance.
 - [TESTING_STANDARDS.md](docs/development/TESTING_STANDARDS.md) and [TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) together govern testing principles, organization, conventions, behavioral verification, coverage, test resources, security verification, execution, evidence, accountability, maintenance and exceptions.
 - [ISSUE_MANAGEMENT.md](docs/development/ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
+- [GIT_WORKFLOW.md](docs/development/GIT_WORKFLOW.md) governs Git branching, commits, development traceability, pull requests, contribution review, approval, integration and repository protection.
 - [SECURITY.md](SECURITY.md) governs vulnerability reporting, coordinated disclosure, contributor security responsibilities, sensitive-information protection and security incident response.
 
 GitHub Issues are the authoritative backlog. Applicable issues establish approved scope, requirements, acceptance criteria, approved decisions and evidence. Follow current approved requirements and explicit supersession. Treat historical implementation, retired documentation and unapproved proposals as context. Surface missing, ambiguous or conflicting requirements and seek maintainer resolution when necessary.
@@ -30,11 +31,15 @@ The central documentation index and directory README files provide navigation an
 
 ## Maintainer Authorization
 
-Inspect, research, discuss and propose within read-only scope. Obtain explicit approval for development issue creation, community disposition, defect investigation, promotion or material reclassification, activation, material changes to metadata, priorities, relationships, scope or criteria, significant requirements or architectural decisions, repository or configuration implementation, PR creation, merge, cancellation, reopening and closure.
+Inspect, research, discuss and propose within read-only scope. Obtain explicit approval for development issue creation, community disposition, defect investigation, promotion or material reclassification, activation, material changes to metadata, priorities, relationships, scope or criteria, significant requirements or architectural decisions, repository or configuration implementation, PR creation, discretionary native review dismissal, reserved contribution dispositions, merge, cancellation, reopening and closure.
 
-A defined batch can authorize routine steps, reporting, decision recording and verification. Stay within its scope and follow repository protections. Acceptance, assignment, priority, disposition or native status confers no implementation authority. Obtain distinct authorization for implementation, PR creation, merge and closure.
+A defined batch can authorize routine steps, reporting, decision recording and verification. Stay within its scope and follow repository protections. Acceptance, assignment, priority, disposition or native status confers no implementation authority.
 
-Follow the applicable maintainer authority and contributor autonomy requirements in [CONTRIBUTING.md](CONTRIBUTING.md). AI contributors may recommend decisions and execute authorized activities but must not independently grant authorization, approve significant decisions, determine final contribution acceptance or impose community conduct sanctions.
+Distinguish implementation authorization, PR creation authorization, revision-specific maintainer contribution approval, merge authorization and issue closure authorization. Do not infer one from another.
+
+Follow the applicable maintainer authority and contributor autonomy requirements in [CONTRIBUTING.md](CONTRIBUTING.md) and the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md).
+
+AI contributors may recommend decisions and execute authorized activities but must not independently grant authorization, approve significant decisions, determine final contribution acceptance, grant maintainer approval, authorize integration or impose community conduct sanctions.
 
 ## Contributor Responsibilities and Community Conduct
 
@@ -124,6 +129,34 @@ Follow the authoritative [security policy](SECURITY.md).
 - Do not independently bypass security safeguards, dismiss unresolved security alerts, perform unauthorized credential operations or modify repository protections.
 - Obtain applicable maintainer approval before security configuration changes, exceptional repository recovery operations and official security disclosures. Independently verify authorized outcomes and report limitations without exposing sensitive information.
 
+## Git and Pull Request Workflow
+
+Follow the authoritative [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) for applicable repository development and integration activities.
+
+Inspect the actual repository, branch references, applicable issue, approved scope, dependencies and existing changes before performing authorized repository operations.
+
+Use approved working branch categories, issue-associated names, commit conventions and non-closing development references. Preserve unrelated changes, unfinished work, published history and protected historical references.
+
+Perform applicable contributor self-review and independent verification. Assess actual changes and evidence against governing requirements. Distinguish AI-assisted review from independent human review and actual maintainer approval.
+
+Obtain explicit authorization before creating a pull request. Retrieve and use the approved [pull request template](.github/pull_request_template.md), populate it according to actual development state and independently verify the resulting pull request.
+
+Preserve applicable reviewed revisions, review pathways, findings, verification evidence, material AI involvement, limitations and maintainer decisions.
+
+Reassess affected review and verification evidence after material changes. Obtain renewed maintainer approval when an approved pull request head changes and renew integration authorization where required.
+
+Do not merge without applicable review, explicit revision-specific maintainer approval, sufficient verification and separate merge authorization.
+
+Use the approved squash integration strategy and expected-head revision safeguards where supported. Assess relevant integration conditions and stop affected operations when approved revision integrity cannot be established.
+
+Use native privileged integration mechanisms only through expressly approved governing procedures or applicable explicitly approved exceptions. Verify eligibility, actual authority, applicable review evidence and repository safeguards before performing authorized privileged operations.
+
+Do not use direct protected-branch changes, unauthorized history rewriting, protection weakening or inappropriate review dismissal to overcome integration blockers.
+
+Resolve routine conflicts and corrective changes within authorized scope. Escalate material conflicts, requirements changes, destructive operations and unresolved risks according to the approved workflow.
+
+Independently verify actual integration results, applicable privileged-operation evidence, resulting repository state, branch retirement and issue state. Do not treat successful merging as issue completion.
+
 ## Working Practices
 
 Inspect repository state, applicable requirements, existing changes and dependencies before making changes. Stay within approved scope, prefer cohesive reviewable work and preserve unrelated files, configuration and work. Surface material assumptions, risks, dependencies and newly discovered requirements. Preserve applicable licensing notices and creator attribution. Obtain maintainer approval before adding new architecture, dependencies, tooling or requirements.
@@ -134,13 +167,13 @@ Apply the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md)
 
 ## Verification and Reporting
 
-Independently retrieve and verify issue mutations, branch changes, configuration and outcomes. Report significant progress, material blockers, partial failures, checks and actual results in the issue. Link supporting evidence and disclose limitations. Preserve valid changes when a later operation fails and use authorized recovery.
+Independently retrieve and verify issue mutations, branch changes, commits, pull requests, applicable review records, approval evidence, integration results, configuration and resulting repository state. Report significant progress, material blockers, partial failures, checks and actual results in the issue. Link supporting evidence and disclose limitations. Preserve valid changes when a later operation fails and use authorized recovery.
 
 Apply the authoritative [verification result and evidence requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#results-failure-reporting-and-verification-evidence). Distinguish substantive conformity from persisted-content equality, participant confirmation from independently retrieved native evidence, and actual verification results from approved exception dispositions.
 
 Record material AI involvement in accordance with [CONTRIBUTING.md](CONTRIBUTING.md). Distinguish AI-generated claims from actual verification evidence. Protect confidential conduct information and report only necessary, appropriately sanitized evidence in public development records.
 
-Check acceptance criteria only after verified satisfaction. Apply the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) to accepted stories and defects and the [epic closure requirements](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) to epics. Verify applicable requirements in the intended target, record final evidence and obtain explicit closure authorization. Independently verify authorized closure. Use closing keywords only within approved closure authority.
+Check acceptance criteria only after verified satisfaction. Apply the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) to accepted stories and defects and the [epic closure requirements](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) to epics. Verify applicable requirements in the intended target, record final evidence and obtain explicit closure authorization. Independently verify authorized closure. Use non-closing issue references for ordinary development traceability. Do not use closing keywords, native associations or automated integration mechanisms to circumvent the separate issue closure requirements established in Issue Management and the Git and Pull Request Workflow.
 
 ## Maintaining These Instructions
 
