@@ -38,5 +38,6 @@ Consult each directory's README for its responsibilities and available documenta
 - [Issue Management](development/ISSUE_MANAGEMENT.md)
 - [Programming Language and Runtime Standards](development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Documentation Standards](development/DOCUMENTATION_STANDARDS.md)
+- [Coding Standards](development/CODE_STYLE.md)
 - [Security Policy](../SECURITY.md)
 - [AI Contributor Instructions](../AGENTS.md)

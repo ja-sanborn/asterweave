@@ -36,6 +36,7 @@ Directory organization does not imply that corresponding product documentation o
 | [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
 | [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
+| [Coding Standards](docs/development/CODE_STYLE.md) | Authoritative source organization, naming, formatting, language conventions, source documentation, licensing, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
 | [Security Policy](SECURITY.md) | Authoritative vulnerability reporting, coordinated disclosure, contributor security, information protection and incident response requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
 
@@ -44,9 +45,9 @@ Directory organization does not imply that corresponding product documentation o
 | Audience | Recommended Starting Points |
 | --- | --- |
 | Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
-| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Programming Language and Runtime Standards, Documentation Standards, Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Documentation Standards, applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Documentation Standards, Security Policy, and applicable issue requirements and verification evidence. |
+| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, Security Policy, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Documentation Standards, Coding Standards, applicable authoritative documentation, and applicable GitHub issues. |
+| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Documentation Standards, Coding Standards, Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
 
@@ -58,6 +59,7 @@ These reading paths provide initial guidance. Consult all authoritative document
 | [License](LICENSE) | Governing project licensing terms. |
 | [Authors](AUTHORS.md) | Creator attribution and contributor acknowledgment. |
 | [Notice](NOTICE) | Project attribution and licensing notices. |
+| [Shared Formatting Configuration](.editorconfig) | Editor-independent representation of applicable approved formatting requirements. |
 | [Source Code](src/README.md) | Source code organization and responsibilities. |
 | [Tests](tests/README.md) | Test resource organization and responsibilities. |
 | [Samples](samples/README.md) | Samples, examples and demonstration resources. |
