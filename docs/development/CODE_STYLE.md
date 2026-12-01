@@ -90,7 +90,7 @@ Apply the following governing relationships according to their approved subject,
 | Approved product requirements | Product objectives, capabilities, constraints and required outcomes. |
 | Approved architecture documentation | Architectural principles, component responsibilities, system boundaries and technical designs. |
 | Approved technical contracts | Normative interfaces, data formats, behavior, invariants and technical obligations. |
-| Approved testing standards | Testing-specific practices, verification requirements and test quality expectations. |
+| [Testing Standards](TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative testing-specific practices, verification requirements, test resource conventions, execution, evidence, accountability and maintenance requirements. |
 | Approved development infrastructure standards | Development environment, tooling and applicable automation requirements. |
 | Enduring decision records | Significant approved technical decisions, constraints, rationale, consequences and supersession. |
 | GitHub Issues and approved issue records | Approved work scope, acceptance criteria, issue-specific decisions, authorization and development evidence. |
@@ -108,7 +108,7 @@ Apply both standards where their responsibilities intersect.
 
 Editor-independent formatting configuration expresses applicable approved formatting requirements within the capabilities of the configuration mechanism. Configuration does not independently establish new coding requirements or override authoritative standards.
 
-Testing-specific requirements, development tooling configuration and automated quality enforcement remain governed by their respective approved standards.
+Testing-specific requirements are governed by the [Testing Standards](TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md). Development tooling configuration and automated quality enforcement remain governed by their respective approved standards.
 
 ### Authority, Precedence and Conflict Resolution
 
@@ -303,7 +303,7 @@ Version-specific filenames and specialized identifiers may be used where applica
 
 Maintain Markdown documentation according to the authoritative Documentation Standards, including approved document naming and directory README conventions.
 
-Apply testing-specific file naming and organization requirements in accordance with the approved Testing Standards when established.
+Apply testing-specific file naming and organization requirements in accordance with the approved [Testing Standards](TESTING_STANDARDS.md).
 
 Apply additional format-specific requirements established by these Coding Standards.
 
@@ -3113,7 +3113,7 @@ Preserve encapsulation, security, ownership and public interface requirements wh
 
 Evaluate meaningful behavioral correctness rather than optimizing implementation solely for numerical test or quality metrics.
 
-Follow applicable approved testing standards and verification requirements.
+Follow applicable [Testing Standards](TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) requirements.
 
 Do not introduce testing frameworks, coverage thresholds, test-double infrastructure, automated quality analysis or test-specific architecture through these conventions.
 
@@ -4703,7 +4703,7 @@ Verify generated, assisted and automatically modified implementation resources a
 
 Assess actual implementation behavior rather than relying solely on generated descriptions, predicted results or implementation intent.
 
-Perform applicable verification according to approved acceptance criteria, testing requirements, technical contracts and the Definition of Done.
+Perform applicable verification according to approved acceptance criteria, the [Testing Standards](TESTING_STANDARDS.md), [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md), technical contracts and the Definition of Done.
 
 Evaluate relevant positive, negative, boundary, failure, isolation, security and regression conditions where applicable to the implementation.
 
@@ -5528,6 +5528,8 @@ External references do not independently amend project requirements, authorize a
 - [Development Documentation](README.md)
 - [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md)
 - [Documentation Standards](DOCUMENTATION_STANDARDS.md)
+- [Testing Standards](TESTING_STANDARDS.md)
+- [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
 - [Issue Management](ISSUE_MANAGEMENT.md)
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
 - [Contributor Policy](../../CONTRIBUTING.md)
