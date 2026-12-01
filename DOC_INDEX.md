@@ -33,6 +33,7 @@ Directory organization does not imply that corresponding product documentation o
 | [Issue Lifecycle and Native Statuses](docs/development/ISSUE_MANAGEMENT.md#issue-lifecycle-and-native-statuses) | Approved issue lifecycle and native workflow statuses. |
 | [Activation and Backlog Management](docs/development/ISSUE_MANAGEMENT.md#activation-and-backlog-management) | Issue activation and backlog management requirements. |
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Repository-wide completion requirements for applicable development work. |
+| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, pull request, contribution review, approval, integration and repository protection requirements. |
 | [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
 | [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
@@ -47,9 +48,9 @@ Directory organization does not imply that corresponding product documentation o
 | Audience | Recommended Starting Points |
 | --- | --- |
 | Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
-| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, both Testing Standards documents, Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Documentation Standards, Coding Standards, both Testing Standards documents, applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Documentation Standards, Coding Standards, both Testing Standards documents, Security Policy, and applicable issue requirements and verification evidence. |
+| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, both Testing Standards documents, Security Policy, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, applicable authoritative documentation, and applicable GitHub issues. |
+| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
 
@@ -62,6 +63,7 @@ These reading paths provide initial guidance. Consult all authoritative document
 | [Authors](AUTHORS.md) | Creator attribution and contributor acknowledgment. |
 | [Notice](NOTICE) | Project attribution and licensing notices. |
 | [Shared Formatting Configuration](.editorconfig) | Editor-independent representation of applicable approved formatting requirements. |
+| [Pull Request Template](.github/pull_request_template.md) | Canonical operational template for authorized development pull requests, contribution review and applicable verification evidence. |
 | [Source Code](src/README.md) | Source code organization and responsibilities. |
 | [Tests](tests/README.md) | Test resource organization and responsibilities. |
 | [Samples](samples/README.md) | Samples, examples and demonstration resources. |

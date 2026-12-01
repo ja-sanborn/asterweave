@@ -27,6 +27,7 @@ Maintain substantive governing requirements in their respective authoritative do
 | Document | Responsibility |
 | --- | --- |
 | [Issue Management](ISSUE_MANAGEMENT.md) | Authoritative issue taxonomy, lifecycle, development workflow and completion requirements. |
+| [Git and Pull Request Workflow](GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, contribution review, pull request, integration and repository protection requirements. |
 | [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative programming language, runtime, portability, compatibility and dependency requirements. |
 | [Documentation Standards](DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
 | [Coding Standards](CODE_STYLE.md) | Authoritative source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
