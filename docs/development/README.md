@@ -30,6 +30,10 @@ Maintain substantive governing requirements in their respective authoritative do
 | [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative programming language, runtime, portability, compatibility and dependency requirements. |
 | [Documentation Standards](DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
 | [Coding Standards](CODE_STYLE.md) | Authoritative source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
+| [Testing Standards](TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
+| [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Companion authoritative Testing Standards document covering test data, fixtures, test doubles, security verification, execution, evidence, contributor accountability, maintenance, review and exceptions. |
+
+The two Testing Standards documents collectively establish one authoritative testing standard. Consult both documents according to their applicable responsibilities.
 
 Additional development documentation will be introduced through subsequent approved work.
 
@@ -40,6 +44,7 @@ Additional development documentation will be introduced through subsequent appro
 - [Contributor Policy](../../CONTRIBUTING.md)
 - [Code of Conduct](../../CODE_OF_CONDUCT.md)
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
+- [Testing Directory](../../tests/README.md)
 - [Shared Formatting Configuration](../../.editorconfig)
 - [Security Policy](../../SECURITY.md)
 - [AI Contributor Instructions](../../AGENTS.md)

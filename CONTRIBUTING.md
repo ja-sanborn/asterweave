@@ -26,6 +26,8 @@ This document is the authoritative reference for project-level contributor parti
 | [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Issue management, development lifecycle, authorization and completion requirements. |
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Applicable development completion requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
+| [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
+| [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative test resource, security verification, execution, evidence, contributor accountability, maintenance and exception requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
 | [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved work scope, acceptance criteria, decisions and verification evidence. |
 
@@ -112,7 +114,7 @@ Contributors interested in participating in development should identify the appl
 Before beginning authorized work:
 
 - Inspect the current repository, relevant issue, approved scope, applicable acceptance criteria, prerequisites and predecessor handoffs.
-- Review the applicable authoritative documentation and established project standards, including the [Coding Standards](docs/development/CODE_STYLE.md) for source code and supporting implementation resources.
+- Review the applicable authoritative documentation and established project standards, including the [Coding Standards](docs/development/CODE_STYLE.md) for source code and supporting implementation resources and both [Testing Standards](docs/development/TESTING_STANDARDS.md) [documents](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) for applicable testing and verification responsibilities.
 - Confirm the applicable authorization and identify overlapping work, material risks or unresolved requirements.
 - Resolve material conflicts or ambiguities through the established approval process.
 
@@ -122,7 +124,7 @@ Discuss proposed changes and obtain applicable authorization before opening pull
 
 ### Verification and Contribution Completion
 
-Follow the applicable acceptance criteria, authoritative standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
+Follow the applicable acceptance criteria, authoritative standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done). Apply the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) to applicable verification design, execution, evidence, review and maintenance responsibilities.
 
 Contributors are responsible for completing approved deliverables, performing applicable verification, maintaining affected documentation and instructions, preserving licensing and attribution requirements, and protecting project and repository integrity.
 
@@ -169,6 +171,8 @@ Contributors are responsible for the quality, accuracy, usefulness and maintaina
 Review and evaluate generated material before relying on it or submitting it for inclusion. Verify material factual and technical claims, applicable requirements conformity, implementation results and supporting references.
 
 Perform applicable verification and retain sufficient evidence in accordance with the approved acceptance criteria, project standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
+
+Apply equivalent substantive verification requirements to human-authored, AI-assisted and authorized AI-generated contributions. Follow the [human and AI testing accountability requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#human-and-ai-testing-accountability), including applicable generated-resource evaluation, independently justified expected results, actual execution evidence, capability limitations and human oversight.
 
 AI-generated statements, summaries, proposed changes or reported execution results do not independently constitute verification evidence. Retrieve or inspect actual results and independently verify applicable repository operations and resulting state.
 

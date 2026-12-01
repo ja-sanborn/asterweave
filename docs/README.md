@@ -39,5 +39,7 @@ Consult each directory's README for its responsibilities and available documenta
 - [Programming Language and Runtime Standards](development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Documentation Standards](development/DOCUMENTATION_STANDARDS.md)
 - [Coding Standards](development/CODE_STYLE.md)
+- [Testing Standards](development/TESTING_STANDARDS.md)
+- [Testing Standards — Test Resources, Execution and Accountability](development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
 - [Security Policy](../SECURITY.md)
 - [AI Contributor Instructions](../AGENTS.md)

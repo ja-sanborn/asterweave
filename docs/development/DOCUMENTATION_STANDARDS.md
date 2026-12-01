@@ -14,7 +14,7 @@ It applies to repository-level documentation, development policies and standards
 
 Apply these requirements according to the purpose, audience and responsibilities of the affected documentation. Do not impose document structures or administrative requirements where they provide no meaningful benefit.
 
-Source code documentation and comments are governed by the applicable [Coding Standards](CODE_STYLE.md). Test-specific documentation and verification procedures are governed by applicable testing standards. Specialized documentation may establish additional approved conventions appropriate to its subject while remaining consistent with this standard.
+Source code documentation and comments are governed by the applicable [Coding Standards](CODE_STYLE.md). Test-specific documentation and verification procedures are governed by the applicable [Testing Standards](TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md). Specialized documentation may establish additional approved conventions appropriate to its subject while remaining consistent with this standard.
 
 This standard governs documentation practices. It does not independently establish product requirements, architectural decisions, technical contracts, implementation authorization, support commitments or additional licensing obligations.
 
@@ -1863,7 +1863,7 @@ Do not represent illustrative output, expected results or generated execution su
 
 Do not execute documented commands or examples that exceed applicable authorization, security or information-protection boundaries.
 
-Follow applicable coding, testing, language and runtime, security and operational verification requirements.
+Follow applicable coding, [Testing Standards](TESTING_STANDARDS.md), [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md), language and runtime, security and operational verification requirements.
 
 Documentation-only work does not independently require unrelated source testing, engine execution or infrastructure verification.
 
@@ -1972,6 +1972,8 @@ Consult applicable authoritative requirements according to their approved subjec
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
 - [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md)
 - [Coding Standards](CODE_STYLE.md)
+- [Testing Standards](TESTING_STANDARDS.md)
+- [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
 - [Security Policy](../../SECURITY.md)
 - [AI Contributor Instructions](../../AGENTS.md)
 - [Decision Records](../architecture/decisions/README.md)

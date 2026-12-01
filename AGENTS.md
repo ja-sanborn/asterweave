@@ -20,6 +20,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
 - [DOCUMENTATION_STANDARDS.md](docs/development/DOCUMENTATION_STANDARDS.md) governs documentation authority, organization, naming, presentation, technical decision records, references, accountability, review, maintenance and verification.
 - [CODE_STYLE.md](docs/development/CODE_STYLE.md) governs source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting resource formats, coding accountability, review and maintenance.
+- [TESTING_STANDARDS.md](docs/development/TESTING_STANDARDS.md) and [TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) together govern testing principles, organization, conventions, behavioral verification, coverage, test resources, security verification, execution, evidence, accountability, maintenance and exceptions.
 - [ISSUE_MANAGEMENT.md](docs/development/ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
 - [SECURITY.md](SECURITY.md) governs vulnerability reporting, coordinated disclosure, contributor security responsibilities, sensitive-information protection and security incident response.
 
@@ -87,6 +88,21 @@ Follow the authoritative [Coding Standards](docs/development/CODE_STYLE.md) when
 
 Apply the same substantive coding requirements to human-authored, AI-assisted and authorized AI-generated implementation resources. Preserve contributor autonomy, human oversight, maintainer authority and separate authorization boundaries.
 
+## Testing Standards
+
+Follow the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) when designing, implementing, executing, reviewing and maintaining applicable verification resources.
+
+- Establish verification objectives and expected results from approved requirements and technical contracts. Do not derive expectations solely from unverified implementation behavior.
+- Apply approved test organization, naming, design, assertion, fixture, test double, isolation, repeatability, security and maintenance requirements.
+- Select meaningful verification according to applicable requirements, change impacts and material risks. Do not substitute test counts or favorable coverage measurements for sufficient evidence.
+- Evaluate generated tests, supporting resources and verification findings. Preserve equivalent substantive requirements for human-authored, AI-assisted and authorized AI-generated verification.
+- Use approved execution mechanisms and suitable authorized environments. Establish the actual verification subject, relevant conditions, execution scope and completed results.
+- Distinguish actual execution from source inspection, generated predictions, simulated conditions and unavailable operational verification. Disclose material capability limitations and arrange applicable authorized verification handoffs.
+- Preserve material failures, omitted checks, reproduction information and actual verification classifications. An approved exception does not convert unsuccessful or unperformed verification into a Passed result.
+- Maintain affected verification resources and preserve meaningful regression protection. Obtain applicable approval before materially changing verification obligations, introducing testing technologies or departing from mandatory requirements.
+
+Preserve information protection, licensing, human oversight, maintainer authority and separate development authorization boundaries. Approval of testing requirements or a verification plan does not independently authorize implementation.
+
 ## Issue Management
 
 Follow [Issue Management](docs/development/ISSUE_MANAGEMENT.md). Check for duplicates and overlaps. Use approved native classifications, identifiers, labels, canonical content and sizing. Preserve issue identity, history and attribution during triage and in-place promotion. Follow the [security policy](SECURITY.md) for suspected vulnerabilities and security incidents. Keep sensitive security information out of public records. Distinguish defect investigation from corrective development acceptance.
@@ -119,6 +135,8 @@ Apply the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md)
 ## Verification and Reporting
 
 Independently retrieve and verify issue mutations, branch changes, configuration and outcomes. Report significant progress, material blockers, partial failures, checks and actual results in the issue. Link supporting evidence and disclose limitations. Preserve valid changes when a later operation fails and use authorized recovery.
+
+Apply the authoritative [verification result and evidence requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#results-failure-reporting-and-verification-evidence). Distinguish substantive conformity from persisted-content equality, participant confirmation from independently retrieved native evidence, and actual verification results from approved exception dispositions.
 
 Record material AI involvement in accordance with [CONTRIBUTING.md](CONTRIBUTING.md). Distinguish AI-generated claims from actual verification evidence. Protect confidential conduct information and report only necessary, appropriately sanitized evidence in public development records.
 

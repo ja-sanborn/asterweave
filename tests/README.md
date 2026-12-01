@@ -10,24 +10,40 @@ Maintain resources used to verify approved requirements and implemented product 
 
 - Test implementations.
 - Test fixtures and test-specific data.
-- Test utilities and supporting resources.
+- Test doubles, utilities and supporting resources.
 - Verification resources for approved product components and development infrastructure.
 
-Future test organization should broadly correspond to the source organization where appropriate.
+Follow the authoritative [Testing Standards](../docs/development/TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](../docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) when designing, organizing, implementing, executing, reviewing and maintaining applicable verification resources.
+
+Organize tests according to cohesive verification responsibilities, broadly corresponding to source organization where appropriate. Do not require a one-to-one correspondence between production and test files.
+
+Use specialized test groups and shared supporting resources where justified by their verification responsibilities. Do not introduce speculative test hierarchies.
+
+Maintain applicable requirements traceability, independently justified expected results, meaningful behavioral coverage, isolation, repeatability and verification evidence.
+
+Maintain affected verification resources alongside applicable implementation and requirement changes. Apply approved review, maintenance and exception requirements.
 
 ## Boundaries
 
 Production implementation belongs in `src/`. Public examples and demonstration resources belong in `samples/`.
 
+Keep test-only implementations and supporting resources separate from production implementation and distributions.
+
 Maintain authoritative testing standards and general development documentation in their designated documentation locations.
 
-Apply the applicable [Coding Standards](../docs/development/CODE_STYLE.md) to test implementations and supporting source resources. Preserve intentionally constructed verification data and specialized representations in accordance with those standards. Testing-specific conventions, verification requirements and execution procedures remain governed by the applicable approved testing standards.
+Apply the applicable [Coding Standards](../docs/development/CODE_STYLE.md) and [shared formatting configuration](../.editorconfig) to test implementations and supporting resources. Apply testing-specific naming, organization, design and specialized representation requirements in accordance with the Testing Standards.
 
-Do not commit generated test reports or local verification artifacts.
+Preserve intentionally constructed verification data, including deliberately invalid and specialized representations.
+
+Use approved development runtimes, dependencies and execution mechanisms. Testing requirements do not independently authorize new dependencies, execution technologies, production interfaces or architecture.
+
+Do not commit generated test reports or local verification artifacts. Protect confidential verification information and follow applicable security and contribution requirements.
 
 ## Contents
 
-No test implementations are currently present. Testing standards, execution procedures and internal test organization will be established through subsequent approved work.
+No test implementations are currently present.
+
+The authoritative Testing Standards establish approved testing responsibilities and conventions. Concrete test hierarchies, execution procedures and infrastructure will be introduced through applicable subsequent approved work.
 
 ## Related Documentation
 
@@ -36,4 +52,7 @@ No test implementations are currently present. Testing standards, execution proc
 - [Development Documentation](../docs/development/README.md)
 - [Programming Language and Runtime Standards](../docs/development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Coding Standards](../docs/development/CODE_STYLE.md)
+- [Testing Standards](../docs/development/TESTING_STANDARDS.md)
+- [Testing Standards — Test Resources, Execution and Accountability](../docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
 - [Definition of Done](../docs/development/ISSUE_MANAGEMENT.md#definition-of-done)
+- [Security Policy](../SECURITY.md)
