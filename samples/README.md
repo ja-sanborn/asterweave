@@ -15,6 +15,8 @@ Maintain approved demonstration resources, including:
 
 Samples should accurately identify the capabilities they demonstrate and relevant compatibility requirements.
 
+Apply the applicable [Coding Standards](../docs/development/CODE_STYLE.md) to first-party sample source code and supporting implementation resources. Preserve the intended illustrative purpose, meaningful content and applicable specialized representations of demonstration resources.
+
 ## Boundaries
 
 Samples do not independently establish product requirements, technical contracts or verified engine behavior.
@@ -33,4 +35,5 @@ No samples or demonstration games are currently present. Sample resources and th
 - [Source Code](../src/README.md)
 - [Tests](../tests/README.md)
 - [Guides](../docs/guides/README.md)
+- [Coding Standards](../docs/development/CODE_STYLE.md)
 - [License](../LICENSE)

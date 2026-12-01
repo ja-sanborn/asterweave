@@ -14,7 +14,7 @@ It applies to repository-level documentation, development policies and standards
 
 Apply these requirements according to the purpose, audience and responsibilities of the affected documentation. Do not impose document structures or administrative requirements where they provide no meaningful benefit.
 
-Source code documentation and comments are governed by applicable coding standards. Test-specific documentation and verification procedures are governed by applicable testing standards. Specialized documentation may establish additional approved conventions appropriate to its subject while remaining consistent with this standard.
+Source code documentation and comments are governed by the applicable [Coding Standards](CODE_STYLE.md). Test-specific documentation and verification procedures are governed by applicable testing standards. Specialized documentation may establish additional approved conventions appropriate to its subject while remaining consistent with this standard.
 
 This standard governs documentation practices. It does not independently establish product requirements, architectural decisions, technical contracts, implementation authorization, support commitments or additional licensing obligations.
 
@@ -1971,6 +1971,7 @@ Consult applicable authoritative requirements according to their approved subjec
 - [Issue Management](ISSUE_MANAGEMENT.md)
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
 - [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md)
+- [Coding Standards](CODE_STYLE.md)
 - [Security Policy](../../SECURITY.md)
 - [AI Contributor Instructions](../../AGENTS.md)
 - [Decision Records](../architecture/decisions/README.md)

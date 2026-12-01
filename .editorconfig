@@ -1,0 +1,27 @@
+root = true
+
+# Common formatting for approved source and documentation formats.
+[*.{js,html,css,json,yml,yaml,svg,md}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+
+# Preserve meaningful whitespace in literal and structured content.
+trim_trailing_whitespace = false
+
+# JavaScript, markup and stylesheet indentation.
+[*.{js,html,css,svg}]
+indent_size = 4
+
+# Structured data and configuration indentation.
+[*.{json,yml,yaml}]
+indent_size = 2
+
+# EditorConfig configuration files.
+[.editorconfig]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+trim_trailing_whitespace = false

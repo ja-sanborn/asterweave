@@ -112,7 +112,7 @@ Contributors interested in participating in development should identify the appl
 Before beginning authorized work:
 
 - Inspect the current repository, relevant issue, approved scope, applicable acceptance criteria, prerequisites and predecessor handoffs.
-- Review the applicable authoritative documentation and established project standards.
+- Review the applicable authoritative documentation and established project standards, including the [Coding Standards](docs/development/CODE_STYLE.md) for source code and supporting implementation resources.
 - Confirm the applicable authorization and identify overlapping work, material risks or unresolved requirements.
 - Resolve material conflicts or ambiguities through the established approval process.
 
@@ -234,7 +234,7 @@ Asterweave was originally created by JA Sanborn. Preserve the established projec
 
 Contributors are recognized through the project's Git history and applicable contribution records. Additional acknowledgments may be included in AUTHORS.md where appropriate.
 
-Preserve applicable MPL source-code license notices and follow approved source-file licensing and attribution conventions as they are established. Include required notices and satisfy applicable licensing obligations when preparing project distributions.
+Preserve applicable MPL source-code license notices and follow the approved [source licensing and attribution conventions](docs/development/CODE_STYLE.md#source-licensing-and-attribution). Include required notices and satisfy applicable licensing obligations when preparing project distributions.
 
 Do not remove or alter the substance of applicable license notices except as permitted by the governing license. Additional acknowledgment practices do not independently establish additional licensing conditions.
 

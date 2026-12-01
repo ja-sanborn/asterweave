@@ -19,6 +19,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) governs community conduct, confidential conduct reporting and moderation.
 - [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
 - [DOCUMENTATION_STANDARDS.md](docs/development/DOCUMENTATION_STANDARDS.md) governs documentation authority, organization, naming, presentation, technical decision records, references, accountability, review, maintenance and verification.
+- [CODE_STYLE.md](docs/development/CODE_STYLE.md) governs source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting resource formats, coding accountability, review and maintenance.
 - [ISSUE_MANAGEMENT.md](docs/development/ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
 - [SECURITY.md](SECURITY.md) governs vulnerability reporting, coordinated disclosure, contributor security responsibilities, sensitive-information protection and security incident response.
 
@@ -72,6 +73,19 @@ Follow the authoritative [language and runtime standards](docs/development/LANGU
 - Do not introduce third-party engine runtime dependencies.
 - Obtain explicit maintainer approval before introducing permitted application or development dependencies.
 - Do not claim compatibility without appropriate verification evidence.
+
+## Coding Standards
+
+Follow the authoritative [Coding Standards](docs/development/CODE_STYLE.md) when creating, modifying, reviewing and verifying applicable implementation resources.
+
+- Apply approved source organization, naming, formatting, JavaScript, module, encapsulation and supporting-format conventions.
+- Maintain accurate source documentation and comments, including applicable JSDoc coverage, and preserve required source licensing notices and attribution.
+- Apply approved engineering principles, design-pattern guidance, maintainability and defensive coding requirements without introducing unapproved architecture, interfaces or dependencies.
+- Follow the shared [EditorConfig configuration](.editorconfig) where applicable. Preserve meaningful content and specialized resource representations. EditorConfig conformity does not establish comprehensive coding conformity.
+- Review generated and automatically modified implementation resources against authoritative requirements. Verify actual interfaces, dependencies, behavior, documentation and applicable verification evidence.
+- Maintain coding conformity incrementally. Correct material in-scope problems, preserve unrelated work and follow approved variation, exception and standards amendment requirements.
+
+Apply the same substantive coding requirements to human-authored, AI-assisted and authorized AI-generated implementation resources. Preserve contributor autonomy, human oversight, maintainer authority and separate authorization boundaries.
 
 ## Issue Management
 

@@ -15,6 +15,8 @@ Maintain source code and associated implementation resources for approved Asterw
 
 Application-specific markup, styling, configuration and supporting resources may accompany their associated implementations.
 
+Follow the applicable [Coding Standards](../docs/development/CODE_STYLE.md) and [shared formatting configuration](../.editorconfig) when organizing, writing, documenting, reviewing and maintaining source code and associated implementation resources.
+
 ## Boundaries
 
 Preserve engine platform independence in accordance with the approved programming language and runtime standards.
@@ -31,6 +33,7 @@ No product source implementation is currently present. Internal source organizat
 
 - [Central Documentation Index](../DOC_INDEX.md)
 - [Programming Language and Runtime Standards](../docs/development/LANGUAGE_RUNTIME_STANDARDS.md)
+- [Coding Standards](../docs/development/CODE_STYLE.md)
 - [Architecture](../docs/architecture/README.md)
 - [Tests](../tests/README.md)
 - [AI Contributor Instructions](../AGENTS.md)
