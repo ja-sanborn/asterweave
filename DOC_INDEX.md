@@ -37,6 +37,7 @@ Directory organization does not imply that corresponding product documentation o
 | [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
 | [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Authoritative operational development environment, configuration, testing, quality verification and dependency maintenance. |
+| [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md) | Authoritative CI configuration, execution, security, verification, troubleshooting and maintenance requirements. |
 | [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
 | [Coding Standards](docs/development/CODE_STYLE.md) | Authoritative source organization, naming, formatting, language conventions, source documentation, licensing, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
 | [Testing Standards](docs/development/TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
@@ -49,9 +50,9 @@ Directory organization does not imply that corresponding product documentation o
 | Audience | Recommended Starting Points |
 | --- | --- |
 | Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
-| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), Security Policy, and applicable issue requirements and verification evidence. |
+| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md), Security Policy, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md), applicable authoritative documentation, and applicable GitHub issues. |
+| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md), Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
 
@@ -68,6 +69,7 @@ These reading paths provide initial guidance. Consult all authoritative document
 | [Project Manifest](package.json) | Private project identity, compatibility and canonical commands. |
 | [Dependency Lockfile](package-lock.json) | Generated resolved project dependency configuration. |
 | [Dependabot Configuration](.github/dependabot.yml) | Approved npm version-update monitoring. |
+| [Continuous Integration Workflow](.github/workflows/ci.yml) | Approved automated repository verification configuration. |
 | [Pull Request Template](.github/pull_request_template.md) | Canonical operational template for authorized development pull requests, contribution review and applicable verification evidence. |
 | [Source Code](src/README.md) | Source code organization and responsibilities. |
 | [Tests](tests/README.md) | Test resource organization and responsibilities. |

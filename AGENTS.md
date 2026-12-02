@@ -19,6 +19,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) governs community conduct, confidential conduct reporting and moderation.
 - [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
 - [DEVELOPMENT_INFRASTRUCTURE.md](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) governs approved operational tooling, environment preparation, configuration, execution and dependency maintenance.
+- [CONTINUOUS_INTEGRATION.md](docs/development/CONTINUOUS_INTEGRATION.md) governs hosted CI configuration, execution, security, evidence, protection and maintenance.
 - [DOCUMENTATION_STANDARDS.md](docs/development/DOCUMENTATION_STANDARDS.md) governs documentation authority, organization, naming, presentation, technical decision records, references, accountability, review, maintenance and verification.
 - [CODE_STYLE.md](docs/development/CODE_STYLE.md) governs source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting resource formats, coding accountability, review and maintenance.
 - [TESTING_STANDARDS.md](docs/development/TESTING_STANDARDS.md) and [TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) together govern testing principles, organization, conventions, behavioral verification, coverage, test resources, security verification, execution, evidence, accountability, maintenance and exceptions.
@@ -110,6 +111,8 @@ Follow the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.
 - Preserve material failures, omitted checks, reproduction information and actual verification classifications. An approved exception does not convert unsuccessful or unperformed verification into a Passed result.
 - Maintain affected verification resources and preserve meaningful regression protection. Obtain applicable approval before materially changing verification obligations, introducing testing technologies or departing from mandatory requirements.
 
+Apply [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md) for applicable hosted verification. Preserve approved workflow identities, commands, permissions and security gates. Independently reconcile intended and actually discovered and completed checks.
+
 Preserve information protection, licensing, human oversight, maintainer authority and separate development authorization boundaries. Approval of testing requirements or a verification plan does not independently authorize implementation.
 
 ## Issue Management
@@ -153,6 +156,8 @@ Reassess affected review and verification evidence after material changes. Obtai
 
 Do not merge without applicable review, explicit revision-specific maintainer approval, sufficient verification and separate merge authorization.
 
+Distinguish separate CI implementation, execution, PR creation, review, integration, permanent-use clearance, required-check configuration and issue closure authorizations. Obtain explicit approval before material CI, protection or trust-resource changes.
+
 Use the approved squash integration strategy and expected-head revision safeguards where supported. Assess relevant integration conditions and stop affected operations when approved revision integrity cannot be established.
 
 Use native privileged integration mechanisms only through expressly approved governing procedures or applicable explicitly approved exceptions. Verify eligibility, actual authority, applicable review evidence and repository safeguards before performing authorized privileged operations.
@@ -176,6 +181,8 @@ Apply the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md)
 Independently retrieve and verify issue mutations, branch changes, commits, pull requests, applicable review records, approval evidence, integration results, configuration and resulting repository state. Report significant progress, material blockers, partial failures, checks and actual results in the issue. Link supporting evidence and disclose limitations. Preserve valid changes when a later operation fails and use authorized recovery.
 
 Record the actual verification revision, environment, execution scope and native run, job, step and log evidence where applicable. Distinguish independently retrieved results, participant observations and predictions as described in [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md).
+
+Report actual CI execution, administrative limitations and material security or operational findings through the approved channels. Preserve sanitization, revision correspondence and the distinction between hosted evidence, source checks and isolated simulations.
 
 Apply the authoritative [verification result and evidence requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#results-failure-reporting-and-verification-evidence). Distinguish substantive conformity from persisted-content equality, participant confirmation from independently retrieved native evidence, and actual verification results from approved exception dispositions.
 
