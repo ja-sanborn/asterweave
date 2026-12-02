@@ -27,6 +27,7 @@ This document is the authoritative reference for project-level contributor parti
 | [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, contribution review, approval, integration and repository protection requirements. |
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Applicable development completion requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
+| [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Approved operational development environment, configuration, commands, quality verification and dependency maintenance. |
 | [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
 | [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative test resource, security verification, execution, evidence, contributor accountability, maintenance and exception requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
@@ -122,6 +123,7 @@ Before beginning authorized work:
 
 - Inspect the current repository, relevant issue, approved scope, applicable acceptance criteria, prerequisites and predecessor handoffs.
 - Review the applicable authoritative documentation and established project standards, including the [Coding Standards](docs/development/CODE_STYLE.md) for source code and supporting implementation resources and both [Testing Standards](docs/development/TESTING_STANDARDS.md) [documents](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) for applicable testing and verification responsibilities.
+- Follow [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) for environment readiness, approved setup and verification commands, applicable test and quality procedures, and dependency-maintenance review responsibilities.
 - Confirm the applicable authorization and identify overlapping work, material risks or unresolved requirements.
 - Resolve material conflicts or ambiguities through the established approval process.
 

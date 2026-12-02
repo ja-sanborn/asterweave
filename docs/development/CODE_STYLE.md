@@ -657,6 +657,8 @@ Do not claim that all editors enforce identical formatting solely because a shar
 
 Do not introduce editor-specific configuration, automated formatters, linting dependencies or automated enforcement infrastructure without applicable separate approval.
 
+Follow [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md) for the approved quality-tooling disposition and applicable native verification procedures.
+
 ## Identifier Naming
 
 Use descriptive, consistent and meaningful identifiers that communicate the purpose, responsibility or intended meaning of the associated declaration or value.
@@ -5524,6 +5526,7 @@ External references do not independently amend project requirements, authorize a
 
 ## Related Documentation
 
+- [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Development Documentation](README.md)
 - [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md)

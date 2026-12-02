@@ -1,0 +1,33 @@
+{
+  "name": "asterweave",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Asterweave Interactive Fiction Engine",
+  "type": "module",
+  "license": "MPL-2.0",
+  "author": "JA Sanborn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ja-sanborn/asterweave.git"
+  },
+  "engines": {
+    "node": ">=26.13.0 <27.0.0",
+    "npm": ">=11.20.0 <12.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26.13.0 <27.0.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.20.0 <12.0.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=process --test-reporter=spec \"tests/**/*.test.js\"",
+    "test:coverage": "node --test --test-isolation=process --test-reporter=spec --experimental-test-coverage --test-coverage-include=\"src/**/*.js\" --test-coverage-include-all \"tests/**/*.test.js\""
+  }
+}

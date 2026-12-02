@@ -1640,6 +1640,8 @@ Do not establish package manifests, dependency installation procedures, runner c
 
 Establish specific testing technologies and their applicable dependencies through separately approved technical and development infrastructure decisions.
 
+The approved operational testing technologies, configuration and procedures are maintained in [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md).
+
 ### JavaScript Coding and Module Conventions
 
 Apply the Coding Standards to ordinary JavaScript test implementations and supporting source resources.
@@ -4691,6 +4693,7 @@ determining the relevance of external guidance.
 
 ## Related Documentation
 
+- [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md)
 - [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Development Documentation](README.md)

@@ -18,6 +18,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [CONTRIBUTING.md](CONTRIBUTING.md) governs contributor participation, responsibilities, accountability, licensing practices and community communication.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) governs community conduct, confidential conduct reporting and moderation.
 - [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
+- [DEVELOPMENT_INFRASTRUCTURE.md](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) governs approved operational tooling, environment preparation, configuration, execution and dependency maintenance.
 - [DOCUMENTATION_STANDARDS.md](docs/development/DOCUMENTATION_STANDARDS.md) governs documentation authority, organization, naming, presentation, technical decision records, references, accountability, review, maintenance and verification.
 - [CODE_STYLE.md](docs/development/CODE_STYLE.md) governs source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting resource formats, coding accountability, review and maintenance.
 - [TESTING_STANDARDS.md](docs/development/TESTING_STANDARDS.md) and [TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) together govern testing principles, organization, conventions, behavioral verification, coverage, test resources, security verification, execution, evidence, accountability, maintenance and exceptions.
@@ -75,6 +76,7 @@ Follow the authoritative [language and runtime standards](docs/development/LANGU
 - Use standard ECMAScript and native ES modules.
 - Use only finalized language features supported by applicable target environments.
 - Use the approved Node.js development runtime for official verification without introducing Node.js dependencies into the engine.
+- Follow [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) for actual runtime and npm readiness, package configuration and controlled dependency preparation. Arrange approved remote verification if the local environment is unsuitable.
 - Preserve engine platform independence and validate external inputs at the required boundaries.
 - Do not introduce third-party engine runtime dependencies.
 - Obtain explicit maintainer approval before introducing permitted application or development dependencies.
@@ -88,6 +90,7 @@ Follow the authoritative [Coding Standards](docs/development/CODE_STYLE.md) when
 - Maintain accurate source documentation and comments, including applicable JSDoc coverage, and preserve required source licensing notices and attribution.
 - Apply approved engineering principles, design-pattern guidance, maintainability and defensive coding requirements without introducing unapproved architecture, interfaces or dependencies.
 - Follow the shared [EditorConfig configuration](.editorconfig) where applicable. Preserve meaningful content and specialized resource representations. EditorConfig conformity does not establish comprehensive coding conformity.
+- Follow [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) for applicable native syntax checks and Git diagnostics; do not introduce unapproved linting, formatting or static-analysis tooling.
 - Review generated and automatically modified implementation resources against authoritative requirements. Verify actual interfaces, dependencies, behavior, documentation and applicable verification evidence.
 - Maintain coding conformity incrementally. Correct material in-scope problems, preserve unrelated work and follow approved variation, exception and standards amendment requirements.
 
@@ -102,6 +105,7 @@ Follow the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.
 - Select meaningful verification according to applicable requirements, change impacts and material risks. Do not substitute test counts or favorable coverage measurements for sufficient evidence.
 - Evaluate generated tests, supporting resources and verification findings. Preserve equivalent substantive requirements for human-authored, AI-assisted and authorized AI-generated verification.
 - Use approved execution mechanisms and suitable authorized environments. Establish the actual verification subject, relevant conditions, execution scope and completed results.
+- Use the approved native testing facilities and canonical full-suite, focused and supplementary commands documented in [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md). Reconcile intended and actual execution inventories.
 - Distinguish actual execution from source inspection, generated predictions, simulated conditions and unavailable operational verification. Disclose material capability limitations and arrange applicable authorized verification handoffs.
 - Preserve material failures, omitted checks, reproduction information and actual verification classifications. An approved exception does not convert unsuccessful or unperformed verification into a Passed result.
 - Maintain affected verification resources and preserve meaningful regression protection. Obtain applicable approval before materially changing verification obligations, introducing testing technologies or departing from mandatory requirements.
@@ -137,6 +141,8 @@ Inspect the actual repository, branch references, applicable issue, approved sco
 
 Use approved working branch categories, issue-associated names, commit conventions and non-closing development references. Preserve unrelated changes, unfinished work, published history and protected historical references.
 
+Follow the explicitly approved bounded Dependabot proposal arrangement in [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) and the Git Workflow. Automated proposals do not independently authorize adoption, approval or integration.
+
 Perform applicable contributor self-review and independent verification. Assess actual changes and evidence against governing requirements. Distinguish AI-assisted review from independent human review and actual maintainer approval.
 
 Obtain explicit authorization before creating a pull request. Retrieve and use the approved [pull request template](.github/pull_request_template.md), populate it according to actual development state and independently verify the resulting pull request.
@@ -168,6 +174,8 @@ Apply the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md)
 ## Verification and Reporting
 
 Independently retrieve and verify issue mutations, branch changes, commits, pull requests, applicable review records, approval evidence, integration results, configuration and resulting repository state. Report significant progress, material blockers, partial failures, checks and actual results in the issue. Link supporting evidence and disclose limitations. Preserve valid changes when a later operation fails and use authorized recovery.
+
+Record the actual verification revision, environment, execution scope and native run, job, step and log evidence where applicable. Distinguish independently retrieved results, participant observations and predictions as described in [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md).
 
 Apply the authoritative [verification result and evidence requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#results-failure-reporting-and-verification-evidence). Distinguish substantive conformity from persisted-content equality, participant confirmation from independently retrieved native evidence, and actual verification results from approved exception dispositions.
 

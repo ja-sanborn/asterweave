@@ -100,6 +100,14 @@ Maintain distinct authorization boundaries for:
 
 Authorization may cover a defined batch of related routine activities within an approved boundary.
 
+A maintainer-approved automated dependency-maintenance arrangement may establish bounded standing authorization for native monitoring and associated update-proposal operations within its explicitly approved scope.
+
+Establish the permitted service, applicable dependency ecosystems, proposal responsibilities and authorization boundaries before activating the arrangement.
+
+This authorization permits applicable native proposal preparation and maintenance. It does not independently authorize dependency adoption, modification of governing requirements, approving reviews, integration, repository protection bypass, development issue creation or closure.
+
+Maintain the approved dependency-maintenance configuration and operational requirements in [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md).
+
 Approval of a requirement, design, workflow or implementation plan does not independently authorize its implementation.
 
 Implementation authorization does not independently authorize pull request creation. Pull request creation or approval does not independently authorize merging. Merging does not independently authorize issue closure or activation of subsequent work.
@@ -526,6 +534,14 @@ Review working branch names and classifications for conformity during applicable
 Resolve material naming or traceability discrepancies through authorized corrective procedures.
 
 Obtain explicit approval for material departures from mandatory working branch requirements.
+
+Permit the native service-generated branch naming, proposal commit conventions and applicable proposal maintenance behavior of Dependabot within an explicitly approved automated dependency-maintenance arrangement.
+
+Do not require these native proposal resources to reproduce ordinary issue-associated contributor branch names or contributor-authored commit conventions where the approved service controls their generation.
+
+Establish applicable development issue traceability and review evidence before accepting or integrating the proposed dependency changes.
+
+Do not extend this specialized arrangement to ordinary contributor-created branches, unrelated automation, protected integration branches or protected historical references.
 
 Do not automatically rewrite repository history, rename protected references or invalidate legitimate historical development records to enforce prospective naming conventions.
 
@@ -1338,6 +1354,14 @@ Obtain explicit maintainer authorization before creating a pull request targetin
 Apply this requirement to both draft and ready-for-review pull requests.
 
 Implementation authorization, working branch creation, issue acceptance, assignment, status, successful working-branch verification or available repository permissions do not independently authorize pull request creation.
+
+Native Dependabot update-proposal pull requests may be created and maintained automatically within an explicitly approved and activated dependency-maintenance arrangement.
+
+The approved arrangement constitutes bounded pull request creation authorization for those native proposals. Obtain separate explicit authorization for activities outside the approved arrangement.
+
+A native dependency update proposal does not independently establish an accepted development requirement, authorized dependency adoption, completed verification, contributor approval, maintainer approval or permission to merge.
+
+Establish applicable issue traceability, dependency assessment, contribution review, revision-specific maintainer approval and separate merge authorization before integration.
 
 Identify the applicable development activity, approved scope and intended integration relationship sufficiently to establish the authorized submission.
 
@@ -3277,6 +3301,7 @@ The following references provide information about Git and GitHub capabilities r
 
 ## Related Documentation
 
+- [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Development Documentation](README.md)
 - [Contributor Policy](../../CONTRIBUTING.md)

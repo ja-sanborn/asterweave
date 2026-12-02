@@ -41,9 +41,11 @@ Do not commit generated test reports or local verification artifacts. Protect co
 
 ## Contents
 
-No test implementations are currently present.
+| Area | Responsibility |
+| --- | --- |
+| [Infrastructure Tests](infrastructure/README.md) | Maintained verification of approved development configuration and native testing facilities. |
 
-The authoritative Testing Standards establish approved testing responsibilities and conventions. Concrete test hierarchies, execution procedures and infrastructure will be introduced through applicable subsequent approved work.
+Use the canonical full-suite and applicable focused execution procedures in [Development and Testing Infrastructure](../docs/development/DEVELOPMENT_INFRASTRUCTURE.md). The infrastructure tests do not establish implemented engine behavior.
 
 ## Related Documentation
 
