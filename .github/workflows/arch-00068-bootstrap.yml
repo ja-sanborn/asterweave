@@ -1,4 +1,4 @@
-name: ARCH-00068 Bootstrap - Generation
+name: ARCH-00068 Bootstrap - Verification
 
 on:
   push:
@@ -9,14 +9,15 @@ permissions:
   contents: read
 
 jobs:
-  generate:
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout generation revision
+      - name: Checkout verification revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up approved Node.js
@@ -65,27 +66,777 @@ jobs:
           }));
           NODE
 
-      - name: Generate approved dependency lockfile
+      - name: Prepare approved dependency configuration
+        run: npm ci --offline --ignore-scripts --no-audit --no-fund
+
+      - name: Execute canonical maintained smoke tests
+        run: npm test
+
+      - name: Verify configuration test syntax
+        run: node --check tests/infrastructure/configuration.test.js
+
+      - name: Verify tooling test syntax
+        run: node --check tests/infrastructure/tooling.test.js
+
+      - name: Verify supporting module syntax
+        run: node --check tests/infrastructure/joinWords.js
+
+      - name: Execute controlled verification probes
+        shell: bash
+        env:
+          BOOTSTRAP_DRIVER_SOURCE: |
+            /*
+             * This Source Code Form is subject to the terms of the Mozilla Public
+             * License, v. 2.0. If a copy of the MPL was not distributed with this
+             * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+             * SPDX-License-Identifier: MPL-2.0
+             */
+
+            /**
+             * @fileoverview Executes the bounded initial ARCH-00068 verification probes.
+             * @module temporary/arch-00068/bootstrapVerification
+             */
+            import assert from 'node:assert/strict';
+            import { spawn } from 'node:child_process';
+            import { createHash } from 'node:crypto';
+            import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+            import { dirname, isAbsolute, join, resolve } from 'node:path';
+
+            const repo = process.cwd();
+            const npm = process.env.BOOTSTRAP_NPM_EXECUTABLE;
+            assert.ok(isAbsolute(npm));
+            const manifest = await readFile(join(repo, 'package.json'));
+            const lock = await readFile(join(repo, 'package-lock.json'));
+            const failures = [];
+            const native = ['--test', '--test-isolation=process', '--test-reporter=spec'];
+            const glob = 'tests/**/*.test.js';
+            const clean = ['ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund'];
+            const generate = [
+                'install', '--package-lock-only', '--lockfile-version=3',
+                '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
+            ];
+            const root = await mkdtemp(join(process.env.RUNNER_TEMP, 'asterweave-arch-00068-probes-'));
+
+            /**
+             * Writes a controlled resource within an owned scenario directory.
+             *
+             * @param {string} dir - Owned directory.
+             * @param {string} file - Controlled relative path.
+             * @param {string|Buffer} value - Exact content to write.
+             * @returns {Promise<void>} Fulfills after writing; rejects on filesystem failure.
+             */
+            async function put(dir, file, value) {
+                const target = join(dir, file);
+                await mkdir(dirname(target), { recursive: true });
+                await writeFile(target, value);
+            }
+
+            /**
+             * Executes a bounded child with a restricted environment and owned process group.
+             *
+             * @param {string} executable - Explicit executable path.
+             * @param {string[]} args - Arguments, without shell expansion.
+             * @param {string} cwd - Intended working directory.
+             * @param {string} owner - Owned directory for child-local resources.
+             * @param {number} limit - Interruption deadline in milliseconds.
+             * @returns {Promise<object>} Actual completion and bounded diagnostics.
+             * @throws {Error} If child completion or containment cannot be established.
+             */
+            async function run(executable, args, cwd, owner, limit = 60000) {
+                const env = {
+                    PATH: process.env.PATH,
+                    HOME: owner,
+                    TMPDIR: owner,
+                    LANG: 'C.UTF-8',
+                    CI: 'true',
+                    npm_config_cache: join(owner, 'npm-cache'),
+                };
+                console.log('COMMAND ' + JSON.stringify({ executable, args, cwd, limit }));
+                const child = spawn(executable, args, { cwd, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+                const output = [[], []];
+                const lengths = [0, 0];
+                let timedOut = false;
+                let overflow = false;
+                let error;
+                let escalation;
+                const maximum = 1024 * 1024;
+
+                // A detached child on the approved Linux runner owns a process group.
+                const signalGroup = (signal) => {
+                    if (!child.pid) {
+                        return;
+                    }
+                    try {
+                        process.kill(-child.pid, signal);
+                    } catch (failure) {
+                        if (failure.code !== 'ESRCH') {
+                            error ??= failure.message;
+                        }
+                    }
+                };
+                const interrupt = () => {
+                    signalGroup('SIGTERM');
+                    escalation ??= setTimeout(() => signalGroup('SIGKILL'), 1000);
+                };
+                const timer = setTimeout(() => {
+                    timedOut = true;
+                    interrupt();
+                }, limit);
+
+                for (const [index, stream] of [child.stdout, child.stderr].entries()) {
+                    stream.on('data', (chunk) => {
+                        const available = maximum - lengths[index];
+                        if (chunk.length > available) {
+                            overflow = true;
+                            interrupt();
+                        }
+                        const part = chunk.subarray(0, Math.max(0, available));
+                        if (part.length) {
+                            output[index].push(part);
+                            lengths[index] += part.length;
+                        }
+                    });
+                }
+                child.on('error', (failure) => {
+                    error = failure.message;
+                });
+                const result = await new Promise((fulfill) => {
+                    child.once('close', (code, signal) => fulfill({ code, signal }));
+                });
+                clearTimeout(timer);
+                clearTimeout(escalation);
+                let retained = false;
+                if (child.pid) {
+                    try {
+                        process.kill(-child.pid, 0);
+                        retained = true;
+                        signalGroup('SIGKILL');
+                    } catch (failure) {
+                        if (failure.code !== 'ESRCH') {
+                            error ??= failure.message;
+                        }
+                    }
+                }
+                const stdout = Buffer.concat(output[0]).toString('utf8');
+                const stderr = Buffer.concat(output[1]).toString('utf8');
+                console.log('RESULT ' + JSON.stringify({ ...result, timedOut, overflow, error, retained }));
+                console.log(stdout);
+                console.log(stderr);
+                if (retained || error) {
+                    throw new Error('Child integrity or completion could not be established: ' + (error ?? 'retained group'));
+                }
+                return { ...result, timedOut, overflow, stdout, stderr, text: stdout + '\n' + stderr };
+            }
+
+            /**
+             * Runs the approved native Node.js executable.
+             *
+             * @param {string[]} args - Arguments.
+             * @param {string} dir - Working directory.
+             * @param {string} owner - Owned environmental directory.
+             * @param {number} limit - Interruption deadline in milliseconds.
+             * @returns {Promise<object>} Actual bounded child result.
+             */
+            function node(args, dir, owner = dir, limit = 60000) {
+                return run(process.execPath, args, dir, owner, limit);
+            }
+
+            /**
+             * Runs the actual npm executable with the approved probe bound.
+             *
+             * @param {string[]} args - npm arguments.
+             * @param {string} dir - Working directory.
+             * @param {string} owner - Owned environmental directory.
+             * @returns {Promise<object>} Actual bounded child result.
+             */
+            function packageCommand(args, dir, owner = dir) {
+                return run(npm, args, dir, owner, 120000);
+            }
+
+            /**
+             * Requires complete execution and the independently expected exit disposition.
+             *
+             * @param {object} result - Actual child result.
+             * @param {boolean} success - Whether successful completion is expected.
+             * @throws {AssertionError} If the result does not establish the expected disposition.
+             */
+            function completed(result, success = true) {
+                assert.ok(!result.timedOut && !result.overflow && result.signal === null);
+                assert.ok(Number.isInteger(result.code));
+                if (success) {
+                    assert.strictEqual(result.code, 0);
+                } else {
+                    assert.notStrictEqual(result.code, 0);
+                }
+            }
+
+            /**
+             * Executes an individually owned probe and verifies its cleanup before reporting.
+             *
+             * @param {string} id - Approved probe identity.
+             * @param {Function} verify - Scenario-specific asynchronous verification.
+             * @returns {Promise<void>} Fulfills after reporting the individual disposition.
+             */
+            async function probe(id, verify) {
+                const dir = await mkdtemp(join(root, id + '-'));
+                let failure;
+                try {
+                    await put(dir, 'package.json', manifest);
+                    await put(dir, 'package-lock.json', lock);
+                    await verify(dir);
+                } catch (error) {
+                    failure = error;
+                } finally {
+                    try {
+                        await rm(dir, { recursive: true, force: true });
+                        await assert.rejects(access(dir), { code: 'ENOENT' });
+                    } catch (cleanupError) {
+                        console.error(id + ' CLEANUP FAILURE', failure, cleanupError);
+                        throw new AggregateError([failure, cleanupError].filter(Boolean), id + ' cleanup incomplete');
+                    }
+                }
+                if (failure) {
+                    failures.push(id);
+                    console.error(id + ' FAILED', failure);
+                    if (/Child integrity or completion/.test(failure.message)) {
+                        throw failure;
+                    }
+                } else {
+                    console.log(id + ' PASSED; owned scenario removed');
+                }
+            }
+
+            /**
+             * Supplies distinguishable synthetic discovery cases and excluded candidates.
+             *
+             * @param {string} dir - Owned scenario directory.
+             * @returns {Promise<void>} Fulfills after writing controlled resources.
+             */
+            async function discovery(dir) {
+                const setup = "import test from 'node:test';\n";
+                await put(dir, 'tests/direct.test.js', setup
+                    + "test('direct selection', () => console.log('CASE_DIRECT'));\n"
+                    + "test('other selection', () => console.log('CASE_OTHER'));\n");
+                await put(dir, 'tests/nested/nested.test.js', setup
+                    + "test('nested selection', () => console.log('CASE_NESTED'));\n");
+                await put(dir, 'tests/support.js', "console.log('CASE_SUPPORT');\n");
+                await put(dir, 'tests/fixtures/fixture.js', "console.log('CASE_FIXTURE');\n");
+                await put(dir, 'tests/unapproved.spec.js', setup + "test('spec', () => console.log('CASE_SPEC'));\n");
+                await put(dir, 'outside.test.js', setup + "test('outside', () => console.log('CASE_OUTSIDE'));\n");
+            }
+
+            /**
+             * Verifies observed execution markers independently of reporter totals.
+             *
+             * @param {object} result - Actual child result.
+             * @param {string[]} expected - Independently expected executed markers.
+             */
+            function markers(result, expected) {
+                const found = [...new Set(result.text.match(/CASE_[A-Z]+/g) ?? [])].sort();
+                assert.deepStrictEqual(found, [...expected].sort());
+            }
+
+            /**
+             * Supplies a disposable one-case test with a known marker.
+             *
+             * @param {string} dir - Owned directory.
+             * @returns {Promise<void>} Fulfills after writing.
+             */
+            async function simple(dir) {
+                await put(dir, 'tests/probe.test.js',
+                    "import test from 'node:test';\ntest('selected case', () => console.log('CASE_SIMPLE'));\n");
+            }
+
+            /**
+             * Supplies an independently expected unsuccessful native assertion.
+             *
+             * @param {string} dir - Owned directory.
+             * @returns {Promise<void>} Fulfills after writing.
+             */
+            async function badAssertion(dir) {
+                await put(dir, 'tests/failure.test.js', "import test from 'node:test';\n"
+                    + "import assert from 'node:assert/strict';\n"
+                    + "test('controlled assertion', () => assert.strictEqual(1, 2, 'EXPECTED_ASSERTION'));\n");
+            }
+
+            /**
+             * Supplies synthetic source and tests for coverage-facility verification.
+             *
+             * @param {string} dir - Owned scenario directory.
+             * @returns {Promise<void>} Fulfills after writing controlled resources.
+             */
+            async function coverageProject(dir) {
+                await put(dir, 'src/exercisedBehavior.js', "export function choose(flag) {\n"
+                    + "    if (flag) {\n        return 'yes';\n    }\n    return 'no';\n}\n"
+                    + "export function neverCalled() {\n    return 'unused';\n}\n");
+                await put(dir, 'src/unexecutedBehavior.js', "export function untouched() {\n    return 'unused';\n}\n");
+                await put(dir, 'tests/supportingModule.js', "export function expected() { return 'yes'; }\n");
+                await put(dir, 'tests/coverage.test.js', "import test from 'node:test';\n"
+                    + "import assert from 'node:assert/strict';\n"
+                    + "import { choose } from '../src/exercisedBehavior.js';\n"
+                    + "import { expected } from './supportingModule.js';\n"
+                    + "test('coverage selection', () => { assert.strictEqual(choose(true), expected()); "
+                    + "console.log('CASE_COVERAGE'); });\n");
+            }
+
+            /**
+             * Executes approved coverage and retrieves actual native LCOV report records.
+             *
+             * @param {string} dir - Owned scenario directory.
+             * @returns {Promise<object>} Actual canonical result and LCOV records.
+             */
+            async function coverage(dir) {
+                await coverageProject(dir);
+                const result = await packageCommand(['run', 'test:coverage'], dir);
+                completed(result);
+                markers(result, ['CASE_COVERAGE']);
+                await mkdir(join(dir, 'coverage'));
+                const report = await node([
+                    '--test', '--test-isolation=process', '--experimental-test-coverage',
+                    '--test-coverage-include=src/**/*.js', '--test-coverage-include-all',
+                    '--test-reporter=spec', '--test-reporter=lcov',
+                    '--test-reporter-destination=stdout', '--test-reporter-destination=coverage/lcov.info', glob,
+                ], dir);
+                completed(report);
+                const lcov = await readFile(join(dir, 'coverage/lcov.info'), 'utf8');
+                console.log('ACTUAL LCOV\n' + lcov);
+                assert.ok(lcov.length > 0);
+                const entries = lcov.split('end_of_record').filter((entry) => /^SF:/m.test(entry));
+                return { result, entries };
+            }
+
+            /**
+             * Reads a recorded LCOV metric without depending on spec layout.
+             *
+             * @param {string} entry - Actual LCOV record.
+             * @param {string} key - Standardized metric key.
+             * @returns {number} Actual recorded nonnegative integer.
+             */
+            function metric(entry, key) {
+                const value = entry.split('\n').find((line) => line.startsWith(key + ':'));
+                assert.ok(value, 'Missing actual LCOV metric ' + key);
+                const number = Number(value.slice(key.length + 1));
+                assert.ok(Number.isSafeInteger(number) && number >= 0);
+                return number;
+            }
+
+            try {
+                assert.ok(!resolve(root).startsWith(resolve(repo) + '/'));
+                await probe('P01', async (dir) => {
+                    await discovery(dir);
+                    const r = await packageCommand(['test'], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT', 'CASE_OTHER', 'CASE_NESTED']);
+                });
+                await probe('P02', async (dir) => {
+                    await discovery(dir);
+                    const r = await node([...native, glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT', 'CASE_OTHER', 'CASE_NESTED']);
+                });
+                await probe('P03', async (dir) => {
+                    await discovery(dir);
+                    const r = await node([...native, glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT', 'CASE_OTHER', 'CASE_NESTED']);
+                });
+                await probe('P04', async (dir) => {
+                    await discovery(dir);
+                    const file = await node([...native, 'tests/direct.test.js'], dir);
+                    completed(file);
+                    markers(file, ['CASE_DIRECT', 'CASE_OTHER']);
+                    const nested = await node([...native, 'tests/nested/**/*.test.js'], dir);
+                    completed(nested);
+                    markers(nested, ['CASE_NESTED']);
+                });
+                await probe('P05', async (dir) => {
+                    await discovery(dir);
+                    const r = await node([...native, 'tests/direct.test.js', 'tests/nested/nested.test.js'], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT', 'CASE_OTHER', 'CASE_NESTED']);
+                });
+                await probe('P06', async (dir) => {
+                    await discovery(dir);
+                    const r = await node([...native, '--test-name-pattern=direct selection', glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT']);
+                    console.log('Only direct selection executed; other and nested cases excluded by name.');
+                });
+                await probe('P07', async (dir) => {
+                    await discovery(dir);
+                    for (const args of [[...native, 'empty/**/*.test.js'], [...native, '--test-name-pattern=no match', glob]]) {
+                        const r = await node(args, dir);
+                        assert.ok(!r.timedOut && !r.overflow && r.signal === null && Number.isInteger(r.code));
+                        markers(r, []);
+                        console.log('Empty required selection: insufficient verification regardless of exit code.');
+                    }
+                });
+                await probe('P08', async (dir) => {
+                    await discovery(dir);
+                    const r = await packageCommand(['test', '--', 'tests/direct.test.js'], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT', 'CASE_OTHER', 'CASE_NESTED']);
+                    console.log('Observed forwarded selection markers ' + JSON.stringify(r.text.match(/CASE_[A-Z]+/g)));
+                });
+                await probe('P09', async (dir) => {
+                    await put(dir, 'tests/exclusive.test.js', "import test from 'node:test';\n"
+                        + "test.only('exclusive', () => console.log('CASE_EXCLUSIVE'));\n"
+                        + "test('ordinary', () => console.log('CASE_ORDINARY'));\n");
+                    const exclusive = await node([...native, '--test-only', glob], dir);
+                    completed(exclusive);
+                    markers(exclusive, ['CASE_EXCLUSIVE']);
+                    await rm(join(dir, 'tests/exclusive.test.js'));
+                    await put(dir, 'tests/incomplete.test.js', "import test from 'node:test';\n"
+                        + "test('skipped case', { skip: true }, () => console.log('CASE_SKIP'));\n"
+                        + "test('todo case', { todo: true }, () => console.log('CASE_TODO'));\n");
+                    const incomplete = await node([...native, glob], dir);
+                    completed(incomplete);
+                    assert.ok(!incomplete.text.includes('CASE_SKIP'));
+                    assert.match(incomplete.text, /skip/i);
+                    assert.match(incomplete.text, /todo/i);
+                    console.log('Exclusive, skipped and TODO dispositions do not satisfy omitted required cases.');
+                });
+                await probe('P10', async (dir) => {
+                    await badAssertion(dir);
+                    const r = await node([...native, glob], dir);
+                    completed(r, false);
+                    assert.match(r.text, /EXPECTED_ASSERTION/);
+                });
+                await probe('P11', async (dir) => {
+                    await put(dir, 'tests/rejected.test.js', "import test from 'node:test';\n"
+                        + "test('async rejection', async () => { throw new Error('EXPECTED_ASYNC_REJECTION'); });\n");
+                    const r = await node([...native, glob], dir);
+                    completed(r, false);
+                    assert.match(r.text, /EXPECTED_ASYNC_REJECTION/);
+                });
+                await probe('P12', async (dir) => {
+                    await badAssertion(dir);
+                    const r = await packageCommand(['test'], dir);
+                    completed(r, false);
+                    assert.match(r.text, /EXPECTED_ASSERTION/);
+                });
+                await probe('P13', async (dir) => {
+                    const code = "import test from 'node:test';\nimport assert from 'node:assert/strict';\n"
+                        + "test('isolated state', () => { globalThis.counter ??= 0; "
+                        + "assert.strictEqual(++globalThis.counter, 1); console.log('P13_PID=' + process.pid); });\n";
+                    await put(dir, 'tests/first.test.js', code);
+                    await put(dir, 'tests/second.test.js', code);
+                    const r = await node([...native, glob], dir);
+                    completed(r);
+                    const pids = new Set([...r.text.matchAll(/P13_PID=(\d+)/g)].map((m) => m[1]));
+                    assert.strictEqual(pids.size, 2);
+                });
+                await probe('P14', async (dir) => {
+                    await put(dir, 'tests/order.test.js', "import test from 'node:test';\n"
+                        + "import assert from 'node:assert/strict';\nlet first = false;\n"
+                        + "test('first ordinary case', async () => { await Promise.resolve(); first = true; });\n"
+                        + "test('second ordinary case', () => { assert.ok(first); console.log('CASE_SEQUENTIAL'); });\n"
+                        + "test('controlled concurrent cases', { concurrency: 2 }, async (t) => {\n"
+                        + "let count = 0; let release; const barrier = new Promise((r) => { release = r; });\n"
+                        + "const work = (name) => async () => { count++; if (count === 2) release(); "
+                        + "await barrier; console.log(name); };\n"
+                        + "await Promise.all([t.test('left', work('CASE_LEFT')), t.test('right', work('CASE_RIGHT'))]);"
+                        + "assert.strictEqual(count, 2); });\n");
+                    const r = await node([...native, glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_SEQUENTIAL', 'CASE_LEFT', 'CASE_RIGHT']);
+                });
+                await probe('P15', async (dir) => {
+                    await put(dir, 'tests/cleanup.test.js', "import test from 'node:test';\n"
+                        + "import assert from 'node:assert/strict';\n"
+                        + "import { mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';\n"
+                        + "for (const id of ['ASSERTION', 'OPERATION', 'PREPARATION']) {\n"
+                        + "test(id, (t) => { const name = 'owned-' + id; mkdirSync(name); "
+                        + "t.after(() => { rmSync(name, { recursive: true }); console.log('CLEANUP_' + id); });"
+                        + "if (id === 'ASSERTION') assert.fail('FAIL_' + id); "
+                        + "try { if (id === 'OPERATION') readFileSync(name + '/missing'); "
+                        + "else writeFileSync(name + '/missing/file', 'value'); } "
+                        + "catch (cause) { throw new Error('FAIL_' + id, { cause }); } "
+                        + "assert.fail('Expected controlled filesystem failure'); }); }\n");
+                    const r = await node([...native, glob], dir);
+                    completed(r, false);
+                    for (const id of ['ASSERTION', 'OPERATION', 'PREPARATION']) {
+                        assert.ok(r.text.includes('FAIL_' + id));
+                        assert.ok(r.text.includes('CLEANUP_' + id));
+                        await assert.rejects(access(join(dir, 'owned-' + id)), { code: 'ENOENT' });
+                    }
+                });
+                await probe('P16', async (dir) => {
+                    await put(dir, 'tests/cleanupFailure.test.js', "import test from 'node:test';\n"
+                        + "test('cleanup failure', (t) => { t.after(() => { throw new Error('CLEANUP_ONLY'); }); });\n"
+                        + "test('preserved combined failures', () => { let original; "
+                        + "try { throw new Error('ORIGINAL_FAILURE'); } catch (e) { original = e; } "
+                        + "try { throw new Error('CLEANUP_FAILURE'); } catch (cleanup) { "
+                        + "console.log(original.message, cleanup.message); "
+                        + "throw new AggregateError([original, cleanup], 'COMBINED_FAILURE'); } });\n");
+                    const r = await node([...native, glob], dir);
+                    completed(r, false);
+                    for (const marker of ['CLEANUP_ONLY', 'ORIGINAL_FAILURE', 'CLEANUP_FAILURE', 'COMBINED_FAILURE']) {
+                        assert.ok(r.text.includes(marker));
+                    }
+                });
+                await probe('P17', async (dir) => {
+                    await put(dir, 'tests/cancellation.test.js', "import test from 'node:test';\n"
+                        + "import assert from 'node:assert/strict';\n"
+                        + "test('cooperative cancellation', async () => { const controller = new AbortController(); "
+                        + "let finished = false; const operation = new Promise((_, reject) => { "
+                        + "controller.signal.addEventListener('abort', () => { finished = true; "
+                        + "reject(controller.signal.reason); }, { once: true }); }); "
+                        + "controller.abort(new Error('expected cancellation')); "
+                        + "await assert.rejects(operation, /expected cancellation/); assert.ok(finished); "
+                        + "console.log('CASE_CANCELLED'); });\n");
+                    const r = await node([...native, glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_CANCELLED']);
+                });
+                await probe('P18', async (dir) => {
+                    const r = await node(['-e', "console.log('INTERRUPTION_READY'); setInterval(() => {}, 1000);"],
+                        dir, dir, 2000);
+                    assert.ok(r.timedOut && !r.overflow);
+                    assert.ok(r.signal || r.code !== 0);
+                    assert.match(r.text, /INTERRUPTION_READY/);
+                    console.log('Controlled interrupted child is incomplete; expected interruption observed and group released.');
+                });
+                await probe('P19', async () => {
+                    const compatible = (version, major, minimumMinor) => {
+                        const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+                        if (!match) {
+                            return false;
+                        }
+                        const parts = match.slice(1).map(Number);
+                        return parts.every(Number.isSafeInteger) && parts[0] === major && parts[1] >= minimumMinor;
+                    };
+                    const ready = (name, version, lts) => name === 'node' && compatible(version, 26, 13) && lts === 'Lithium';
+                    assert.ok(ready('node', '26.13.0', 'Lithium'));
+                    for (const [name, version, lts] of [
+                        ['node', '26.12.9', 'Lithium'], ['node', '27.0.0', 'Other'],
+                        ['node', '26.13.0-rc.1', 'Lithium'], ['node', '26.13.0', false],
+                        ['node', '22.16.0', 'Jod'], ['other', '26.13.0', 'Lithium'],
+                    ]) {
+                        assert.ok(!ready(name, version, lts));
+                    }
+                    assert.ok(compatible('11.20.0', 11, 20));
+                    assert.ok(!compatible('11.19.9', 11, 20));
+                    assert.ok(!compatible('12.0.0', 11, 20));
+                    console.log('Synthetic metadata rejection only; obsolete runtimes were not executed.');
+                });
+                for (const [id, field, version] of [
+                    ['P20', 'runtime', '>=27.0.0'], ['P21', 'packageManager', '>=12.0.0'],
+                ]) {
+                    await probe(id, async (dir) => {
+                        await simple(dir);
+                        const config = JSON.parse(manifest);
+                        config.devEngines[field].version = version;
+                        await put(dir, 'package.json', JSON.stringify(config, null, 2) + '\n');
+                        const r = await packageCommand(['test'], dir);
+                        completed(r, false);
+                        markers(r, []);
+                        assert.match(r.text, /devEngines|EBADDEVENGINES/i);
+                    });
+                }
+                await probe('P22', async (dir) => {
+                    await simple(dir);
+                    const config = JSON.parse(manifest);
+                    config.devEngines.runtime.version = '>=27.0.0';
+                    await put(dir, 'package.json', JSON.stringify(config, null, 2) + '\n');
+                    const r = await node([...native, glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_SIMPLE']);
+                    console.log('Direct native execution does not exercise npm compatibility enforcement.');
+                });
+                await probe('P23', async (dir) => {
+                    await rm(join(dir, 'package-lock.json'));
+                    const r = await packageCommand(generate, dir);
+                    completed(r);
+                    const actual = await readFile(join(dir, 'package-lock.json'));
+                    assert.deepStrictEqual(JSON.parse(actual), JSON.parse(lock));
+                    console.log('Generated lockfile bytes=' + actual.length + ' sha256='
+                        + createHash('sha256').update(actual).digest('hex'));
+                });
+                await probe('P24', async (dir) => {
+                    const cache = join(dir, 'npm-cache');
+                    await mkdir(cache);
+                    assert.deepStrictEqual(await readdir(cache), []);
+                    completed(await packageCommand(clean, dir));
+                    const inventory = JSON.parse(await readFile(join(dir, 'package-lock.json')));
+                    assert.deepStrictEqual(Object.keys(inventory.packages), ['']);
+                });
+                await probe('P25', async (dir) => {
+                    completed(await packageCommand(clean, dir));
+                    assert.deepStrictEqual(await readFile(join(dir, 'package.json')), manifest);
+                    assert.deepStrictEqual(await readFile(join(dir, 'package-lock.json')), lock);
+                });
+                await probe('P26', async (dir) => {
+                    await rm(join(dir, 'package-lock.json'));
+                    const r = await packageCommand(clean, dir);
+                    completed(r, false);
+                    assert.match(r.text, /lockfile|package-lock|EUSAGE/i);
+                });
+                await probe('P27', async (dir) => {
+                    await put(dir, 'package-lock.json', '{invalid');
+                    const r = await packageCommand(clean, dir);
+                    completed(r, false);
+                    assert.match(r.text, /lock|JSON|EUSAGE/i);
+                });
+                await probe('P28', async (dir) => {
+                    const configuration = await readFile(join(repo, 'tests/infrastructure/configuration.test.js'));
+                    for (const [name, mutate] of [
+                        ['metadata', (value) => { value.packages[''].name = 'incorrect'; }],
+                        ['inventory', (value) => { value.packages['node_modules/unauthorized'] = { version: '0.0.0' }; }],
+                    ]) {
+                        const copy = join(dir, name);
+                        await put(copy, 'package.json', manifest);
+                        await put(copy, 'tests/infrastructure/configuration.test.js', configuration);
+                        const bad = JSON.parse(lock);
+                        mutate(bad);
+                        await put(copy, 'package-lock.json', JSON.stringify(bad));
+                        const r = await node([...native, '--test-name-pattern=C04',
+                            'tests/infrastructure/configuration.test.js'], copy, dir);
+                        completed(r, false);
+                        assert.match(r.text, /C04/);
+                    }
+                });
+                await probe('P29', async (dir) => {
+                    const config = JSON.parse(manifest);
+                    config.scripts.install = 'node lifecycle.js';
+                    await put(dir, 'package.json', JSON.stringify(config, null, 2) + '\n');
+                    await put(dir, 'lifecycle.js', "import { writeFileSync } from 'node:fs'; "
+                        + "writeFileSync('lifecycle-marker', 'executed');\n");
+                    completed(await packageCommand(clean, dir));
+                    await assert.rejects(access(join(dir, 'lifecycle-marker')), { code: 'ENOENT' });
+                });
+                await probe('P30', async (dir) => {
+                    await simple(dir);
+                    const r = await packageCommand(['test'], dir);
+                    completed(r);
+                    markers(r, ['CASE_SIMPLE']);
+                    assert.deepStrictEqual(await readFile(join(dir, 'package.json')), manifest);
+                    assert.deepStrictEqual(await readFile(join(dir, 'package-lock.json')), lock);
+                    await rm(join(dir, 'package-lock.json'));
+                    completed(await packageCommand(['test'], dir));
+                    await assert.rejects(access(join(dir, 'package-lock.json')), { code: 'ENOENT' });
+                    await assert.rejects(access(join(dir, 'node_modules')), { code: 'ENOENT' });
+                });
+                await probe('P31', async (dir) => {
+                    await coverageProject(dir);
+                    const r = await packageCommand(['run', 'test:coverage'], dir);
+                    completed(r);
+                    markers(r, ['CASE_COVERAGE']);
+                    assert.match(r.text, /exercisedBehavior\.js/);
+                });
+                await probe('P32', async (dir) => {
+                    const { entries } = await coverage(dir);
+                    const exercised = entries.find((entry) => /SF:.*\/exercisedBehavior\.js/m.test(entry));
+                    assert.ok(exercised);
+                    assert.ok(metric(exercised, 'LH') > 0 && metric(exercised, 'LH') < metric(exercised, 'LF'));
+                    assert.ok(metric(exercised, 'FNH') > 0 && metric(exercised, 'FNH') < metric(exercised, 'FNF'));
+                    assert.ok(metric(exercised, 'BRH') > 0 && metric(exercised, 'BRH') < metric(exercised, 'BRF'));
+                });
+                await probe('P33', async (dir) => {
+                    const { result, entries } = await coverage(dir);
+                    const unloaded = entries.find((entry) => /SF:.*\/unexecutedBehavior\.js/m.test(entry));
+                    assert.ok(unloaded);
+                    assert.match(result.text, /unexecutedBehavior\.js/);
+                    assert.ok(metric(unloaded, 'LF') > 0);
+                    assert.strictEqual(metric(unloaded, 'LH'), 0);
+                });
+                await probe('P34', async (dir) => {
+                    const { entries } = await coverage(dir);
+                    const names = entries.map((entry) => entry.split('\n').find((line) => line.startsWith('SF:')).slice(3));
+                    assert.strictEqual(names.length, 2);
+                    assert.ok(names.every((name) => /(?:^|\/)src\//.test(name) && !/(?:^|\/)tests\//.test(name)));
+                });
+                await probe('P35', async (dir) => {
+                    const { entries } = await coverage(dir);
+                    for (const entry of entries) {
+                        const observed = {};
+                        for (const [found, hit] of [['LF', 'LH'], ['FNF', 'FNH'], ['BRF', 'BRH']]) {
+                            observed[found] = metric(entry, found);
+                            observed[hit] = metric(entry, hit);
+                            assert.ok(observed[hit] <= observed[found]);
+                        }
+                        console.log('Actual synthetic line/function/branch counts ' + JSON.stringify(observed));
+                    }
+                });
+                await probe('P36', async (dir) => {
+                    const { entries } = await coverage(dir);
+                    assert.strictEqual(entries.length, 2);
+                    assert.ok((await readFile(join(dir, 'coverage/lcov.info'))).length > 0);
+                });
+                await probe('P37', async (dir) => {
+                    const contents = await readdir(join(repo, 'src'));
+                    assert.deepStrictEqual(contents, ['README.md']);
+                    const r = await packageCommand(['run', 'test:coverage'], repo, dir);
+                    assert.ok(!r.timedOut && !r.overflow && r.signal === null && Number.isInteger(r.code));
+                    assert.match(r.text, /C01/);
+                    assert.match(r.text, /T06/);
+                    if (r.code !== 0) {
+                        throw new Error('Absent-production coverage command unsuccessful; assess actual diagnostics');
+                    }
+                    console.log('Production source absent; actual command output preserved, production coverage not applicable.');
+                });
+                await probe('P38', async (dir) => {
+                    await badAssertion(dir);
+                    const r = await node([...native, glob], dir);
+                    completed(r, false);
+                    assert.match(r.text, /controlled assertion/);
+                    assert.match(r.text, /EXPECTED_ASSERTION/);
+                });
+                await probe('P39', async (dir) => {
+                    await simple(dir);
+                    const r = await node(['--test', '--test-isolation=process', '--test-reporter=tap', glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_SIMPLE']);
+                    assert.match(r.text, /TAP version/);
+                });
+                await probe('P40', async (dir) => {
+                    await discovery(dir);
+                    const r = await node([...native, '--test-concurrency=1', glob], dir);
+                    completed(r);
+                    markers(r, ['CASE_DIRECT', 'CASE_OTHER', 'CASE_NESTED']);
+                });
+                await probe('P41', async (dir) => {
+                    assert.ok(!resolve(dir).startsWith(resolve(repo) + '/'));
+                    assert.deepStrictEqual(await readFile(join(repo, 'package.json')), manifest);
+                    assert.deepStrictEqual(await readFile(join(repo, 'package-lock.json')), lock);
+                    const r = await run('/usr/bin/git', ['status', '--porcelain', '--untracked-files=all'], repo, dir);
+                    completed(r);
+                    assert.strictEqual(r.stdout.trim(), '');
+                });
+                await probe('Q02', async (dir) => {
+                    await put(dir, 'invalid.js', 'const = ;\n');
+                    await put(dir, 'valid.js', "import { writeFileSync } from 'node:fs'; "
+                        + "writeFileSync('executed-marker', 'executed');\n");
+                    const bad = await node(['--check', 'invalid.js'], dir);
+                    completed(bad, false);
+                    assert.match(bad.text, /SyntaxError/);
+                    completed(await node(['--check', 'valid.js'], dir));
+                    await assert.rejects(access(join(dir, 'executed-marker')), { code: 'ENOENT' });
+                });
+                console.log('CONTROLLED_PROBE_FAILURES ' + JSON.stringify(failures));
+                assert.deepStrictEqual(failures, []);
+            } finally {
+                await rm(root, { recursive: true, force: true });
+                await assert.rejects(access(root), { code: 'ENOENT' });
+                console.log('Controlled verification root removed');
+            }
+        run: |
+          DRIVER_DIR="$(mktemp -d "${RUNNER_TEMP}/asterweave-arch-00068-driver-XXXXXXXX")"
+          trap 'status=$?; if ! rm -rf -- "$DRIVER_DIR" || test -e "$DRIVER_DIR"; then echo "Driver cleanup failed"; exit 1; fi; echo "Temporary driver directory removed"; exit "$status"' EXIT
+          export BOOTSTRAP_NPM_EXECUTABLE="$(command -v npm)"
+          printf '%s' "$BOOTSTRAP_DRIVER_SOURCE" > "$DRIVER_DIR/driver.mjs"
+          unset BOOTSTRAP_DRIVER_SOURCE
+          node --check "$DRIVER_DIR/driver.mjs"
+          node "$DRIVER_DIR/driver.mjs"
+
+      - name: Verify repository change diagnostics
         shell: bash
         run: |
-          test ! -e package-lock.json
-          npm install --package-lock-only --lockfile-version=3 --offline --ignore-scripts --no-audit --no-fund
+          git diff --check 45f376d1f46e770182dfbda56f94c2bcef8422ff HEAD
 
-      - name: Record generated lockfile evidence
+      - name: Verify tracked configuration preservation
         shell: bash
         run: |
-          node --input-type=module - <<'NODE'
-          import assert from 'node:assert/strict';
-          import { createHash } from 'node:crypto';
-          import { readFileSync } from 'node:fs';
-
-          const bytes = readFileSync('package-lock.json');
-
-          assert.ok(bytes.length > 0 && bytes.length <= 16384);
-
-          console.log('ASTERWEAVE_LOCKFILE_BEGIN');
-          console.log(`length=${bytes.length}`);
-          console.log(`sha256=${createHash('sha256').update(bytes).digest('hex')}`);
-          console.log(`base64=${bytes.toString('base64')}`);
-          console.log('ASTERWEAVE_LOCKFILE_END');
-          NODE
+          git diff --exit-code
+          git diff --cached --exit-code
+          git status --short
