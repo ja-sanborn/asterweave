@@ -47,11 +47,14 @@ Do not commit generated test reports or local verification artifacts. Protect co
 
 Use the canonical full-suite and applicable focused execution procedures in [Development and Testing Infrastructure](../docs/development/DEVELOPMENT_INFRASTRUCTURE.md). The infrastructure tests do not establish implemented engine behavior.
 
+Follow [Continuous Integration](../docs/development/CONTINUOUS_INTEGRATION.md) for canonical hosted execution and evidence. Independently reconcile intended and actual discovery and completion, including skipped, TODO and exclusive cases. Temporary controlled CI demonstrations are separately authorized and remain outside maintained test coverage and the integrated tree.
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)
 - [Source Code](../src/README.md)
 - [Development Documentation](../docs/development/README.md)
+- [Continuous Integration](../docs/development/CONTINUOUS_INTEGRATION.md)
 - [Programming Language and Runtime Standards](../docs/development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Coding Standards](../docs/development/CODE_STYLE.md)
 - [Testing Standards](../docs/development/TESTING_STANDARDS.md)
