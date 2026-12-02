@@ -1677,6 +1677,8 @@ Follow the authoritative Security Policy and applicable maintenance, execution, 
 
 ## Test Execution and Environment Responsibilities
 
+Follow [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md) for approved runtime preparation, discovery, execution configuration and operational evidence procedures.
+
 ### Verification Execution Principles
 
 Conduct verification according to applicable approved requirements, intended verification objectives, development scope, execution conditions and material risks.
@@ -3859,6 +3861,7 @@ determining the relevance of external guidance.
 
 ## Related Documentation
 
+- [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md)
 - [Testing Standards](TESTING_STANDARDS.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Development Documentation](README.md)

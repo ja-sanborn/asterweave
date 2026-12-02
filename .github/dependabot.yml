@@ -1,0 +1,10 @@
+# Maintain approved project dependency versions.
+# The initial project dependency inventory is empty.
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1

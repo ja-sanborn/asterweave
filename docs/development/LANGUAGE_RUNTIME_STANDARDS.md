@@ -77,6 +77,10 @@ version management, package management, testing tools, commands and continuous
 integration configuration are established separately. Successful Node.js
 verification alone does not establish application compatibility.
 
+The approved operational runtime provisioning, package management, testing
+and development commands are maintained in [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md).
+Permanent continuous integration remains a separate responsibility.
+
 ## 5. Application runtime
 
 The engine requires a compatible ECMAScript execution environment. It must not
