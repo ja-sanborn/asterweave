@@ -28,7 +28,6 @@ This document is the authoritative reference for project-level contributor parti
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Applicable development completion requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
 | [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Approved operational development environment, configuration, commands, quality verification and dependency maintenance. |
-| [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md) | Hosted CI verification, security, evidence, recovery and maintenance. |
 | [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
 | [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative test resource, security verification, execution, evidence, contributor accountability, maintenance and exception requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
@@ -149,8 +148,6 @@ Contributors are responsible for completing approved deliverables, performing ap
 Record significant progress, approved decisions, material discoveries, verification evidence and limitations in the applicable development issue. Distinguish proposed, approved, implemented and verified work. Do not represent unperformed or unsuccessful verification as successful.
 
 Apply the applicable contribution review pathway established in the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md).
-
-Follow [Continuous Integration](docs/development/CONTINUOUS_INTEGRATION.md) for applicable hosted verification and external workflow approval. Use the approved preparation and test commands, investigate failures and omissions, and preserve actual revision-specific execution evidence. Successful CI supplies verification evidence. Contribution approval and integration each require separate authority.
 
 Contributors must perform meaningful self-review. Preserve actual maintainer review, applicable independent verification, revision-specific contribution approval and separate merge authorization.
 

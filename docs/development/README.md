@@ -30,7 +30,6 @@ Maintain substantive governing requirements in their respective authoritative do
 | [Git and Pull Request Workflow](GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, contribution review, pull request, integration and repository protection requirements. |
 | [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative programming language, runtime, portability, compatibility and dependency requirements. |
 | [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md) | Authoritative approved development environment, operational commands, testing and dependency maintenance. |
-| [Continuous Integration](CONTINUOUS_INTEGRATION.md) | Authoritative CI configuration, execution, security, verification, troubleshooting and maintenance requirements. |
 | [Documentation Standards](DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
 | [Coding Standards](CODE_STYLE.md) | Authoritative source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
 | [Testing Standards](TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
