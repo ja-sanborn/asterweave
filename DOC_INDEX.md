@@ -43,6 +43,7 @@ Directory organization does not imply that corresponding product documentation o
 | [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Companion authoritative Testing Standards document covering test data, fixtures, test doubles, security verification, execution, evidence, contributor accountability, maintenance, review and exceptions. |
 | [Security Policy](SECURITY.md) | Authoritative vulnerability reporting, coordinated disclosure, contributor security, information protection and incident response requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
+| [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Authoritative AI-specific contribution, operational, attribution, verification and continuity requirements. |
 
 ## Reading Paths
 
@@ -50,7 +51,7 @@ Directory organization does not imply that corresponding product documentation o
 | --- | --- |
 | Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
 | Human contributors | Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), applicable authoritative documentation, and applicable GitHub issues. |
+| AI contributors | AI Contributor Instructions, AI Contributor Guidelines, Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), applicable authoritative documentation, and applicable GitHub issues. |
 | Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), Security Policy, and applicable issue requirements and verification evidence. |
 
 These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.

@@ -26,6 +26,7 @@
 22. [Legacy Issue Classification](#legacy-issue-classification)
 23. [Verification and Failure Handling](#verification-and-failure-handling)
 24. [Maintenance and Evolution](#maintenance-and-evolution)
+25. [Contributors](#contributors)
 
 ## Purpose and Scope
 
@@ -136,6 +137,8 @@ Prefer one cohesive pull request per implementation story. Work without reposito
 Apply the applicable working branch, development association and pull request scope requirements established in the [Git and Pull Request Workflow](GIT_WORKFLOW.md).
 
 ## Canonical Issue Content and Templates
+
+For material AI collaboration, append `Story in collaboration with {Agent}/{LLM}/{Version}` or `Epic in collaboration with {Agent}/{LLM}/{Version}`, as applicable, at the end of the issue description. Identify all materially contributing AI agents. Follow the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) for classification, identification and applicable communication conventions while preserving canonical issue content and native metadata.
 
 Use the required descriptive title field in each form. The tables define canonical Markdown body headings and their relative order for both forms and programmatic creation. Required sections must contain meaningful content. Include applicable optional sections and omit irrelevant ones. Material supplemental sections are permitted if they preserve canonical requirements and approved scope.
 
@@ -299,6 +302,8 @@ Milestones may group work around a release, time-bound commitment or delivery ch
 
 ## Progress Reporting and Verification Evidence
 
+Begin AI-authored comments, decision records and verification reports with `Recorded by AI Agent: {Agent}/{LLM}/{Version}`. Follow the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) for concise reporting, accurate attribution, execution persistence and handoffs. Distinguish recorded human confirmations from independently observed evidence and preserve the existing verification result classifications and completion requirements.
+
 The issue body records approved requirements, scope and criteria. Use issue comments for significant progress, approved decisions, evidence and final outcomes. Use native metadata for actual issue state and relationships, commits for version-controlled changes, PRs for proposals and review, and automated runs for available execution evidence. Link to existing evidence. Keep critical decisions and outcomes in GitHub Issues.
 
 Maintain applicable branch, commit, pull request, review, approval, integration and resulting-state relationships according to the [Git and Pull Request Workflow](GIT_WORKFLOW.md). Preserve revision-specific evidence and distinguish primary development associations from contextual issue references and authoritative native dependencies.
@@ -324,6 +329,8 @@ Apply the applicable [Testing Standards](TESTING_STANDARDS.md) and [Testing Stan
 Independently retrieve resulting state after a mutation and compare it with approved requirements. Use separate evidence and follow any additional applicable independence requirements. Check criteria only when satisfied and verified within authorized scope. Leave insufficiently verified criteria unchecked. Document invalidated evidence and correct affected completion tracking with applicable authorization.
 
 ## Critical Decisions and Scope Amendments
+
+Use the proportionate collaborative design process in the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md). Record approved material design decisions as AI-identified comments, independently verify the record and continue to the next decision without repeated routine authorization. Routine requirements drafting and code implementation do not require formal decision registers unless justified. Preserve the separate implementation and integration authorization boundaries.
 
 Record critical or final approved decisions affecting requirements, architecture, standards, significant technical choices or dependencies, repository configuration, scope or criteria, sequencing, community disposition, cancellation or reopening, approved exceptions or final acceptance. Routine choices, editorial work and tentative discussion do not require separate records.
 
@@ -435,3 +442,10 @@ The [central documentation index](../../DOC_INDEX.md) provides project-wide navi
 Record material handoffs, approved decisions and implementation evidence in the originating issue. Inspect relevant predecessor requirements and handoffs before subsequent work. Any material receiving-scope amendment requires authorization. Maintain the Definition of Done in this document. Independently verify documentation and configuration before claiming conformity. Obtain approval before introducing governance tooling or automation.
 
 Maintain consistency between applicable issue lifecycle requirements and the Git and Pull Request Workflow. Assess the effects of approved workflow, repository protection, contribution review and integration changes on authorization, development evidence, completion requirements and operational templates. Preserve their distinct authoritative responsibilities and reconcile material conflicts through approved amendment procedures.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

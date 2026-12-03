@@ -8,6 +8,8 @@ JA Sanborn created [Asterweave](https://github.com/ja-sanborn/asterweave). The p
 
 ## Authority and Required Reading
 
+Identify the contributing AI agent as specified in the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md). Consult that document for applicable AI-specific requirements before affected work; follow the shared standards for their respective disciplines.
+
 Before proposing or performing work, inspect the current repository, applicable GitHub issues and relevant authoritative documentation.
 
 - [README.md](README.md) provides the project overview.
@@ -16,6 +18,7 @@ Before proposing or performing work, inspect the current repository, applicable 
 - [AUTHORS.md](AUTHORS.md) acknowledges the original creator and contributors.
 - [NOTICE](NOTICE) records project copyright, attribution and licensing notices.
 - [CONTRIBUTING.md](CONTRIBUTING.md) governs contributor participation, responsibilities, accountability, licensing practices and community communication.
+- [AI_CONTRIBUTOR_GUIDELINES.md](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) governs AI-specific operating modes, provenance, communication, engineering behavior, verification, continuity and instruction security.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) governs community conduct, confidential conduct reporting and moderation.
 - [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
 - [DEVELOPMENT_INFRASTRUCTURE.md](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) governs approved operational tooling, environment preparation, configuration, execution and dependency maintenance.
@@ -167,7 +170,7 @@ Independently verify actual integration results, applicable privileged-operation
 
 Inspect repository state, applicable requirements, existing changes and dependencies before making changes. Stay within approved scope, prefer cohesive reviewable work and preserve unrelated files, configuration and work. Surface material assumptions, risks, dependencies and newly discovered requirements. Preserve applicable licensing notices and creator attribution. Obtain maintainer approval before adding new architecture, dependencies, tooling or requirements.
 
-Record critical and final approved decisions, supersession and material handoffs in the relevant issue. Assess impacts and obtain approval before materially amending requirements, criteria or scope. Reconcile approved changes and independently verify them.
+Apply the operating modes, bounded autonomy, proportionate planning, authorized execution, recovery and handoff requirements in the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md). Record critical and final approved decisions, supersession and material handoffs in the relevant issue; assess impacts, obtain approval before material amendments and independently verify approved changes.
 
 Apply the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) to applicable documentation work. Preserve approved substantive requirements and exact approved wording when consolidating decisions. Distinguish routine maintenance from material changes requiring approval. Maintain applicable enduring decision records and affected documentation, and verify actual content, material claims, references and resulting repository state.
 
@@ -179,7 +182,7 @@ Record the actual verification revision, environment, execution scope and native
 
 Apply the authoritative [verification result and evidence requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#results-failure-reporting-and-verification-evidence). Distinguish substantive conformity from persisted-content equality, participant confirmation from independently retrieved native evidence, and actual verification results from approved exception dispositions.
 
-Record material AI involvement in accordance with [CONTRIBUTING.md](CONTRIBUTING.md). Distinguish AI-generated claims from actual verification evidence. Protect confidential conduct information and report only necessary, appropriately sanitized evidence in public development records.
+Apply AI attribution, concise reporting and evidence integrity requirements in the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) and material involvement disclosure in [CONTRIBUTING.md](CONTRIBUTING.md). Distinguish AI-generated claims from actual evidence. Protect confidential conduct information and report only necessary, appropriately sanitized evidence in public development records.
 
 Check acceptance criteria only after verified satisfaction. Apply the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) to accepted stories and defects and the [epic closure requirements](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) to epics. Verify applicable requirements in the intended target, record final evidence and obtain explicit closure authorization. Independently verify authorized closure. Use non-closing issue references for ordinary development traceability. Do not use closing keywords, native associations or automated integration mechanisms to circumvent the separate issue closure requirements established in Issue Management and the Git and Pull Request Workflow.
 
