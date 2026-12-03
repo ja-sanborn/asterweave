@@ -37,3 +37,10 @@ No product source implementation is currently present. Internal source organizat
 - [Architecture](../docs/architecture/README.md)
 - [Tests](../tests/README.md)
 - [AI Contributor Instructions](../AGENTS.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

@@ -33,3 +33,10 @@ No substantive planning documents are currently present. The initial development
 - [Architecture](../architecture/README.md)
 - [Issue Management](../development/ISSUE_MANAGEMENT.md)
 - [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

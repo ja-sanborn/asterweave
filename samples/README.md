@@ -37,3 +37,10 @@ No samples or demonstration games are currently present. Sample resources and th
 - [Guides](../docs/guides/README.md)
 - [Coding Standards](../docs/development/CODE_STYLE.md)
 - [License](../LICENSE)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

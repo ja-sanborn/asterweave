@@ -18,23 +18,16 @@ This policy governs participation in the canonical Asterweave project. It does n
 
 This document is the authoritative reference for project-level contributor participation requirements. Follow applicable approved project policies, standards, requirements and decisions.
 
+Universally applicable obligations include the [project license](LICENSE), this policy, the [Code of Conduct](CODE_OF_CONDUCT.md), the [Security Policy](SECURITY.md), and maintainer authorization boundaries. Ordinary community participation does not require reading unrelated engineering standards.
+
+Use the [central documentation index and task-specific reading paths](DOC_INDEX.md#reading-paths) to discover applicable issue, design, implementation, documentation, testing and integration requirements. Contributors must consult all authoritative requirements relevant to their activities and reassess applicability when scope changes.
+
 | Reference | Responsibility |
 | --- | --- |
-| [Project License](LICENSE) | Governing licensing terms. |
-| [Code of Conduct](CODE_OF_CONDUCT.md) | Community behavior, conduct reporting and moderation. |
-| [Security Policy](SECURITY.md) | Security reporting, coordinated disclosure and information protection. |
-| [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Issue management, development lifecycle, authorization and completion requirements. |
-| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, contribution review, approval, integration and repository protection requirements. |
-| [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Applicable development completion requirements. |
-| [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
-| [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Approved operational development environment, configuration, commands, quality verification and dependency maintenance. |
-| [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
-| [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative test resource, security verification, execution, evidence, contributor accountability, maintenance and exception requirements. |
-| [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
-| [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Authoritative AI-specific contribution, operational, attribution and accountability requirements. |
-| [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved work scope, acceptance criteria, decisions and verification evidence. |
-
-Consult the [central documentation index](DOC_INDEX.md) for additional applicable documentation as project requirements, standards and workflows are established.
+| [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Approved scope, decisions, authorization, acceptance criteria and evidence. |
+| [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Issue lifecycle, development authorization and completion; applicable [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done). |
+| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Review, approval, integration and repository protection. |
+| [AI Contributor Instructions](AGENTS.md) and [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Applicable AI operational instructions and AI-specific responsibilities. |
 
 Maintain governing requirements in their respective authoritative documents. Apply explicitly approved supersession and raise material conflicts or ambiguities for maintainer resolution rather than independently overriding applicable requirements.
 
@@ -196,7 +189,7 @@ Review and evaluate generated material before relying on it or submitting it for
 
 Perform applicable verification and retain sufficient evidence in accordance with the approved acceptance criteria, project standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
 
-Apply equivalent substantive verification requirements to human-authored, AI-assisted and authorized AI-generated contributions. Follow the [human and AI testing accountability requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#human-and-ai-testing-accountability), including applicable generated-resource evaluation, independently justified expected results, actual execution evidence, capability limitations and human oversight.
+Apply equivalent substantive verification requirements to human-authored, AI-assisted and authorized AI-generated contributions. Follow the [human and AI testing accountability requirements](docs/development/testing/CONTRIBUTOR_ACCOUNTABILITY.md#human-and-ai-testing-accountability), including applicable generated-resource evaluation, independently justified expected results, actual execution evidence, capability limitations and human oversight.
 
 AI-generated statements, summaries, proposed changes or reported execution results do not independently constitute verification evidence. Retrieve or inspect actual results and independently verify applicable repository operations and resulting state.
 
@@ -262,7 +255,7 @@ Asterweave was originally created by JA Sanborn. Preserve the established projec
 
 Contributors are recognized through the project's Git history and applicable contribution records. Additional acknowledgments may be included in AUTHORS.md where appropriate.
 
-Preserve applicable MPL source-code license notices and follow the approved [source licensing and attribution conventions](docs/development/CODE_STYLE.md#source-licensing-and-attribution). Include required notices and satisfy applicable licensing obligations when preparing project distributions.
+Preserve applicable MPL source-code license notices and follow the approved [source licensing and attribution conventions](docs/development/coding/LICENSING_AND_ATTRIBUTION.md#source-licensing-and-attribution). Include required notices and satisfy applicable licensing obligations when preparing project distributions.
 
 Do not remove or alter the substance of applicable license notices except as permitted by the governing license. Additional acknowledgment practices do not independently establish additional licensing conditions.
 
@@ -329,3 +322,10 @@ Prefer public project communication for ordinary questions, technical discussion
 Distinguish community feedback, proposals, approved decisions, planned work, implemented capabilities, verified outcomes and released software.
 
 The maintainer is responsible for applicable project announcements, communication policies and community channel administration. Establish additional official communication or support channels only when justified and explicitly approved.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

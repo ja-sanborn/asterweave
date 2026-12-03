@@ -36,3 +36,10 @@ No substantive guides are currently present. Instructional documentation will be
 - [Development Documentation](../development/README.md)
 - [Technical Contracts](../architecture/contracts/README.md)
 - [Samples](../../samples/README.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

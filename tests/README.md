@@ -43,7 +43,7 @@ Do not commit generated test reports or local verification artifacts. Protect co
 
 | Area | Responsibility |
 | --- | --- |
-| [Infrastructure Tests](infrastructure/README.md) | Maintained verification of approved development configuration and native testing facilities. |
+| [Infrastructure Tests](infrastructure/README.md) | Maintained verification of approved development configuration. |
 
 Use the canonical full-suite and applicable focused execution procedures in [Development and Testing Infrastructure](../docs/development/DEVELOPMENT_INFRASTRUCTURE.md). The infrastructure tests do not establish implemented engine behavior.
 
@@ -58,3 +58,10 @@ Use the canonical full-suite and applicable focused execution procedures in [Dev
 - [Testing Standards — Test Resources, Execution and Accountability](../docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
 - [Definition of Done](../docs/development/ISSUE_MANAGEMENT.md#definition-of-done)
 - [Security Policy](../SECURITY.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

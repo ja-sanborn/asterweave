@@ -22,6 +22,8 @@ Directory organization does not imply that corresponding product documentation o
 
 ## Essential Documentation
 
+This catalog describes governing responsibilities; it is not a universal required-reading list. Consult the applicable documents for the activity.
+
 | Document or Section | Responsibility |
 | --- | --- |
 | [Contributor Policy](CONTRIBUTING.md) | Authoritative contributor participation, responsibilities, accountability, licensing practices and community communication. |
@@ -33,13 +35,13 @@ Directory organization does not imply that corresponding product documentation o
 | [Issue Lifecycle and Native Statuses](docs/development/ISSUE_MANAGEMENT.md#issue-lifecycle-and-native-statuses) | Approved issue lifecycle and native workflow statuses. |
 | [Activation and Backlog Management](docs/development/ISSUE_MANAGEMENT.md#activation-and-backlog-management) | Issue activation and backlog management requirements. |
 | [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Repository-wide completion requirements for applicable development work. |
-| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, pull request, contribution review, approval, integration and repository protection requirements. |
+| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, pull request, contribution review, approval, integration and repository protection requirements. See the [subject index](docs/development/git-workflow/README.md). |
 | [Epic Completion and Closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure) | Epic completion and closure requirements. |
 | [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
-| [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Authoritative operational development environment, configuration, testing, quality verification and dependency maintenance. |
-| [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
-| [Coding Standards](docs/development/CODE_STYLE.md) | Authoritative source organization, naming, formatting, language conventions, source documentation, licensing, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
-| [Testing Standards](docs/development/TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
+| [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Authoritative operational development environment, configuration, testing, quality verification and dependency maintenance. See the [subject index](docs/development/infrastructure/README.md). |
+| [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. See the [subject index](docs/development/documentation/README.md). |
+| [Coding Standards](docs/development/CODE_STYLE.md) | Authoritative source organization, naming, formatting, language conventions, source documentation, licensing, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. See the [subject index](docs/development/coding/README.md). |
+| [Testing Standards](docs/development/TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. See the [subject index](docs/development/testing/README.md). |
 | [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Companion authoritative Testing Standards document covering test data, fixtures, test doubles, security verification, execution, evidence, contributor accountability, maintenance, review and exceptions. |
 | [Security Policy](SECURITY.md) | Authoritative vulnerability reporting, coordinated disclosure, contributor security, information protection and incident response requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
@@ -47,14 +49,19 @@ Directory organization does not imply that corresponding product documentation o
 
 ## Reading Paths
 
-| Audience | Recommended Starting Points |
-| --- | --- |
-| Community participants | Project README, Contributor Policy, Code of Conduct, and applicable community communication resources. |
-| Human contributors | Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Programming Language and Runtime Standards, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), Security Policy, and applicable GitHub issues. |
-| AI contributors | AI Contributor Instructions, AI Contributor Guidelines, Contributor Policy, Code of Conduct, Issue Management, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), applicable authoritative documentation, and applicable GitHub issues. |
-| Maintainers | Contributor Policy, Code of Conduct, Issue Management, Definition of Done, Git and Pull Request Workflow, Documentation Standards, Coding Standards, both Testing Standards documents, [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md), Security Policy, and applicable issue requirements and verification evidence. |
+Start with the [project README](README.md), [Contributor Policy](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security Policy](SECURITY.md) and [license](LICENSE) for essential participation and authority. AI contributors additionally begin with [AGENTS.md](AGENTS.md) and the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md). Maintainers apply the same governing requirements with their reserved approval responsibilities.
 
-These reading paths provide initial guidance. Consult all authoritative documentation applicable to the work being performed.
+| Activity | Direct starting points |
+| --- | --- |
+| Community participation | [Community communication](CONTRIBUTING.md#community-support-and-communication), [Discussions](https://github.com/ja-sanborn/asterweave/discussions), [Code of Conduct](CODE_OF_CONDUCT.md). |
+| Defects and proposals | [Issue classification](docs/development/ISSUE_MANAGEMENT.md#issue-classification-model), [intake and triage](docs/development/ISSUE_MANAGEMENT.md#issue-intake-and-triage), [community submission and promotion](docs/development/ISSUE_MANAGEMENT.md#community-submission-and-promotion-principles), [issue chooser](https://github.com/ja-sanborn/asterweave/issues/new/choose). Report vulnerabilities privately under [Security Policy](SECURITY.md#reporting-a-vulnerability). |
+| Requirements and design | [Activation and backlog management](docs/development/ISSUE_MANAGEMENT.md#activation-and-backlog-management), [critical decisions and scope amendments](docs/development/ISSUE_MANAGEMENT.md#critical-decisions-and-scope-amendments), [documentation authority](docs/development/DOCUMENTATION_STANDARDS.md#authority-precedence-and-conflict-resolution), [decision documentation](docs/development/documentation/DECISIONS_AND_STATUS.md#technical-decision-documentation), applicable issues and requirements/contracts. |
+| Documentation | [Documentation organization](docs/development/documentation/ORGANIZATION_AND_METADATA.md#documentation-organization-and-placement), [Markdown formatting](docs/development/documentation/PRESENTATION.md#markdown-formatting-and-readability), [reference verification](docs/development/documentation/REFERENCES_AND_NAVIGATION.md#reference-maintenance-and-verification), [documentation validation](docs/development/documentation/VALIDATION_AND_VERIFICATION.md#documentation-validation-and-verification), applicable directory README. |
+| Code and testing | [Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md), [Coding subject index](docs/development/coding/README.md), [Testing subject index](docs/development/testing/README.md), [canonical commands](docs/development/infrastructure/COMMANDS_AND_QUALITY_CHECKS.md#canonical-development-and-verification-commands), [source](src/README.md) and [tests](tests/README.md) responsibilities. |
+| Review and integration | [Governance and maintainer approval](docs/development/git-workflow/GOVERNANCE_AND_APPROVAL.md#governance-review-and-maintainer-approval), [PR preparation](docs/development/git-workflow/PULL_REQUESTS.md#pull-request-initiation-and-documentation), [contribution review](docs/development/git-workflow/CONTRIBUTION_REVIEW.md#contribution-review), [merge authority](docs/development/git-workflow/INTEGRATION_AND_CONFLICTS.md#merge-authority-and-integration-strategy), [PR template](.github/pull_request_template.md). |
+| Verification and completion | [Evidence requirements](docs/development/ISSUE_MANAGEMENT.md#progress-reporting-and-verification-evidence), [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done), [story completion](docs/development/ISSUE_MANAGEMENT.md#story-completion-cancellation-and-reopening), [epic closure](docs/development/ISSUE_MANAGEMENT.md#epic-completion-and-closure). |
+
+These starting points do not limit the governing requirements. Follow all applicable authoritative requirements, approved decisions and dependencies; retrieve additional sections when necessary. AI contributors follow the [context discovery and continuity requirements](docs/development/AI_CONTRIBUTOR_GUIDELINES.md#context-management-and-development-continuity).
 
 ## Repository Resources
 
@@ -83,3 +90,10 @@ Maintain documentation navigation as approved project requirements, documentatio
 Update affected directory indexes and central references when documentation is introduced, relocated, renamed or retired. Verify affected links and preserve the authority and substantive requirements of referenced documents.
 
 Follow the applicable [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md), [maintenance requirements](docs/development/ISSUE_MANAGEMENT.md#maintenance-and-evolution) and [AI contributor instructions](AGENTS.md).
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

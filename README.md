@@ -32,7 +32,7 @@ See the [Programming Language and Runtime Standards](docs/development/LANGUAGE_R
 
 ## Documentation
 
-Start with the [Central Documentation Index](DOC_INDEX.md) to find available project documentation and applicable authoritative requirements.
+Start with the [Central Documentation Index](DOC_INDEX.md) and its [task-specific reading paths](DOC_INDEX.md#reading-paths) to find available project documentation and applicable authoritative requirements.
 
 | Resource | Purpose |
 | --- | --- |
@@ -75,3 +75,10 @@ Independent games, integrations and other separately authored material may use d
 Asterweave was created by [JA Sanborn](https://github.com/ja-sanborn).
 
 See [AUTHORS.md](AUTHORS.md) and [NOTICE](NOTICE) for project attribution, contributor acknowledgment and licensing notices.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

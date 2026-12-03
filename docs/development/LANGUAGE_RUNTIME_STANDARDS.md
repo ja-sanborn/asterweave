@@ -79,7 +79,6 @@ verification alone does not establish application compatibility.
 
 The approved operational runtime provisioning, package management, testing
 and development commands are maintained in [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md).
-Permanent continuous integration remains a separate responsibility.
 
 ## 5. Application runtime
 
@@ -258,3 +257,10 @@ Consult relevant runtime-specific documentation for embedded and alternative
 execution environments. External compatibility references supplement, but do not
 replace, applicable verification evidence. Project standards govern permitted
 technology choices.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

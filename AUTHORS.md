@@ -11,3 +11,8 @@ This document acknowledges the original creator and contributors of the Asterwea
 Contributors are recognized through the project's Git history and applicable contribution records.
 
 Additional acknowledgments may be included as the project develops.
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |
