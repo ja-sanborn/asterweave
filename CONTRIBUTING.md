@@ -31,6 +31,7 @@ This document is the authoritative reference for project-level contributor parti
 | [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
 | [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative test resource, security verification, execution, evidence, contributor accountability, maintenance and exception requirements. |
 | [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
+| [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Authoritative AI-specific contribution, operational, attribution and accountability requirements. |
 | [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved work scope, acceptance criteria, decisions and verification evidence. |
 
 Consult the [central documentation index](DOC_INDEX.md) for additional applicable documentation as project requirements, standards and workflows are established.
@@ -174,6 +175,8 @@ Executing an explicitly authorized operation does not transfer the maintainer's 
 Human oversight must be appropriate to the scope, complexity, risks and consequences of the contribution. AI assistance does not eliminate the need for applicable review, verification or maintainer approval.
 
 ### Transparency and AI Disclosure
+
+Apply the contribution classifications, Agent/LLM/Version identification, artifact provenance, communication and document attribution conventions in the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md). Directly contributing AI agents must identify themselves even when the underlying contribution classification differs. Distinguish identification from authenticated account identity, legal authorship, copyright ownership, approval and verification responsibility. The approved guidelines govern AI-specific attribution; the existing material-involvement disclosure, human oversight and contribution-rights requirements remain applicable.
 
 Disclose material AI involvement in contributions through an applicable issue, pull request or other existing contribution record.
 

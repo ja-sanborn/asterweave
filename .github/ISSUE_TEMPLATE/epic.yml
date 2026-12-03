@@ -51,6 +51,7 @@ body:
       label: References
       description: >-
         Link relevant authoritative documents, decisions, issues or resources.
+        If material AI collaboration occurred, append Epic in collaboration with {Agent}/{LLM}/{Version} as the final acknowledgment line of the issue description for each materially contributing AI agent. Otherwise omit the acknowledgment. Follow the AI Contributor Guidelines in docs/development/AI_CONTRIBUTOR_GUIDELINES.md.
     validations:
       required: false
 type: Epic

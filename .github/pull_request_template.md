@@ -4,6 +4,12 @@ Use this template for authorized Asterweave pull requests.
 Use an approved structured pull request title. Complete each section
 according to the actual contribution and its development stage.
 
+For an AI-authored PR description, insert the following visible first line
+above all headings (replace the placeholders with the actual identity):
+Recorded by AI Agent: {Agent}/{LLM}/{Version}
+Omit the line for a human-authored description. Preserve applicable material
+AI disclosure below. See the AI Contributor Guidelines.
+
 Reference existing authoritative evidence rather than duplicate complete
 reports. Identify outstanding activities and material limitations accurately.
 

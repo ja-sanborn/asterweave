@@ -53,6 +53,7 @@ This standard governs documentation practices. It does not independently establi
 - [Documentation Maintenance and Lifecycle](#documentation-maintenance-and-lifecycle)
 - [Documentation Validation and Verification](#documentation-validation-and-verification)
 - [Related Documentation](#related-documentation)
+- [Contributors](#contributors)
 
 ## Documentation Authority and Responsibilities
 
@@ -566,6 +567,8 @@ Keep transient development progress, individual issue assignments, detailed appr
 Preserve applicable public-facing documentation boundaries established by approved project decisions. Historical development information should remain in appropriate historical references or development records rather than being introduced into the public project presentation without applicable approval.
 
 ## Human and AI Contributor Documentation
+
+Apply the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) as the authoritative AI-specific requirements, while retaining this standard for shared documentation responsibilities. For applicable design, technical and architectural documents, maintain a final `Contributors` section with a Contributor / Type table identifying reliably known material human contributors by name (Human) and AI contributors by the approved Agent/LLM/Version format (AI). Preserve existing entries and avoid duplicates; do not fabricate historical provenance. Apply prospectively, without mandatory retrospective annotation. Contributor acknowledgment does not establish copyright ownership, approval authority or verification responsibility.
 
 Human and AI contributors must follow the same applicable governing requirements, approved decisions, technical standards, licensing obligations, security responsibilities, authorization boundaries and verification requirements.
 
@@ -1980,3 +1983,10 @@ Consult applicable authoritative requirements according to their approved subjec
 - [Project License](../../LICENSE)
 - [Authors](../../AUTHORS.md)
 - [Notice](../../NOTICE)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

@@ -28,6 +28,7 @@ testing authority.
 - [Illustrative Examples](#illustrative-examples)
 - [Technical References](#technical-references)
 - [Related Documentation](#related-documentation)
+- [Contributors](#contributors)
 
 ## Test Data, Fixtures and Specialized Representations
 
@@ -3187,6 +3188,8 @@ Follow the authoritative Contributor Policy, project license, Coding Standards a
 
 ### Material AI Involvement and Disclosure
 
+Apply the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) for AI-specific testing and evidence responsibilities, compatible-environment execution and handoffs. Record actual runtime, verification subject, results and limitations; preserve failed and subsequent successful runs where material. An incompatible AI environment does not prevent otherwise permissible work, but static inspection and predictions cannot replace required runtime execution. Retain the existing authoritative result classifications, including Not performed for an applicable unexecuted check. Use proportionate verification and reuse evidence only where its continuing applicability is established. Preserve all required checks and approved exception procedures.
+
 Disclose material AI involvement in verification contributions according to the authoritative Contributor Policy.
 
 Applicable material involvement may include substantial AI-generated test implementations, verification designs, fixtures, reference calculations, technical analysis, failure investigation, execution, review and evidence synthesis.
@@ -3877,3 +3880,10 @@ determining the relevance of external guidance.
 - [Testing Directory](../../tests/README.md)
 - [Shared Formatting Configuration](../../.editorconfig)
 - [Project License](../../LICENSE)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

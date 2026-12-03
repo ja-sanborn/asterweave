@@ -19,6 +19,7 @@
 - [Pull Request Template Requirements](#pull-request-template-requirements)
 - [Technical References](#technical-references)
 - [Related Documentation](#related-documentation)
+- [Contributors](#contributors)
 
 ## Purpose and Scope
 
@@ -1280,6 +1281,8 @@ Identify evidence added after the relevant review, approval or integration activ
 Do not present retrospective documentation as contemporaneous review, approval or verification evidence.
 
 ### Contributor Attribution and AI-Assisted Development
+
+Follow the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) for AI-specific provenance and repository communication attribution. Begin AI-authored PR descriptions, comments, reviews and verification reports with `Recorded by AI Agent: {Agent}/{LLM}/{Version}`. Preserve required template content and material involvement disclosure. Authenticated account identity does not establish content authorship, human review or maintainer authorization. Preserve revision-specific evidence and distinct approval, integration and closure requirements.
 
 Preserve accurate contribution attribution, applicable provenance information and material AI involvement disclosures according to the Contributor Policy.
 
@@ -3320,3 +3323,10 @@ The following references provide information about Git and GitHub capabilities r
 - [Authors and Contributors](../../AUTHORS.md)
 - [Pull Request Template](../../.github/pull_request_template.md)
 - [Establish Git and Pull Request Workflow — ARCH-00066](https://github.com/ja-sanborn/asterweave/issues/66)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |
