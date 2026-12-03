@@ -1623,5 +1623,4 @@ Maintain the selected infrastructure, documentation, configuration and tests tog
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |

@@ -128,5 +128,4 @@ When approved standards or repository organization change, assess effects on the
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |

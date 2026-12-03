@@ -81,4 +81,4 @@ See [AUTHORS.md](AUTHORS.md) and [NOTICE](NOTICE) for project attribution, contr
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

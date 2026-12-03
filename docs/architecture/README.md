@@ -46,4 +46,4 @@ No substantive architectural or implementation design documents are currently pr
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

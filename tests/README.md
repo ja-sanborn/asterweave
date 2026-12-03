@@ -64,5 +64,4 @@ Use the canonical full-suite and applicable focused execution procedures in [Dev
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |

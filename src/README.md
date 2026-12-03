@@ -43,4 +43,4 @@ No product source implementation is currently present. Internal source organizat
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

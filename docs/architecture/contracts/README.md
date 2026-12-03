@@ -40,4 +40,4 @@ No technical contracts are currently present. Contracts will be introduced throu
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

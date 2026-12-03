@@ -328,5 +328,4 @@ The maintainer is responsible for applicable project announcements, communicatio
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |

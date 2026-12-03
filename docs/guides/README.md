@@ -42,4 +42,4 @@ No substantive guides are currently present. Instructional documentation will be
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

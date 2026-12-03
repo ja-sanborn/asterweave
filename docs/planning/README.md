@@ -39,4 +39,4 @@ No substantive planning documents are currently present. The initial development
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

@@ -40,4 +40,4 @@ As decision records are established, maintain their catalog here using their app
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

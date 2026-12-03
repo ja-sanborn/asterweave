@@ -43,5 +43,4 @@ Consult each directory's README for its responsibilities and available documenta
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |

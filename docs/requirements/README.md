@@ -41,4 +41,4 @@ No product requirements documents are currently present. Foundational product re
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

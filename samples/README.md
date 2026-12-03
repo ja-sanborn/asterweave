@@ -43,4 +43,4 @@ No samples or demonstration games are currently present. Sample resources and th
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

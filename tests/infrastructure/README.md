@@ -44,5 +44,4 @@ Initial controlled bootstrap probes, the six retired native tooling cases T01–
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |

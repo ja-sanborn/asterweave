@@ -170,4 +170,4 @@ Changes to this policy remain subject to the applicable project authorization an
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

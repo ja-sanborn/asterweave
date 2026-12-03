@@ -57,5 +57,4 @@ Additional development documentation will be introduced through subsequent appro
 | Contributor | Type |
 | --- | --- |
 | JA Sanborn | Human |
-| Unknown/Unknown/Unknown | AI |
 | ChatGPT/GPT/6.2 | AI |
