@@ -189,7 +189,7 @@ Review and evaluate generated material before relying on it or submitting it for
 
 Perform applicable verification and retain sufficient evidence in accordance with the approved acceptance criteria, project standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
 
-Apply equivalent substantive verification requirements to human-authored, AI-assisted and authorized AI-generated contributions. Follow the [human and AI testing accountability requirements](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#human-and-ai-testing-accountability), including applicable generated-resource evaluation, independently justified expected results, actual execution evidence, capability limitations and human oversight.
+Apply equivalent substantive verification requirements to human-authored, AI-assisted and authorized AI-generated contributions. Follow the [human and AI testing accountability requirements](docs/development/testing/CONTRIBUTOR_ACCOUNTABILITY.md#human-and-ai-testing-accountability), including applicable generated-resource evaluation, independently justified expected results, actual execution evidence, capability limitations and human oversight.
 
 AI-generated statements, summaries, proposed changes or reported execution results do not independently constitute verification evidence. Retrieve or inspect actual results and independently verify applicable repository operations and resulting state.
 
@@ -255,7 +255,7 @@ Asterweave was originally created by JA Sanborn. Preserve the established projec
 
 Contributors are recognized through the project's Git history and applicable contribution records. Additional acknowledgments may be included in AUTHORS.md where appropriate.
 
-Preserve applicable MPL source-code license notices and follow the approved [source licensing and attribution conventions](docs/development/CODE_STYLE.md#source-licensing-and-attribution). Include required notices and satisfy applicable licensing obligations when preparing project distributions.
+Preserve applicable MPL source-code license notices and follow the approved [source licensing and attribution conventions](docs/development/coding/LICENSING_AND_ATTRIBUTION.md#source-licensing-and-attribution). Include required notices and satisfy applicable licensing obligations when preparing project distributions.
 
 Do not remove or alter the substance of applicable license notices except as permitted by the governing license. Additional acknowledgment practices do not independently establish additional licensing conditions.
 

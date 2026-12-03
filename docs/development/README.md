@@ -27,13 +27,13 @@ Maintain substantive governing requirements in their respective authoritative do
 | Document | Responsibility |
 | --- | --- |
 | [Issue Management](ISSUE_MANAGEMENT.md) | Authoritative issue taxonomy, lifecycle, development workflow and completion requirements. |
-| [Git and Pull Request Workflow](GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, contribution review, pull request, integration and repository protection requirements. |
+| [Git and Pull Request Workflow](GIT_WORKFLOW.md) | Authoritative Git branching, commit, development traceability, contribution review, pull request, integration and repository protection requirements. See the [subject index](git-workflow/README.md). |
 | [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative programming language, runtime, portability, compatibility and dependency requirements. |
-| [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md) | Authoritative approved development environment, operational commands, testing and dependency maintenance. |
-| [Documentation Standards](DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. |
+| [Development and Testing Infrastructure](DEVELOPMENT_INFRASTRUCTURE.md) | Authoritative approved development environment, operational commands, testing and dependency maintenance. See the [subject index](infrastructure/README.md). |
+| [Documentation Standards](DOCUMENTATION_STANDARDS.md) | Authoritative documentation authority, organization, presentation, decision records, references, accountability, review, maintenance and verification requirements. See the [subject index](documentation/README.md). |
 | [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) | Authoritative AI-specific operating modes, attribution, engineering behavior, verification, continuity and instruction security. |
-| [Coding Standards](CODE_STYLE.md) | Authoritative source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. |
-| [Testing Standards](TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
+| [Coding Standards](CODE_STYLE.md) | Authoritative source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting formats, accountability, review and maintenance requirements. See the [subject index](coding/README.md). |
+| [Testing Standards](TESTING_STANDARDS.md) | Primary entry point for the authoritative Testing Standards, including testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. See the [subject index](testing/README.md). |
 | [Testing Standards — Test Resources, Execution and Accountability](TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Companion authoritative Testing Standards document covering test data, fixtures, test doubles, security verification, execution, evidence, contributor accountability, maintenance, review and exceptions. |
 
 The two Testing Standards documents collectively establish one authoritative testing standard. Consult both documents according to their applicable responsibilities.
