@@ -153,8 +153,7 @@ This document does not independently establish or modify:
 - Programming language, runtime or dependency policies.
 - Coding, documentation or testing standards.
 - Development tooling or automated testing infrastructure.
-- CI execution, provisioning and maintenance, governed by [Continuous Integration](CONTINUOUS_INTEGRATION.md).
-- Deployment and release automation.
+- Continuous integration, deployment or release automation.
 - CodeQL configuration or other deferred security infrastructure.
 - General contributor, community or security policies.
 
@@ -2229,8 +2228,6 @@ Distinguish integration strategy requirements from permitted working branch sync
 
 Maintain applicable native repository merge settings and protections consistently with the approved integration strategy.
 
-Apply the [Continuous Integration](CONTINUOUS_INTEGRATION.md) verification requirements to applicable integrations, including separately authorized controlled establishment. Establish the actual tested prospective merge revision, base freshness, head approval and native check evidence before integration. The CI requirement remains binding under the sole-maintainer route and the administrator PR-only integration privilege. Apply the approved protection restoration and verification procedure when evidence or enforcement becomes unavailable.
-
 ### Integration Commit Messages
 
 Use clear and meaningful integration commit messages according to the approved commit conventions and actual integrated changes.
@@ -2394,8 +2391,6 @@ Repeat or supplement applicable verification where necessary to establish requir
 Verify applicable working branch retirement and relevant issue state according to the approved branch lifecycle and issue management requirements.
 
 Distinguish verification of integrated version-controlled changes from verification of separate native configuration changes.
-
-Reconcile the actual squash revision and its separate `main` push execution under [Continuous Integration](CONTINUOUS_INTEGRATION.md). Preserve the run, attempt, job, check identity, triggering SHA and checkout evidence. If post-integration verification fails, preserve the result, stop affected reliance and obtain applicable authorization for recovery.
 
 ### Integration Evidence and Issue Completion
 
@@ -2923,8 +2918,6 @@ Do not introduce code owner review requirements, mandatory signing requirements,
 
 Maintain applicable detailed pull request rule parameters consistently with the approved repository configuration.
 
-Once separately authorized and activated, require the single approved CI check under [Continuous Integration](CONTINUOUS_INTEGRATION.md) in `main-integrity` (ID `28519469`). Verify the exact native context `CI Verification`, its approved GitHub Actions source and eligibility before configuration. Apply strict freshness with no creation exemption and keep the integrity bypass list empty. Preserve the otherwise applicable rules, and obtain explicit approval for changes.
-
 ### Main Integration Ruleset
 
 Maintain the active `main-integration` branch ruleset targeting the repository default branch.
@@ -3313,7 +3306,6 @@ The following references provide information about Git and GitHub capabilities r
 - [Development Documentation](README.md)
 - [Contributor Policy](../../CONTRIBUTING.md)
 - [AI Contributor Instructions](../../AGENTS.md)
-- [Continuous Integration](CONTINUOUS_INTEGRATION.md)
 - [Issue Management](ISSUE_MANAGEMENT.md)
 - [Definition of Done](ISSUE_MANAGEMENT.md#definition-of-done)
 - [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md)

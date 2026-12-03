@@ -2,7 +2,7 @@
 
 ## Purpose and Scope
 
-This document establishes the approved operational development and testing infrastructure for Asterweave. It applies to human and AI contributors and maintainers. [Continuous Integration](CONTINUOUS_INTEGRATION.md) governs hosted CI, including secure runtime provisioning and revision-specific execution. The approved development record is [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68).
+This document establishes the approved operational development and testing infrastructure for Asterweave. It applies to human and AI contributors and maintainers. It does not establish product architecture, an engine runtime dependency or permanent continuous integration. The approved development record is [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68).
 
 ## Contents
 
@@ -27,8 +27,6 @@ This document establishes the approved operational development and testing infra
 ## Authority and Responsibilities
 
 This document is authoritative for approved infrastructure and operational procedures. The related governing standards retain their substantive authority. Actual configuration resources establish the machine-readable configuration; resolve material conflicts through the applicable authorization process. Use the central documentation index and directory README files for navigation. The approved design, temporary verification procedures, dispositions and actual evidence remain in the development issue.
-
-Use the shared approved runtime, dependency preparation and canonical suite in both local and CI verification. Follow [Continuous Integration](CONTINUOUS_INTEGRATION.md) for the hosted environment, provisioned executable provenance, native run evidence, applicable authorizations and remote troubleshooting.
 
 Apply equivalent substantive requirements to human and AI contributors. Do not confuse source inspection, actual direct or remote execution, retrieved native evidence, maintainer-provided observations, assumptions and predictions. Writing JavaScript does not itself require a local Node.js runtime; official executable verification requires a suitable approved environment. Detailed AI-specific policies remain separate.
 
@@ -1541,11 +1539,11 @@ Do not introduce unapproved dependencies, deliberately vulnerable packages or mi
 
 ### Workflow Dependency Maintenance
 
-Preserve the historical ARCH-00068 temporary workflow dependency selection, full-commit pinning and evidence. Its case-specific security disposition applied only to that bootstrap.
+Preserve the approved temporary workflow dependency selection, security and full-commit-SHA pinning requirements during ARCH-00068 verification.
 
-The permanent [Continuous Integration](CONTINUOUS_INTEGRATION.md) workflow uses native Git acquisition and independently verified Node.js provisioning with zero external action or reusable workflow references. Preserve the existing npm-only Dependabot configuration and defer GitHub Actions ecosystem version updates. Reassess applicable dependency identity, update behavior, compatibility and execution security if an authorized external reference is introduced.
+Defer permanent GitHub Actions ecosystem version-update configuration to the applicable approved continuous integration decisions under ARCH-00069.
 
-Monitor hosted runner packages, supporting libraries, runtime releases, bundled npm and signing trust resources under the CI maintenance requirements.
+Evaluate actual workflow dependencies, update behavior, compatibility and applicable execution security before adopting workflow dependency maintenance configuration.
 
 Do not introduce permanent workflow implementation, elevated credentials or additional security privileges solely to support future dependency-update proposals.
 
@@ -1601,13 +1599,12 @@ Obtain explicit approval before adoption or material modification of automated e
 
 Do not introduce arbitrary project-size thresholds or mandatory adoption schedules without demonstrated requirements.
 
-Maintain the selected infrastructure, documentation, configuration and tests together. Assess current release maintenance and justified tool changes, obtain applicable approval and verify actual resulting behavior. Maintain [Continuous Integration](CONTINUOUS_INTEGRATION.md) alongside the shared infrastructure and preserve the separate authority for AI-specific contribution policies and product implementation. Maintain actual design authorization, bootstrap procedures, verification outcomes and dispositions in the applicable issue. Apply the [Documentation Standards](DOCUMENTATION_STANDARDS.md) to all affected resources.
+Maintain the selected infrastructure, documentation, configuration and tests together. Assess current release maintenance and justified tool changes, obtain applicable approval and verify actual resulting behavior. Preserve separate responsibilities for permanent continuous integration, AI-specific contribution policies and product implementation. Maintain actual design authorization, bootstrap procedures, verification outcomes and dispositions in the applicable issue. Apply the [Documentation Standards](DOCUMENTATION_STANDARDS.md) to all affected resources.
 
 ## Related Documentation
 
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Development Documentation](README.md)
-- [Continuous Integration](CONTINUOUS_INTEGRATION.md)
 - [Programming Language and Runtime Standards](LANGUAGE_RUNTIME_STANDARDS.md)
 - [Coding Standards](CODE_STYLE.md)
 - [Testing Standards](TESTING_STANDARDS.md)
