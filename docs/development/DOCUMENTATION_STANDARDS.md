@@ -412,6 +412,7 @@ Use the following terminology consistently when expressing requirements and reco
 | should | A recommended practice from which material deviations require justification. |
 | should not | A discouraged practice for which material deviations require justification. |
 | may | A permitted choice. |
+| can | Capability or possibility; not permission. |
 
 Use ordinary imperative wording where it clearly establishes an applicable requirement.
 

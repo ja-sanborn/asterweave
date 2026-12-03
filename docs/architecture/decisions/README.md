@@ -34,3 +34,10 @@ As decision records are established, maintain their catalog here using their app
 - [Requirements](../../requirements/README.md)
 - [Issue Management](../../development/ISSUE_MANAGEMENT.md)
 - [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |

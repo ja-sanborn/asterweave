@@ -35,3 +35,10 @@ No product requirements documents are currently present. Foundational product re
 - [Architecture](../architecture/README.md)
 - [Planning](../planning/README.md)
 - [Issue Management](../development/ISSUE_MANAGEMENT.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |

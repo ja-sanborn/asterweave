@@ -113,7 +113,7 @@ Testing-specific requirements are governed by the [Testing Standards](TESTING_ST
 
 ### Authority, Precedence and Conflict Resolution
 
-Apply all applicable approved requirements according to their subject and scope, following the authority, precedence and conflict resolution requirements established in the Documentation Standards.
+Apply the [authority, precedence and conflict resolution requirements](DOCUMENTATION_STANDARDS.md#authority-precedence-and-conflict-resolution) in the Documentation Standards according to the subject and scope of applicable approved requirements.
 
 Do not infer precedence solely from a document's filename, location, revision date, publication date, author or presentation.
 
@@ -145,15 +145,7 @@ Preserve historical and superseded information where required for traceability. 
 
 ### Requirement Terminology
 
-Use requirement terminology consistently with the Documentation Standards.
-
-| Term | Meaning |
-|---|---|
-| must | A mandatory requirement. |
-| must not | A prohibition. |
-| should | A recommended practice from which material deviations require justification. |
-| should not | A discouraged practice for which material deviations require justification. |
-| may | A permitted choice. |
+Apply the authoritative [requirement terminology](DOCUMENTATION_STANDARDS.md#requirement-terminology) in the Documentation Standards, including mandatory requirements, prohibitions, recommendations, permitted choices and capability distinctions.
 
 Prefer lowercase requirement terminology in ordinary coding standards documentation.
 
@@ -5520,7 +5512,7 @@ External references do not independently amend project requirements, authorize a
 | Licensing | [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/), [MPL FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/), [Mozilla License Headers](https://www.mozilla.org/en-US/MPL/headers/), [SPDX MPL-2.0 Identifier](https://spdx.org/licenses/MPL-2.0.html) |
 | Engineering design patterns | [Design Patterns: Elements of Reusable Object-Oriented Software](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610) |
 | Defensive coding | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/), [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [Prototype Pollution Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html), [Error Handling](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html), [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) |
-| HTML | [WHATWG HTML Standard](https://html.spec.whatwg.org/) |
+| HTML | [WHATWG HTML Standard](https://html.spec.whatwg.org/multipage/) |
 | CSS | [CSS Syntax](https://www.w3.org/TR/css-syntax/), [CSS Custom Properties](https://www.w3.org/TR/css-variables/) |
 | JSON | [RFC 8259](https://www.rfc-editor.org/info/rfc8259/) |
 | YAML | [YAML 1.2.2 Specification](https://yaml.org/spec/1.2.2/) |

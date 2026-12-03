@@ -2049,7 +2049,7 @@ Use automated verification evidence together with other required documentation, 
 
 Do not introduce mandatory workflow triggers, job names, runner platforms, execution commands, quality gates or automated reporting infrastructure through these Testing Standards.
 
-Establish specific continuous integration and automated enforcement responsibilities through their applicable approved workflow and infrastructure decisions.
+Establish any future automated enforcement responsibilities only through separately approved workflow and infrastructure decisions. Canceled continuous integration work is not a required foundation outcome.
 
 ### Product and Target Environment Verification
 
@@ -3857,7 +3857,7 @@ determining the relevance of external guidance.
 | [RFC 8259](https://www.rfc-editor.org/info/rfc8259/) | JSON representation characteristics |
 | [NIST IR 8397](https://csrc.nist.gov/pubs/ir/8397/final) | Complementary security and developer verification |
 | [NIST Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final) | Secure engineering practices |
-| [MITRE CWE-20](https://cwe.mitre.org/data/definitions/20.html) | Input validation risks |
+| [MITRE CWE-20](https://cwe.mitre.org/data/definitions/20) | Input validation risks |
 | [MITRE CWE-404](https://cwe.mitre.org/data/definitions/404.html) | Resource lifecycle risks |
 | [GitHub — Workflow Run Logs](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs) | Execution evidence and investigation |
 | [Node.js Release Lifecycle](https://nodejs.org/en/about/previous-releases) | Runtime lifecycle and maintenance |

@@ -164,3 +164,10 @@ The maintainer is responsible for maintaining and applying this policy consisten
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) for contributor participation and accountability requirements and [SECURITY.md](SECURITY.md) for security reporting and information protection.
 
 Changes to this policy remain subject to the applicable project authorization and documentation maintenance requirements.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |

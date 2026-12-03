@@ -51,3 +51,11 @@ Additional development documentation will be introduced through subsequent appro
 - [Shared Formatting Configuration](../../.editorconfig)
 - [Security Policy](../../SECURITY.md)
 - [AI Contributor Instructions](../../AGENTS.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

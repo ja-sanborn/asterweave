@@ -3293,8 +3293,8 @@ The following references provide information about Git and GitHub capabilities r
 | Structured commit conventions | [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) |
 | Git synchronization and conflict resolution | [Git merge](https://git-scm.com/docs/git-merge) |
 | History-preserving corrective changes | [Git revert](https://git-scm.com/docs/git-revert) |
-| Pull requests | [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) |
-| Pull request reviews | [About pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews) |
+| Pull requests | [About pull requests](https://docs.github.com/en/pull-requests/reference/pull-requests) |
+| Pull request reviews | [About pull request reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews) |
 | Integration strategies | [About merge methods on GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github) |
 | Revision-bound integration | [REST API endpoints for pull requests](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request) |
 | Repository protection | [About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) |

@@ -33,14 +33,15 @@ Consult each directory's README for its responsibilities and available documenta
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)
-- [Contributor Policy](../CONTRIBUTING.md)
-- [Code of Conduct](../CODE_OF_CONDUCT.md)
-- [Issue Management](development/ISSUE_MANAGEMENT.md)
-- [Git and Pull Request Workflow](development/GIT_WORKFLOW.md)
-- [Programming Language and Runtime Standards](development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Documentation Standards](development/DOCUMENTATION_STANDARDS.md)
-- [Coding Standards](development/CODE_STYLE.md)
-- [Testing Standards](development/TESTING_STANDARDS.md)
-- [Testing Standards — Test Resources, Execution and Accountability](development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md)
-- [Security Policy](../SECURITY.md)
-- [AI Contributor Instructions](../AGENTS.md)
+- [Contributor Policy](../CONTRIBUTING.md)
+- [Development Documentation](development/README.md)
+- [Task-specific reading paths](../DOC_INDEX.md#reading-paths)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

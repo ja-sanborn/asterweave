@@ -38,6 +38,7 @@ section or responsibility is identified.
 - [Illustrative Examples](#illustrative-examples)
 - [Technical References](#technical-references)
 - [Related Documentation](#related-documentation)
+- [Contributors](#contributors)
 
 ### Test Resources, Execution and Accountability
 
@@ -177,7 +178,7 @@ Testing technology, infrastructure configuration and automated verification mech
 
 ### Authority, Precedence and Conflict Resolution
 
-Apply all applicable approved requirements according to their subject and scope, following the authority, precedence and conflict resolution requirements established in the Documentation Standards.
+Apply the [authority, precedence and conflict resolution requirements](DOCUMENTATION_STANDARDS.md#authority-precedence-and-conflict-resolution) in the Documentation Standards according to the subject and scope of applicable approved requirements.
 
 Do not infer precedence solely from a document's filename, location, revision date, publication date, author or presentation.
 
@@ -213,15 +214,7 @@ Preserve historical and superseded information where required for traceability. 
 
 ### Requirement Terminology
 
-Use requirement terminology consistently with the Documentation Standards.
-
-| Term | Meaning |
-|---|---|
-| must | A mandatory requirement. |
-| must not | A prohibition. |
-| should | A recommended practice from which material deviations require justification. |
-| should not | A discouraged practice for which material deviations require justification. |
-| may | A permitted choice. |
+Apply the authoritative [requirement terminology](DOCUMENTATION_STANDARDS.md#requirement-terminology) in the Documentation Standards, including mandatory requirements, prohibitions, recommendations, permitted choices and capability distinctions.
 
 Prefer lowercase requirement terminology in ordinary testing standards documentation.
 
@@ -4709,3 +4702,11 @@ determining the relevance of external guidance.
 - [Testing Directory](../../tests/README.md)
 - [Shared Formatting Configuration](../../.editorconfig)
 - [Project License](../../LICENSE)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

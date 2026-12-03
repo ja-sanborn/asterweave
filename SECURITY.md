@@ -279,3 +279,10 @@ AI contributors must not independently bypass repository security safeguards or 
 The maintainer must maintain an appropriate means of receiving or reviewing applicable repository security alerts. Investigate and resolve alerts according to the security incident response requirements of this policy.
 
 Changes to repository security safeguards require applicable maintainer approval. Preserve unrelated repository settings and protections.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |

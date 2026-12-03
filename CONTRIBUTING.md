@@ -18,23 +18,16 @@ This policy governs participation in the canonical Asterweave project. It does n
 
 This document is the authoritative reference for project-level contributor participation requirements. Follow applicable approved project policies, standards, requirements and decisions.
 
+Universally applicable obligations include the [project license](LICENSE), this policy, the [Code of Conduct](CODE_OF_CONDUCT.md), the [Security Policy](SECURITY.md), and maintainer authorization boundaries. Ordinary community participation does not require reading unrelated engineering standards.
+
+Use the [central documentation index and task-specific reading paths](DOC_INDEX.md#reading-paths) to discover applicable issue, design, implementation, documentation, testing and integration requirements. Contributors must consult all authoritative requirements relevant to their activities and reassess applicability when scope changes.
+
 | Reference | Responsibility |
 | --- | --- |
-| [Project License](LICENSE) | Governing licensing terms. |
-| [Code of Conduct](CODE_OF_CONDUCT.md) | Community behavior, conduct reporting and moderation. |
-| [Security Policy](SECURITY.md) | Security reporting, coordinated disclosure and information protection. |
-| [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Issue management, development lifecycle, authorization and completion requirements. |
-| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Authoritative Git branching, commit, contribution review, approval, integration and repository protection requirements. |
-| [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done) | Applicable development completion requirements. |
-| [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
-| [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) | Approved operational development environment, configuration, commands, quality verification and dependency maintenance. |
-| [Testing Standards](docs/development/TESTING_STANDARDS.md) | Authoritative testing foundations, organization, conventions, behavioral verification, reliability and coverage requirements. |
-| [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) | Authoritative test resource, security verification, execution, evidence, contributor accountability, maintenance and exception requirements. |
-| [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
-| [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Authoritative AI-specific contribution, operational, attribution and accountability requirements. |
-| [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved work scope, acceptance criteria, decisions and verification evidence. |
-
-Consult the [central documentation index](DOC_INDEX.md) for additional applicable documentation as project requirements, standards and workflows are established.
+| [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Approved scope, decisions, authorization, acceptance criteria and evidence. |
+| [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Issue lifecycle, development authorization and completion; applicable [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done). |
+| [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) | Review, approval, integration and repository protection. |
+| [AI Contributor Instructions](AGENTS.md) and [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Applicable AI operational instructions and AI-specific responsibilities. |
 
 Maintain governing requirements in their respective authoritative documents. Apply explicitly approved supersession and raise material conflicts or ambiguities for maintainer resolution rather than independently overriding applicable requirements.
 
@@ -329,3 +322,11 @@ Prefer public project communication for ordinary questions, technical discussion
 Distinguish community feedback, proposals, approved decisions, planned work, implemented capabilities, verified outcomes and released software.
 
 The maintainer is responsible for applicable project announcements, communication policies and community channel administration. Establish additional official communication or support channels only when justified and explicitly approved.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

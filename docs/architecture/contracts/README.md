@@ -34,3 +34,10 @@ No technical contracts are currently present. Contracts will be introduced throu
 - [Decision Records](../decisions/README.md)
 - [Requirements](../../requirements/README.md)
 - [Programming Language and Runtime Standards](../../development/LANGUAGE_RUNTIME_STANDARDS.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |

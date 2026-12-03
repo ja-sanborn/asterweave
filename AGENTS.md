@@ -8,30 +8,13 @@ JA Sanborn created [Asterweave](https://github.com/ja-sanborn/asterweave). The p
 
 ## Authority and Required Reading
 
-Identify the contributing AI agent as specified in the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md). Consult that document for applicable AI-specific requirements before affected work; follow the shared standards for their respective disciplines.
+Identify the contributing AI agent and consult the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) before affected work. Follow shared standards for their respective disciplines.
 
-Before proposing or performing work, inspect the current repository, applicable GitHub issues and relevant authoritative documentation.
+Inspect the current repository, applicable GitHub issues, approved scope, decisions, dependencies and relevant authoritative documentation before proposing or performing work. Start with the [project overview](README.md) and [central documentation index and task-specific reading paths](DOC_INDEX.md#reading-paths). Consult the [license](LICENSE), [creator and contributor attribution](AUTHORS.md), [notices](NOTICE), [Contributor Policy](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md) for universally applicable obligations.
 
-- [README.md](README.md) provides the project overview.
-- [DOC_INDEX.md](DOC_INDEX.md) provides central documentation navigation.
-- [LICENSE](LICENSE) governs licensing.
-- [AUTHORS.md](AUTHORS.md) acknowledges the original creator and contributors.
-- [NOTICE](NOTICE) records project copyright, attribution and licensing notices.
-- [CONTRIBUTING.md](CONTRIBUTING.md) governs contributor participation, responsibilities, accountability, licensing practices and community communication.
-- [AI_CONTRIBUTOR_GUIDELINES.md](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) governs AI-specific operating modes, provenance, communication, engineering behavior, verification, continuity and instruction security.
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) governs community conduct, confidential conduct reporting and moderation.
-- [LANGUAGE_RUNTIME_STANDARDS.md](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) governs language, runtime, portability and dependencies.
-- [DEVELOPMENT_INFRASTRUCTURE.md](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) governs approved operational tooling, environment preparation, configuration, execution and dependency maintenance.
-- [DOCUMENTATION_STANDARDS.md](docs/development/DOCUMENTATION_STANDARDS.md) governs documentation authority, organization, naming, presentation, technical decision records, references, accountability, review, maintenance and verification.
-- [CODE_STYLE.md](docs/development/CODE_STYLE.md) governs source organization, coding conventions, source documentation, licensing notices, engineering quality, defensive coding, supporting resource formats, coding accountability, review and maintenance.
-- [TESTING_STANDARDS.md](docs/development/TESTING_STANDARDS.md) and [TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) together govern testing principles, organization, conventions, behavioral verification, coverage, test resources, security verification, execution, evidence, accountability, maintenance and exceptions.
-- [ISSUE_MANAGEMENT.md](docs/development/ISSUE_MANAGEMENT.md) governs issue management, workflow, closure and the [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done).
-- [GIT_WORKFLOW.md](docs/development/GIT_WORKFLOW.md) governs Git branching, commits, development traceability, pull requests, contribution review, approval, integration and repository protection.
-- [SECURITY.md](SECURITY.md) governs vulnerability reporting, coordinated disclosure, contributor security responsibilities, sensitive-information protection and security incident response.
+Retrieve task-relevant authoritative sections progressively according to scope and risk. Detect truncated or incomplete retrieval, resolve missing context before affected work, and avoid repeatedly retrieving unchanged records whose applicability remains established. Consult the [AI context management and development continuity requirements](docs/development/AI_CONTRIBUTOR_GUIDELINES.md#context-management-and-development-continuity). Do not depend on historical conversations, persistent AI memory or particular AI products.
 
-GitHub Issues are the authoritative backlog. Applicable issues establish approved scope, requirements, acceptance criteria, approved decisions and evidence. Follow current approved requirements and explicit supersession. Treat historical implementation, retired documentation and unapproved proposals as context. Surface missing, ambiguous or conflicting requirements and seek maintainer resolution when necessary.
-
-The central documentation index and directory README files provide navigation and describe approved organizational responsibilities. Consult authoritative documents for substantive governing requirements.
+GitHub Issues are the authoritative backlog and approved issue-specific scope, requirements, criteria, decisions, authorization and evidence. Apply [documentation authority, precedence and conflict resolution](docs/development/DOCUMENTATION_STANDARDS.md#authority-precedence-and-conflict-resolution) and explicit supersession. Historical implementation, retired documentation, unapproved proposals, conversation summaries and observed implementation do not independently establish requirements or authorization. Surface unresolved material conflicts before affected work. Indexes and directory READMEs provide navigation and organizational responsibilities, not competing authority.
 
 ## Maintainer Authorization
 
@@ -57,71 +40,39 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_COND
 
 ## Repository Organization
 
-Place resources according to their primary responsibilities. Consult the applicable directory README before introducing or reorganizing resources.
+Consult the applicable directory README before introducing or reorganizing resources: [src/](src/README.md) for first-party implementation, [docs/](docs/README.md) for project documentation, [tests/](tests/README.md) for verification resources, and [samples/](samples/README.md) for examples.
 
-- [src/](src/README.md) contains first-party product source code and associated implementation resources.
-- [docs/](docs/README.md) contains organized project documentation, subject to justified repository-level exceptions.
-- [tests/](tests/README.md) contains test implementations and supporting verification resources.
-- [samples/](samples/README.md) contains samples, examples and demonstration resources.
+Apply [documentation organization and placement](docs/development/DOCUMENTATION_STANDARDS.md#documentation-organization-and-placement), [navigation and directory README requirements](docs/development/DOCUMENTATION_STANDARDS.md#documentation-navigation-and-directory-readme-files) and applicable directory responsibilities. Obtain approval for material organizational changes; avoid speculative hierarchies, maintain affected navigation and verify references. Distinguish organization from implementation.
 
-Use the [central documentation index](DOC_INDEX.md) and directory README files to locate applicable documentation. Maintain authoritative documents in their approved locations and cross-reference rather than duplicate governing requirements.
-
-Follow the [Documentation Standards](docs/development/DOCUMENTATION_STANDARDS.md) and approved directory responsibilities when creating, organizing, identifying, formatting, referencing and maintaining documentation. Obtain maintainer approval for material organizational changes, including changes to principal directory responsibilities, documentation hierarchy and authoritative document locations. Do not introduce premature source, test or sample hierarchies.
-
-Maintain README files in established project-content directories and update affected navigation when significant resources or organizational responsibilities change. Verify affected references and distinguish established organization from implemented capabilities.
-
-Follow the repository's [.gitignore](.gitignore) exclusions. Do not commit credentials, private game content, local saves, generated distributions or other excluded local artifacts. Ignore rules do not constitute a security boundary or authorize technologies and dependencies.
+Follow [.gitignore](.gitignore); never commit credentials, private game content, local saves, generated distributions or excluded local artifacts. Ignore rules do not constitute a security boundary or authorize technologies or dependencies.
 
 ## Programming Language and Runtime
 
-Follow the authoritative [language and runtime standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md).
+Apply the [Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md). Use standard ECMAScript, native ES modules and finalized features supported by applicable targets. Preserve engine platform independence, key-boundary validation and zero third-party engine runtime dependencies. Obtain explicit approval for permitted application or development dependencies.
 
-- Use standard ECMAScript and native ES modules.
-- Use only finalized language features supported by applicable target environments.
-- Use the approved Node.js development runtime for official verification without introducing Node.js dependencies into the engine.
-- Follow [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) for actual runtime and npm readiness, package configuration and controlled dependency preparation. Arrange approved remote verification if the local environment is unsuitable.
-- Preserve engine platform independence and validate external inputs at the required boundaries.
-- Do not introduce third-party engine runtime dependencies.
-- Obtain explicit maintainer approval before introducing permitted application or development dependencies.
-- Do not claim compatibility without appropriate verification evidence.
+Use [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md#development-environment) for approved Node.js and npm readiness, controlled dependency preparation and execution. Arrange an authorized compatible environment when local execution is unsuitable. Do not claim compatibility without appropriate evidence.
 
 ## Coding Standards
 
-Follow the authoritative [Coding Standards](docs/development/CODE_STYLE.md) when creating, modifying, reviewing and verifying applicable implementation resources.
+Apply the [Coding Standards](docs/development/CODE_STYLE.md#contents) and [EditorConfig](.editorconfig) to applicable implementation resources, including source organization, naming, formatting, language, encapsulation, JSDoc, licensing, defensive coding and supporting formats. Preserve meaningful content and specialized representations; formatting conformity alone is not coding conformity.
 
-- Apply approved source organization, naming, formatting, JavaScript, module, encapsulation and supporting-format conventions.
-- Maintain accurate source documentation and comments, including applicable JSDoc coverage, and preserve required source licensing notices and attribution.
-- Apply approved engineering principles, design-pattern guidance, maintainability and defensive coding requirements without introducing unapproved architecture, interfaces or dependencies.
-- Follow the shared [EditorConfig configuration](.editorconfig) where applicable. Preserve meaningful content and specialized resource representations. EditorConfig conformity does not establish comprehensive coding conformity.
-- Follow [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) for applicable native syntax checks and Git diagnostics; do not introduce unapproved linting, formatting or static-analysis tooling.
-- Review generated and automatically modified implementation resources against authoritative requirements. Verify actual interfaces, dependencies, behavior, documentation and applicable verification evidence.
-- Maintain coding conformity incrementally. Correct material in-scope problems, preserve unrelated work and follow approved variation, exception and standards amendment requirements.
-
-Apply the same substantive coding requirements to human-authored, AI-assisted and authorized AI-generated implementation resources. Preserve contributor autonomy, human oversight, maintainer authority and separate authorization boundaries.
+Review generated or automatically modified resources against approved requirements, actual interfaces, dependencies, behavior and evidence. Use [approved native diagnostics](docs/development/DEVELOPMENT_INFRASTRUCTURE.md#coding-formatting-and-quality-verification); do not introduce unapproved tooling, architecture or dependencies. Maintain conformity incrementally under applicable variation, exception and amendment requirements. Apply equivalent substantive requirements to human and AI contributions.
 
 ## Testing Standards
 
-Follow the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) when designing, implementing, executing, reviewing and maintaining applicable verification resources.
+Consult [Testing Standards](docs/development/TESTING_STANDARDS.md#testing-principles-and-requirements-traceability) and its [companion document](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md#contents) for applicable verification design, organization, isolation, security, execution, evidence, maintenance and accountability. Derive independent expectations from approved requirements, not unverified implementation behavior. Select meaningful risk-based verification, not arbitrary counts or coverage targets.
 
-- Establish verification objectives and expected results from approved requirements and technical contracts. Do not derive expectations solely from unverified implementation behavior.
-- Apply approved test organization, naming, design, assertion, fixture, test double, isolation, repeatability, security and maintenance requirements.
-- Select meaningful verification according to applicable requirements, change impacts and material risks. Do not substitute test counts or favorable coverage measurements for sufficient evidence.
-- Evaluate generated tests, supporting resources and verification findings. Preserve equivalent substantive requirements for human-authored, AI-assisted and authorized AI-generated verification.
-- Use approved execution mechanisms and suitable authorized environments. Establish the actual verification subject, relevant conditions, execution scope and completed results.
-- Use the approved native testing facilities and canonical full-suite, focused and supplementary commands documented in [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md). Reconcile intended and actual execution inventories.
-- Distinguish actual execution from source inspection, generated predictions, simulated conditions and unavailable operational verification. Disclose material capability limitations and arrange applicable authorized verification handoffs.
-- Preserve material failures, omitted checks, reproduction information and actual verification classifications. An approved exception does not convert unsuccessful or unperformed verification into a Passed result.
-- Maintain affected verification resources and preserve meaningful regression protection. Obtain applicable approval before materially changing verification obligations, introducing testing technologies or departing from mandatory requirements.
+Use [canonical native commands](docs/development/DEVELOPMENT_INFRASTRUCTURE.md#canonical-development-and-verification-commands) in approved compatible environments. Reconcile intended and actual execution. Maintain affected regression resources and obtain applicable approval for material verification changes or new technologies. Apply equivalent substantive requirements to human and AI verification.
 
-Preserve information protection, licensing, human oversight, maintainer authority and separate development authorization boundaries. Approval of testing requirements or a verification plan does not independently authorize implementation.
+Distinguish execution, inspection, simulation, predictions, participant confirmation and unavailable evidence. Preserve failures, omissions and limitations, arrange authorized verification handoffs, and use [authoritative result classifications](docs/development/ISSUE_MANAGEMENT.md#progress-reporting-and-verification-evidence). An exception does not turn unsuccessful or unperformed verification into Passed.
 
 ## Issue Management
 
-Follow [Issue Management](docs/development/ISSUE_MANAGEMENT.md). Check for duplicates and overlaps. Use approved native classifications, identifiers, labels, canonical content and sizing. Preserve issue identity, history and attribution during triage and in-place promotion. Follow the [security policy](SECURITY.md) for suspected vulnerabilities and security incidents. Keep sensitive security information out of public records. Distinguish defect investigation from corrective development acceptance.
+Apply [Issue Management](docs/development/ISSUE_MANAGEMENT.md#contents): check duplicates and overlaps; use approved classifications, identifiers, labels, canonical content, sizing, priority and dispositions. Preserve issue identity, history and attribution. Distinguish defect investigation from corrective development authorization. Keep security and conduct reports private under the applicable policies.
 
-Before activation, verify approved scope, applicable criteria, prerequisite outcomes, development sequence, parent, metadata and predecessor handoffs. After authorized activation, verify native In progress status and confirm the issue and applicable parent appear in the shared Active work view. GitHub can change statuses automatically. Maintainer authorization governs whether work may proceed. Use native sub-issues and direct dependencies. Record prerequisite rationale and external context where needed. Apply priority, dispositions and workflow exceptions under their approved rules. Seek approval before adding planning structures.
+Follow [activation and backlog management](docs/development/ISSUE_MANAGEMENT.md#activation-and-backlog-management), including approved scope, criteria, prerequisites, sequencing, parent, metadata and predecessor handoffs. After authorized activation verify actual native status and issue/parent membership in the shared Active work view. Native status conveys no authorization. Apply native sub-issues and direct dependencies; seek approval before adding planning structures.
 
-Follow the community communication and contribution intake requirements in [CONTRIBUTING.md](CONTRIBUTING.md). Direct ordinary questions and exploratory discussions to the approved community discussion channel. Follow the [Code of Conduct](CODE_OF_CONDUCT.md) for private conduct reporting. Confidential conduct reports and assessment records do not belong in the public development backlog.
+Follow [community submission and promotion principles](docs/development/ISSUE_MANAGEMENT.md#community-submission-and-promotion-principles), the [Contributor Policy](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security and Information Protection
 
@@ -138,33 +89,15 @@ Follow the authoritative [security policy](SECURITY.md).
 
 ## Git and Pull Request Workflow
 
-Follow the authoritative [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md) for applicable repository development and integration activities.
+Apply the [Git and Pull Request Workflow](docs/development/GIT_WORKFLOW.md#contents). Inspect repository, branch, issue, approved scope, dependencies and existing changes before authorized operations. Use approved issue-associated branch names, commit conventions and non-closing references. Preserve unrelated work, history and protected historical references.
 
-Inspect the actual repository, branch references, applicable issue, approved scope, dependencies and existing changes before performing authorized repository operations.
+Apply the bounded Dependabot proposal arrangement in [Development Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md#dependency-maintenance-and-dependabot) and the Git Workflow. Automated proposals do not authorize adoption or integration.
 
-Use approved working branch categories, issue-associated names, commit conventions and non-closing development references. Preserve unrelated changes, unfinished work, published history and protected historical references.
+Perform applicable self-review and independent verification. Distinguish AI-assisted review, actual independent human review and maintainer approval. Obtain explicit PR creation authorization, use the [PR template](.github/pull_request_template.md), verify the resulting PR and preserve actual review/approval evidence. Reassess evidence after material changes and obtain renewed exact-revision approval when required.
 
-Follow the explicitly approved bounded Dependabot proposal arrangement in [Development and Testing Infrastructure](docs/development/DEVELOPMENT_INFRASTRUCTURE.md) and the Git Workflow. Automated proposals do not independently authorize adoption, approval or integration.
+Do not merge without applicable review, explicit revision-specific maintainer approval, sufficient verification and separate merge authorization. Follow [merge authority and integration strategy](docs/development/GIT_WORKFLOW.md#merge-authority-and-integration-strategy), approved squash integration and expected-head safeguards. Use privileged integration only through expressly approved procedures or exceptions. Never circumvent protections through direct main changes, unauthorized history rewriting, weakening protections or inappropriate review dismissal.
 
-Perform applicable contributor self-review and independent verification. Assess actual changes and evidence against governing requirements. Distinguish AI-assisted review from independent human review and actual maintainer approval.
-
-Obtain explicit authorization before creating a pull request. Retrieve and use the approved [pull request template](.github/pull_request_template.md), populate it according to actual development state and independently verify the resulting pull request.
-
-Preserve applicable reviewed revisions, review pathways, findings, verification evidence, material AI involvement, limitations and maintainer decisions.
-
-Reassess affected review and verification evidence after material changes. Obtain renewed maintainer approval when an approved pull request head changes and renew integration authorization where required.
-
-Do not merge without applicable review, explicit revision-specific maintainer approval, sufficient verification and separate merge authorization.
-
-Use the approved squash integration strategy and expected-head revision safeguards where supported. Assess relevant integration conditions and stop affected operations when approved revision integrity cannot be established.
-
-Use native privileged integration mechanisms only through expressly approved governing procedures or applicable explicitly approved exceptions. Verify eligibility, actual authority, applicable review evidence and repository safeguards before performing authorized privileged operations.
-
-Do not use direct protected-branch changes, unauthorized history rewriting, protection weakening or inappropriate review dismissal to overcome integration blockers.
-
-Resolve routine conflicts and corrective changes within authorized scope. Escalate material conflicts, requirements changes, destructive operations and unresolved risks according to the approved workflow.
-
-Independently verify actual integration results, applicable privileged-operation evidence, resulting repository state, branch retirement and issue state. Do not treat successful merging as issue completion.
+Escalate material conflicts, scope changes, destructive operations and unresolved risks. Verify actual integration, privileged-operation evidence, resulting repository state, branch retirement and issue state. Merging does not establish issue completion.
 
 ## Working Practices
 
@@ -189,3 +122,11 @@ Check acceptance criteria only after verified satisfaction. Apply the [Definitio
 ## Maintaining These Instructions
 
 When approved standards or repository organization change, assess effects on these instructions, the Definition of Done, authoritative references, central documentation index, affected directory README files and downstream work. Review the applicable contributor and community policies when assessing changes to contributor responsibilities, authorization, communication or information protection requirements. Update affected guidance within scope using concise instructions and links. Verify changes and affected references. Keep issue-specific decisions, evidence and handoffs in the applicable GitHub issues.
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |

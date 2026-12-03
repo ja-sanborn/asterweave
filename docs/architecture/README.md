@@ -40,3 +40,10 @@ No substantive architectural or implementation design documents are currently pr
 - [Requirements](../requirements/README.md)
 - [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Source Code](../../src/README.md)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |

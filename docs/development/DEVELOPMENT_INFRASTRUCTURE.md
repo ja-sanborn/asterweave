@@ -23,6 +23,7 @@ This document establishes the approved operational development and testing infra
 - [Troubleshooting and Verification Limitations](#troubleshooting-and-verification-limitations)
 - [Maintenance and Evolution](#maintenance-and-evolution)
 - [Related Documentation](#related-documentation)
+- [Contributors](#contributors)
 
 ## Authority and Responsibilities
 
@@ -1257,11 +1258,12 @@ npm run test:coverage
 #### Focused File, Directory, Multiple Files and Name Selection
 
 ```sh
-node --test --test-isolation=process --test-reporter=spec tests/infrastructure/tooling.test.js
+node --test --test-isolation=process --test-reporter=spec tests/infrastructure/configuration.test.js
 node --test --test-isolation=process --test-reporter=spec "tests/infrastructure/**/*.test.js"
-node --test --test-isolation=process --test-reporter=spec tests/infrastructure/configuration.test.js tests/infrastructure/tooling.test.js
-node --test --test-isolation=process --test-reporter=spec --test-name-pattern="native ES module" tests/infrastructure/tooling.test.js
+node --test --test-isolation=process --test-reporter=spec --test-name-pattern="C01" tests/infrastructure/configuration.test.js
 ```
+
+When multiple actual test files exist, supply their repository-relative paths as distinct arguments. The maintained infrastructure inventory currently contains one test file; do not name nonexistent files as executable examples.
 
 #### Sequential Diagnostic and TAP Reporting
 
@@ -1280,8 +1282,6 @@ node --test --test-isolation=process --experimental-test-coverage --test-coverag
 
 ```sh
 node --check tests/infrastructure/configuration.test.js
-node --check tests/infrastructure/tooling.test.js
-node --check tests/infrastructure/joinWords.js
 git diff --check
 git diff --cached --check
 git diff --check BASE_SHA HEAD_SHA
@@ -1299,7 +1299,7 @@ Select complementary verification methods according to the applicable approved r
 
 ### Maintained Smoke-test Resources
 
-Establish `tests/infrastructure/configuration.test.js`, `tests/infrastructure/tooling.test.js`, `tests/infrastructure/joinWords.js` and applicable directory documentation.
+Maintain `tests/infrastructure/configuration.test.js` and applicable directory documentation. [Decision 85.10](https://github.com/ja-sanborn/asterweave/issues/85#issuecomment-7367029140) retires the two synthetic tooling resources and cases T01–T06, preserving the historical bootstrap evidence and all unaffected requirements.
 
 Preserve the approved responsibility-oriented test organization, naming conventions and local supporting resource boundaries.
 
@@ -1317,25 +1317,23 @@ Reconcile affected verification expectations with subsequent explicitly approved
 
 ### Native Tooling Verification
 
-Maintain meaningful smoke tests of native ES module execution, strict assertions, asynchronous completion, independently controlled mutable resources, applicable native mocking, temporal control and resource lifecycle behavior.
+The six synthetic native tooling cases T01–T06 established native ES module execution, strict assertions, asynchronous completion, independently controlled mutable resources, native mocking, temporal control and resource lifecycle behavior during [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68). Their recurring retention and execution requirements are superseded by Decision 85.10.
 
-Establish actual observable results according to independently justified expectations.
+Preserve native testing capability. Perform relevant tooling compatibility verification when material runtime or tooling changes warrant it, using independently justified expectations and actual observable results. Preserve applicable failure propagation, discovery, isolation, restoration and evidence requirements.
 
 Do not represent synthetic tooling scenarios as implemented engine functionality or verified product behavior.
 
 ### Synthetic Supporting Resources
 
-Maintain only the synthetic supporting resources necessary to establish approved infrastructure verification responsibilities.
+The synthetic test-only native ES module used during initial infrastructure establishment is retired under Decision 85.10; preserve its historical purpose and evidence in ARCH-00068.
 
-Use a locally maintained native ES module exposing the approved test-only `joinWords` function for applicable module execution verification.
-
-Preserve applicable coding, documentation, licensing and attribution requirements.
+Maintain only synthetic supporting resources necessary for applicable approved verification responsibilities. Preserve applicable coding, documentation, licensing and attribution requirements.
 
 Do not establish production dependencies on test-only implementation or include synthetic supporting resources in product distributions.
 
 ### Intended Test Inventory
 
-Establish the initial maintained smoke-test responsibilities through the ten identified principal verification cases C01 through C04 and T01 through T06.
+Maintain the four principal configuration verification cases C01 through C04. The original ten-case inventory, including T01–T06, remains historical evidence of ARCH-00068; the recurring synthetic cases are retired under Decision 85.10.
 
 Reconcile actual discovered and executed test identities, applicable subtests, completion results and omissions against the intended verification responsibilities.
 
@@ -1381,9 +1379,9 @@ Do not treat syntax verification as a substitute for applicable executable tests
 
 ### Initial Syntax Verification Inventory
 
-Perform native syntax verification of the approved maintained infrastructure JavaScript resources `tests/infrastructure/configuration.test.js`, `tests/infrastructure/tooling.test.js` and `tests/infrastructure/joinWords.js`.
+The initial three-resource native syntax verification inventory and its actual execution evidence remain in ARCH-00068. The current maintained infrastructure JavaScript inventory is `tests/infrastructure/configuration.test.js`.
 
-Preserve actual execution evidence for each intended resource.
+Perform applicable native syntax verification and preserve actual execution evidence for each intended resource.
 
 Establish future syntax verification scope according to actual affected resources and verification responsibilities rather than maintaining speculative file inventories or unnecessary command abstractions.
 
@@ -1541,7 +1539,7 @@ Do not introduce unapproved dependencies, deliberately vulnerable packages or mi
 
 Preserve the approved temporary workflow dependency selection, security and full-commit-SHA pinning requirements during ARCH-00068 verification.
 
-Defer permanent GitHub Actions ecosystem version-update configuration to the applicable approved continuous integration decisions under ARCH-00069.
+ARCH-00069 was canceled and its continuous integration changes reverted. Decision 85.01 excludes that work from the required foundation outcomes; do not reinstate it under ARCH-00085.
 
 Evaluate actual workflow dependencies, update behavior, compatibility and applicable execution security before adopting workflow dependency maintenance configuration.
 
@@ -1569,7 +1567,7 @@ Permit deliberately authorized native update checks where required to establish 
 
 Do not infer successful maintenance processing solely from configuration presence or absence of update pull requests.
 
-The [.github/dependabot.yml](../../.github/dependabot.yml) configuration establishes npm monitoring only. Verify actual default-branch recognition and applicable maintenance-job processing, not solely file presence or absence of proposals. See [GitHub Dependabot configuration](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file). The bounded native proposal authorization is established in the [Git and Pull Request Workflow](GIT_WORKFLOW.md).
+The [.github/dependabot.yml](../../.github/dependabot.yml) configuration establishes npm monitoring only. Verify actual default-branch recognition and applicable maintenance-job processing, not solely file presence or absence of proposals. See [GitHub Dependabot configuration](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference). The bounded native proposal authorization is established in the [Git and Pull Request Workflow](GIT_WORKFLOW.md).
 
 ## Troubleshooting and Verification Limitations
 
@@ -1599,7 +1597,7 @@ Obtain explicit approval before adoption or material modification of automated e
 
 Do not introduce arbitrary project-size thresholds or mandatory adoption schedules without demonstrated requirements.
 
-Maintain the selected infrastructure, documentation, configuration and tests together. Assess current release maintenance and justified tool changes, obtain applicable approval and verify actual resulting behavior. Preserve separate responsibilities for permanent continuous integration, AI-specific contribution policies and product implementation. Maintain actual design authorization, bootstrap procedures, verification outcomes and dispositions in the applicable issue. Apply the [Documentation Standards](DOCUMENTATION_STANDARDS.md) to all affected resources.
+Maintain the selected infrastructure, documentation, configuration and tests together. Assess current release maintenance and justified tool changes, obtain applicable approval and verify actual resulting behavior. Preserve separate responsibilities for AI-specific contribution policies and product implementation. Canceled continuous integration work is not a required foundation outcome. Maintain actual design authorization, bootstrap procedures, verification outcomes and dispositions in the applicable issue. Apply the [Documentation Standards](DOCUMENTATION_STANDARDS.md) to all affected resources.
 
 ## Related Documentation
 
@@ -1619,3 +1617,11 @@ Maintain the selected infrastructure, documentation, configuration and tests tog
 - [Test Resources](../../tests/README.md)
 - [Project License](../../LICENSE)
 - [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| Unknown/Unknown/Unknown | AI |
+| ChatGPT/GPT/6.2 | AI |
