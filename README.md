@@ -28,7 +28,7 @@ Approved technical standards include:
 
 These standards establish the project's technical direction rather than currently implemented or verified engine capabilities.
 
-See the [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) for authoritative requirements.
+See the [Asterweave Product Overview](docs/requirements/PRODUCT_OVERVIEW.md) for approved product vision, scope, intended capabilities and foundational requirements, and the [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) for authoritative language and runtime requirements.
 
 ## Documentation
 
