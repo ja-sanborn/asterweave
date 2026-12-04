@@ -26,7 +26,9 @@ Requirements documentation must distinguish approved requirements from proposed 
 
 ## Contents
 
-No product requirements documents are currently present. Foundational product requirements will be established through subsequent approved documentation work.
+| Document | Responsibility |
+| --- | --- |
+| [Asterweave Product Overview](PRODUCT_OVERVIEW.md) | Approved high-level product vision, objectives, audiences, capabilities, boundaries and foundational requirements. |
 
 ## Related Documentation
 
