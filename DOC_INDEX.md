@@ -48,6 +48,10 @@ This catalog describes governing responsibilities; it is not a universal require
 | [AI Contributor Instructions](AGENTS.md) | Operational instructions for AI contributors. |
 | [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md) | Authoritative AI-specific contribution, operational, attribution, verification and continuity requirements. |
 
+## Informative Engineering Reference
+
+[Engineering Concepts](docs/development/ENGINEERING_CONCEPTS.md) explains established engineering principles and design patterns. It supports contributor understanding but does not establish governing requirements or mandatory reading.
+
 ## Reading Paths
 
 Start with the [project README](README.md), [Contributor Policy](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security Policy](SECURITY.md) and [license](LICENSE) for essential participation and authority. AI contributors additionally begin with [AGENTS.md](AGENTS.md) and the [AI Contributor Guidelines](docs/development/AI_CONTRIBUTOR_GUIDELINES.md). Maintainers apply the same governing requirements with their reserved approval responsibilities.

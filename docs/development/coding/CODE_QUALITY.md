@@ -524,6 +524,7 @@ Follow the approved coding standards maintenance, review, exception and developm
 - [Local subject index](README.md)
 - [Central Documentation Index](../../../DOC_INDEX.md)
 - [Illustrative examples and technical references](../CODE_STYLE.md#illustrative-examples)
+- [Engineering Concepts — informative reference](../ENGINEERING_CONCEPTS.md)
 
 ## Contributors
 
