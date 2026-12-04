@@ -76,7 +76,7 @@ The engine shall not be designed around any particular fictional genre, setting,
 
 Sample and reference games demonstrate engine capabilities, support learning and provide practical examples; they remain separate from the engine and do not establish game-specific design requirements.
 
-The broader product includes the core engine, optional first-party extensions, declarative game definitions, authoring language and converter, Creator, compilation and loading capabilities, and documented application integration. The engine owns reusable gameplay behavior; authors own game-specific content, narrative and rules; integrating applications own presentation and platform services.
+The broader product includes the core engine, optional first-party extensions, declarative game definitions, authoring language and converter, Creator, a custom build tool, loading capabilities, and documented application integration. The engine owns reusable gameplay behavior; authors own game-specific content, narrative and rules; integrating applications own presentation and platform services.
 
 Asterweave is not intended to be a single game, a replica of an existing system, or a universal presentation or storage framework. It does not prescribe a fictional setting, narrative structure, player interface, physical storage technology or mandatory interaction style. Creator and development tools are not gameplay prerequisites. The portable engine does not incorporate graphical rendering, audio playback or other platform-specific presentation mechanisms as inherent responsibilities.
 
@@ -94,8 +94,8 @@ The architecture separates the portable gameplay engine from authored data, auth
 | First-party extensions | Add optional engine functionality while reusing authoritative behavior and respecting engine boundaries. |
 | Game definition | Describe authored content, rules, narrative, initial conditions and intended interactions. |
 | Authoring language and converter | Provide independent human-readable authoring and translation to canonical JSON. |
-| Creator | Facilitate graphical game configuration and preparation of player-facing experiences. |
-| Compilation capabilities | Prepare game-specific engine artifacts and encrypted game definitions. |
+| Creator | Provide an integrated development environment for language-based and graphical authoring, conversion, building and preparation of game distributions. |
+| Build tool | Prepare game-specific engine artifacts and encrypted game definitions, independently or through Creator. |
 | Loading capabilities | Normalize supported game definition representations for the core engine. |
 | Host application | Provide or coordinate compatible execution, player interaction, presentation, physical storage and platform-specific services. |
 
@@ -141,6 +141,8 @@ The game definition describes authored content, rules and initial conditions; ga
 
 Game definitions and saved gameplay state shall be independent of the platforms and applications that consume them. The engine shall not dictate how or where games and saved data are physically stored.
 
+Saved gameplay state shall use JSON as its canonical data format. Encryption of saved gameplay state is not a mandatory requirement.
+
 The engine concerns itself with game definitions, state and applicable restoration behavior rather than physical file or database management. Integrating applications select storage mechanisms subject to applicable contracts. Portable data does not imply compatibility across every version; serialization, validation, versioning and migration require separate specifications.
 
 ## Engineering, Security and Compatibility
@@ -183,7 +185,7 @@ The language should emphasize clarity, consistency and accessibility. The conver
 
 ### Asterweave Creator
 
-Creator is the intended graphical configuration application for authors who prefer visual interaction to direct editing of game definitions. It facilitates game creation and configuration without introducing a separate gameplay engine or competing gameplay semantics. It must respect game definition contracts and established engine behavior.
+Creator is the intended specialized integrated development environment (IDE) for interactive fiction development. It supports authoring using Asterweave's custom declarative language as well as graphical game creation and configuration. Creator utilizes the first-party language converter and hosts and uses the custom Asterweave build tool to compile games and prepare game distributions. It reuses authoritative engine, conversion and build functionality without introducing competing implementations or gameplay semantics. It must respect game definition contracts and established engine behavior.
 
 Creator is also intended to offer selected player-facing interfaces for preparing playable experiences; see [Game Execution and Presentation](#game-execution-and-presentation). Creator and the interfaces it prepares remain distinct, so distributed games do not require Creator at runtime. Detailed editing workflows, internal representations, validation, customization, interfaces and supported environments remain subject to approved design.
 
@@ -192,6 +194,8 @@ Creator is also intended to offer selected player-facing interfaces for preparin
 ### Selective Compilation
 
 Asterweave shall support compilation of games into a single minified JavaScript file containing only the required core engine modules, first-party extensions and their necessary dependencies, together with an encrypted JSON game definition file using a custom file extension. Compiled games shall preserve gameplay behavior, platform independence and offline operation without requiring Node.js, Creator, development tools or unrelated engine functionality.
+
+The custom Asterweave build tool shall be independently usable without Creator and shall also be integrated into Creator. Authors and integrators shall be able to compile games without requiring the IDE. The invocation mechanism and execution environment remain subject to approved design.
 
 Compilation should identify the capabilities a game requires and their dependencies. Compilation and minification must preserve gameplay semantics, security boundaries and portability. The encrypted game definition is a separate artifact derived from canonical JSON. These artifacts form the compiled gameplay foundation; they do not independently supply the host application or player-facing interface.
 
