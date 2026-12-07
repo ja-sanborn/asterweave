@@ -1,0 +1,594 @@
+# Asterweave Product Glossary
+
+## Purpose and Scope
+
+This document provides a shared terminology reference for Asterweave contributors, game authors, integration developers and other interested audiences.
+
+## Terminology and Authority
+
+Definitions explain established product concepts and their relationships. This document is informative and does not independently establish functional requirements, architectural decisions, technical contracts or implementation obligations.
+
+The [Product Overview](PRODUCT_OVERVIEW.md) and applicable approved requirements, architecture documentation, technical contracts and engineering standards remain authoritative for their respective subjects.
+
+Terminology describing intended capabilities does not establish that those capabilities are implemented, verified, supported or released.
+
+General software engineering concepts are addressed separately in the [Engineering Concepts](../development/ENGINEERING_CONCEPTS.md) reference.
+
+## Contents
+
+- [Alphabetical Glossary](#alphabetical-glossary)
+  - [A](#a)
+  - [C](#c)
+  - [D](#d)
+  - [E](#e)
+  - [F](#f)
+  - [G](#g)
+  - [H](#h)
+  - [I](#i)
+  - [L](#l)
+  - [N](#n)
+  - [O](#o)
+  - [P](#p)
+  - [R](#r)
+  - [S](#s)
+  - [U](#u)
+  - [W](#w)
+- [Terminology Cross-References](#terminology-cross-references)
+- [Related Documentation](#related-documentation)
+- [Contributors](#contributors)
+
+## Alphabetical Glossary
+
+### A
+
+#### Application Integration
+
+Incorporation of Asterweave engine capabilities into a host application through documented public contracts.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+#### Asterweave
+
+The interactive fiction engine product, including its engine and associated first-party tools and applications.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
+
+#### Asterweave Build Tool
+
+The first-party tool for compiling games and preparing applicable distribution artifacts, independently or through Creator.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Asterweave Creator
+
+The specialized integrated development environment for interactive fiction development, supporting language-based and graphical authoring, conversion, compilation and distribution preparation. Also referred to as Creator.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Authored Choice
+
+An author-defined alternative through which a player can initiate an interaction or influence gameplay.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Authoritative Gameplay State
+
+The engine-maintained representation of the current gameplay conditions of a game instance.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+### C
+
+#### Canonical Game Definition
+
+The standard JSON representation of a game definition consumed by the core engine, regardless of its original authoring or distribution format.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Canonical Representation
+
+The established common data representation into which supported alternative representations are normalized.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Command
+
+A textual instruction through which a player initiates a game-defined interaction.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Compatibility
+
+The ability of an execution environment, application or distribution to satisfy applicable technical requirements. Compatibility does not independently establish official support.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Compatible Execution Environment
+
+An ECMAScript execution environment providing the capabilities required by the applicable engine or game distribution.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Compiled Engine Artifact
+
+The game-specific minified JavaScript file containing the required core engine modules, first-party extensions and their necessary dependencies.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Compiled Game
+
+A game prepared through compilation, producing its compiled engine artifact and encrypted game definition. A compiled game does not necessarily include a host application or player-facing interface.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Compiled Gameplay Foundation
+
+The compiled engine artifact and encrypted game definition that together provide the gameplay foundation for integration or a player-facing distribution.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Core Engine
+
+The independently usable foundation of the Asterweave engine responsible for interpreting canonical game definitions, providing foundational gameplay behavior and maintaining authoritative gameplay state.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+### D
+
+#### Data-Driven Gameplay
+
+Gameplay in which authored data defines game-specific content, rules and intended behavior while the engine provides reusable mechanics.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Declarative Authoring
+
+Creation of game definitions by describing content, relationships, rules and intended behavior rather than implementing reusable engine mechanics.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Declarative Authoring Language
+
+Asterweave's intended human-readable language for authoring game definitions without requiring traditional programming knowledge.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Deterministic Gameplay
+
+Gameplay behavior that produces equivalent outcomes under equivalent initial conditions, inputs and random state where applicable.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Development Runtime
+
+The execution environment designated for official product development and verification. Node.js is the approved development runtime but is not an inherent engine dependency.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Direct JSON Authoring
+
+Creation or modification of game definitions directly in their canonical JSON format without requiring the declarative authoring language or Creator.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+### E
+
+#### Encrypted Game Definition
+
+A distribution artifact containing an encrypted representation derived from a canonical JSON game definition. Encryption does not independently establish trust or guarantee confidentiality in every execution environment.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Engine
+
+The core engine and applicable first-party extensions providing reusable gameplay capabilities independently of authoring tools, presentation and platform-specific services.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+#### Engine Distribution
+
+A distributed form of the engine intended for use within a compatible execution environment or application.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+### F
+
+#### First-Party Component
+
+A component developed and maintained as part of the Asterweave product.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+#### First-Party Extension
+
+An optional first-party engine component providing additional functionality through documented contracts while reusing authoritative engine behavior.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+### G
+
+#### Game
+
+An authored interactive experience using Asterweave engine capabilities. A game remains distinct from the engine itself.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
+
+#### Game Author
+
+A person who creates or maintains a game's authored content, narrative, rules and intended interactions.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases).
+
+#### Game Compilation
+
+The process of preparing a game-specific compiled engine artifact and encrypted game definition.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Game Content
+
+The authored material defining a game's fictional world, narrative and experiences.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Game Definition
+
+Authored data describing a game's content, rules, narrative, initial conditions and intended interactions, independently of mutable gameplay state.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Game Definition Loading
+
+Preparation of a supported game definition representation for consumption by the core engine, including applicable conversion, decryption, normalization and validation.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Game Distribution
+
+The artifacts and applicable supporting resources through which a game is delivered for integration or play.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Game Instance
+
+An independently running occurrence of a game with its own authoritative gameplay state.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Game Rules
+
+Authored rules governing gameplay behavior and outcomes.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Game Session
+
+A period of gameplay associated with a game instance. The term does not independently establish session lifecycle or persistence requirements.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Gameplay
+
+The interactions, mechanics and world behavior through which a player experiences a game.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Gameplay Mechanics
+
+Reusable engine behavior supporting game-defined rules and interactions.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Gameplay Semantics
+
+The meaning and resulting gameplay behavior associated with authored game definitions, rules and interactions.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Gameplay State
+
+The mutable conditions of a particular playthrough, maintained separately from its authored game definition.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Genre Independence
+
+The product principle that reusable engine capabilities are independent of particular fictional genres, settings, narratives or games.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
+
+#### Graphical Authoring
+
+Creation and configuration of game definitions through a graphical authoring interface.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+### H
+
+#### Host Application
+
+An application providing or coordinating game execution, player interaction, presentation, physical storage and applicable platform-specific services.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+#### Hybrid Interactive Experience
+
+A game experience combining interaction approaches, such as textual commands, authored choices and object interactions, through shared gameplay capabilities.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases).
+
+### I
+
+#### Incompatible
+
+A compatibility classification identifying an environment known to lack required capabilities or fail applicable compatibility requirements.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Independent Game Distribution
+
+Distribution of a game for integration or play without requiring the original authoring environment, development tools or Asterweave source repository.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Independent Integration
+
+An integration developed outside Asterweave's first-party product implementation using its documented public contracts.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Initial Conditions
+
+The authored starting conditions from which gameplay begins.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Integration Contract
+
+A documented specification governing interaction and collaboration across an engine, component or application boundary.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+#### Integration Developer
+
+A developer who incorporates Asterweave engine capabilities into an application.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases).
+
+#### Interaction
+
+A game-defined engagement with gameplay behavior, initiated through an applicable interaction method.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Interaction Method
+
+A means through which a player initiates gameplay interactions, such as entering commands, selecting choices or interacting with objects.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Interactive Fiction
+
+Interactive storytelling experiences in which player participation influences the experienced narrative, world or gameplay.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases).
+
+### L
+
+#### Language Converter
+
+The first-party tool translating valid content written in Asterweave's declarative authoring language into a conforming canonical JSON game definition.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+### N
+
+#### Normalization
+
+Preparation of supported game definition representations into the common canonical form consumed by the core engine.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+### O
+
+#### Object Interaction
+
+Player interaction with an object within an authored game world. The term does not prescribe an object model or interaction mechanism.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Official Host
+
+A host application developed and maintained as part of the first-party Asterweave product.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+
+#### Officially Supported
+
+A compatibility classification identifying an environment explicitly supported by Asterweave and verified against applicable requirements.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Offline-First
+
+The product direction supporting gameplay without mandatory internet connectivity, external services or AI services. Optional connected host capabilities remain distinct from engine requirements.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+### P
+
+#### Platform Independence
+
+The separation of portable engine functionality from dependencies on particular operating systems, browsers, runtime products, user interfaces and platform-specific services.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Platform Services
+
+Capabilities provided outside the portable engine, such as physical storage, rendering, audio playback and applicable network services.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Player
+
+A person experiencing and interacting with an authored game.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases).
+
+#### Player-Facing Distribution
+
+A game distribution providing or making available the host application, player interface, presentation and resources needed for its intended playable experience.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Player Interface
+
+The interface through which a player experiences a game and initiates gameplay interactions. Also referred to as a player-facing interface.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Portable Game Data
+
+Game definitions and saved gameplay state represented independently of the platforms, applications and physical storage mechanisms consuming them.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Potentially Compatible
+
+A compatibility classification identifying an environment capable of meeting published requirements but not officially verified by Asterweave.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Presentation
+
+The application-managed representation of gameplay through text, graphics, audio or other media, independently of underlying engine behavior.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Presentation Assets
+
+Resources used by an application to present a game, such as images, audio and other media.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Public API
+
+The deliberate, documented public application programming interface through which consumers interact with engine functionality. JavaScript export or public accessibility alone does not establish supported public API status.
+
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md), [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md).
+
+#### Public Data Contract
+
+A documented specification governing supported data exchanged with or consumed by Asterweave components and applications.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engineering-security-and-compatibility).
+
+### R
+
+#### Reference Game
+
+An example game intended to provide a practical reference for using established engine capabilities.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
+
+### S
+
+#### Sample Game
+
+A demonstration game illustrating established Asterweave capabilities and supporting learning.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
+
+#### Saved Game
+
+Saved gameplay state represented in canonical JSON for applicable restoration behavior, independently of the physical storage mechanism.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Selective Compilation
+
+Compilation that includes only the core engine modules, first-party extensions and dependencies required by the game.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md).
+
+#### State Integrity
+
+Protection of authoritative gameplay state against unintended changes, inconsistent data and unauthorized operations.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### State Isolation
+
+Separation of gameplay state between independently running game instances, preventing unintended interference.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### State Restoration
+
+Reestablishment of gameplay state from saved gameplay data according to applicable contracts.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+### U
+
+#### Unified Game Definition Loading
+
+The product capability through which supported game definition representations converge on the same canonical representation while preserving equivalent gameplay semantics.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Unified Gameplay Interaction
+
+The product principle that equivalent gameplay interactions share underlying engine behavior regardless of the interaction method used.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+### W
+
+#### World Behavior
+
+The behavior of an authored game world as governed by its game rules, gameplay state and applicable engine mechanics.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+## Terminology Cross-References
+
+The following alternative expressions refer to the principal glossary terms. These cross-references do not establish internal types, class names, data structures or API identifiers.
+
+| Alternative expression | Principal term |
+| --- | --- |
+| Authoring Language | [Declarative Authoring Language](#declarative-authoring-language) |
+| Build Tool | [Asterweave Build Tool](#asterweave-build-tool) |
+| Choice | [Authored Choice](#authored-choice) |
+| Converter | [Language Converter](#language-converter) |
+| Creator | [Asterweave Creator](#asterweave-creator) |
+| Core | [Core Engine](#core-engine) |
+| Engine State | [Gameplay State](#gameplay-state) |
+| Extension | [First-Party Extension](#first-party-extension) |
+| Game Configuration | [Game Definition](#game-definition) (when referring to authored game data) |
+| Gameplay Foundation | [Compiled Gameplay Foundation](#compiled-gameplay-foundation) |
+| Host | [Host Application](#host-application) |
+| Player-Facing Interface | [Player Interface](#player-interface) |
+| Save Data | [Saved Game](#saved-game) |
+| Text-Based Command | [Command](#command) |
+
+## Related Documentation
+
+- [Product Overview](PRODUCT_OVERVIEW.md)
+- [Requirements Documentation](README.md)
+- [Central Documentation Index](../../DOC_INDEX.md)
+- [Architecture](../architecture/README.md)
+- [Technical Contracts](../architecture/contracts/README.md)
+- [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md)
+- [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md)
+- [Engineering Concepts](../development/ENGINEERING_CONCEPTS.md)
+- [Security Policy](../../SECURITY.md)
+- [Decision 5.3.1 — Approved glossary coverage](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7401553151)
+- [DOC-00096 — Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/96#issuecomment-7472080925)
+
+## Contributors
+
+| Contributor | Type |
+| --- | --- |
+| JA Sanborn | Human |
+| ChatGPT/GPT/6.2 | AI |

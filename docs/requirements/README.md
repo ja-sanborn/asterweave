@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This directory contains documentation defining the intended purpose, scope and requirements of Asterweave.
+This directory contains documentation defining the intended purpose, scope and requirements of Asterweave, together with its informative product terminology reference.
 
 ## Responsibilities
 
@@ -13,6 +13,8 @@ Maintain approved product requirements documentation, including:
 - Functional and non-functional requirements.
 - Product scope, boundaries and non-goals.
 - Applicable product compatibility and platform requirements.
+
+Maintain an informative product glossary explaining established Asterweave terminology without establishing additional requirements.
 
 ## Boundaries
 
@@ -29,6 +31,7 @@ Requirements documentation must distinguish approved requirements from proposed 
 | Document | Responsibility |
 | --- | --- |
 | [Asterweave Product Overview](PRODUCT_OVERVIEW.md) | Approved high-level product vision, objectives, audiences, capabilities, boundaries and foundational requirements. |
+| [Asterweave Product Glossary](GLOSSARY.md) | Informative reference for established product terminology. |
 
 ## Related Documentation
 
