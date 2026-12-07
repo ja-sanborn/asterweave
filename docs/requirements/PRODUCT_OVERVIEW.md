@@ -235,6 +235,7 @@ Normalization does not establish trust or remove applicable validation, compatib
 
 ## Related Documentation
 
+- [Asterweave Product Glossary](GLOSSARY.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Requirements Documentation](README.md)
 - [Architecture Documentation](../architecture/README.md)
