@@ -20,11 +20,11 @@ Follow explicit approved supersession and applicable subject-specific documentat
 
 ## Contents
 
-No architectural decision records are currently present.
+| Decision | Status | Supersession |
+| --- | --- | --- |
+| [ADR-00001 — Modular Engine-Centered System Architecture](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) | Accepted | None |
 
-Architectural decision records will be introduced through subsequent approved work in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
-
-As decision records are established, maintain their catalog here using their approved identifiers, descriptive titles, lifecycle statuses and applicable supersession references.
+Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
 
 ## Related Documentation
 

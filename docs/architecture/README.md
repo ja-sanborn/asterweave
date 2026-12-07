@@ -26,12 +26,13 @@ Directory placement does not establish precedence between architectural document
 
 ## Contents
 
-| Directory | Responsibility |
+| Document or Directory | Responsibility |
 | --- | --- |
+| [System Architecture](SYSTEM_ARCHITECTURE.md) | Approved product-level architecture, component responsibilities and system boundaries. |
 | [Technical Contracts](contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](decisions/README.md) | Enduring architectural and technical decision records. |
 
-No substantive architectural or implementation design documents are currently present.
+Additional subsystem architecture documentation will be introduced through subsequent approved work.
 
 ## Related Documentation
 
