@@ -25,7 +25,11 @@ The authority of a technical contract is determined by its approved scope and su
 
 ## Contents
 
-No technical contracts are currently present. Contracts will be introduced through subsequent approved architectural and documentation work.
+| Contract | Responsibility |
+| --- | --- |
+| [Engine Extension Contract](ENGINE_EXTENSION_CONTRACT.md) | Foundational first-party extension participation, collaboration, lifecycle and integrity obligations. |
+
+Additional contracts will be introduced through subsequent approved architectural and documentation work.
 
 ## Related Documentation
 

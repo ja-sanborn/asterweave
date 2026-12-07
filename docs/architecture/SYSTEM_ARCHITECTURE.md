@@ -420,6 +420,8 @@ These relationships do not activate the stories or modify native dependencies. A
 - [Product Overview](../requirements/PRODUCT_OVERVIEW.md)
 - [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
+- [Engine Architecture](ENGINE_ARCHITECTURE.md) — foundational engine architecture elaborating the approved system boundaries.
+- [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) — applicable first-party extension obligations.
 - [Architecture](README.md)
 - [Technical Contracts](contracts/README.md)
 - [ADR-00001 — Modular Engine-Centered System Architecture](decisions/ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md)

@@ -29,6 +29,7 @@ Directory placement does not establish precedence between architectural document
 | Document or Directory | Responsibility |
 | --- | --- |
 | [System Architecture](SYSTEM_ARCHITECTURE.md) | Approved product-level architecture, component responsibilities and system boundaries. |
+| [Engine Architecture](ENGINE_ARCHITECTURE.md) | Approved foundational engine organization, composition, collaboration, lifecycle and integrity. |
 | [Technical Contracts](contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](decisions/README.md) | Enduring architectural and technical decision records. |
 
