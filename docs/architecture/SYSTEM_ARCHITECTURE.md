@@ -162,9 +162,9 @@ The following logical flows describe semantic relationships and acceptance bound
 ### Authoring and Conversion
 
 ```text
-Direct JSON authoring ---------------------------------+
-Language-based authoring --> Authoritative converter --+--> Canonical
-Creator graphical authoring --> Applicable production -+    game definition
+Direct JSON authoring ----------------------------------+
+Language-based authoring --> Authoritative converter ---+--> Canonical
+Creator graphical authoring --> Definition production --+    game definition
 ```
 
 All supported authoring approaches converge on canonical game definition semantics. Direct JSON authoring requires neither Creator nor converter. Language-based authoring uses the authoritative converter independently or through Creator. Graphical authoring produces conforming definitions without competing gameplay semantics. Creator representation and transformation mechanisms remain for subsequent design; mandatory reverse conversion, simultaneous synchronized editing and lossless switching are not established by this architecture.
@@ -193,13 +193,15 @@ The separate encrypted JSON definition uses a custom file extension, as required
 ### Game Definition Loading
 
 ```text
-Plain JSON        --> Parse or recover as applicable --+
-Authoring language --> Convert ------------------------+--> Canonical
-Encrypted JSON    --> Decrypt and recover -------------+    semantics
-                                                                |
-                                              Applicable validity checks
-                                                                |
-                                                   Engine instance acceptance
+Plain JSON ---------> Parse/recover as applicable --+
+Authoring language -> Convert ----------------------+--> Canonical
+Encrypted JSON -----> Decrypt/recover --------------+    semantics
+                                                            |
+                                                            v
+                                            Applicable validity checks
+                                                            |
+                                                            v
+                                            Engine instance acceptance
 ```
 
 All three supported representations converge on canonical semantics before acceptance for gameplay. Conversion, parsing and decryption do not establish trust. The engine remains independent of original representation, physical resource access, conversion and decryption mechanisms. The diagram identifies logical obligations; it does not prescribe validation placement or an execution order.
