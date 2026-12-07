@@ -221,6 +221,18 @@ The core engine and applicable first-party extensions providing reusable gamepla
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
 
+#### Engine Capability
+
+A supported unit of engine functionality that can participate in an applicable composition.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
+
+#### Engine Composition
+
+The selected engine capabilities, components and dependencies assembled for supported gameplay.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
+
 #### Engine Distribution
 
 A distributed form of the engine intended for use within a compatible execution environment or application.
@@ -232,6 +244,18 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-
 An identifiable element represented within the game world.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
+#### Event Notification
+
+Communication of a relevant occurrence to interested participants through an established collaboration contract.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#extension-collaboration).
+
+#### Extension Participation
+
+The controlled contribution of first-party extension functionality to an engine composition.
+
+Reference: [Engine Extension Contract](../architecture/contracts/ENGINE_EXTENSION_CONTRACT.md#registration-and-composition).
 
 ### F
 
@@ -297,6 +321,12 @@ An independently running occurrence of a game with its own authoritative gamepla
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
+#### Game Instance Lifecycle
+
+The establishment, operation, restart, conclusion and release of an independent game instance.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle).
+
 #### Game Rules
 
 Authored rules governing gameplay behavior and outcomes.
@@ -305,9 +335,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 #### Game Session
 
-A period of gameplay associated with a game instance. The term does not independently establish session lifecycle or persistence requirements.
+A period of host-managed player participation in gameplay associated with a game instance, distinct from the engine-owned game instance lifecycle. The term does not independently establish session lifecycle or persistence requirements.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle).
 
 #### Gameplay
 
@@ -320,6 +350,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 A semantic gameplay operation supported by the engine, independently of its initiating interaction method.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
+
+#### Gameplay Coordination
+
+Organization of participating engine behavior to establish authoritative gameplay outcomes.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#gameplay-coordination-and-state-ownership).
 
 #### Gameplay Mechanics
 
@@ -619,6 +655,12 @@ Compilation that includes only the core engine modules, first-party extensions a
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md).
 
+#### Selective Composition
+
+Inclusion of required engine capabilities and their necessary dependencies without requiring unrelated functionality.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
+
 #### State Integrity
 
 Protection of authoritative gameplay state against unintended changes, inconsistent data and unauthorized operations.
@@ -694,6 +736,8 @@ The following alternative expressions refer to the principal glossary terms. The
 - [Requirements Documentation](README.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Architecture](../architecture/README.md)
+- [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md)
+- [Engine Extension Contract](../architecture/contracts/ENGINE_EXTENSION_CONTRACT.md)
 - [Technical Contracts](../architecture/contracts/README.md)
 - [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md)
@@ -702,6 +746,7 @@ The following alternative expressions refer to the principal glossary terms. The
 - [Decision 5.3.1 — Approved glossary coverage](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7401553151)
 - [DOC-00096 — Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/96#issuecomment-7472080925)
 - [DOC-00098 — Decision 4.1](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491832042)
+- [DOC-00100 — Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499438458)
 
 ## Contributors
 
