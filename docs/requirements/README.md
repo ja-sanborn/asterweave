@@ -31,6 +31,8 @@ Requirements documentation must distinguish approved requirements from proposed 
 | Document | Responsibility |
 | --- | --- |
 | [Asterweave Product Overview](PRODUCT_OVERVIEW.md) | Approved high-level product vision, objectives, audiences, capabilities, boundaries and foundational requirements. |
+| [Asterweave Functional Requirements](FUNCTIONAL_REQUIREMENTS.md) | Approved foundational capabilities and responsibility boundaries. |
+| [Asterweave Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) | Approved product quality expectations and constraints. |
 | [Asterweave Product Glossary](GLOSSARY.md) | Informative reference for established product terminology. |
 
 ## Related Documentation

@@ -8,7 +8,7 @@ This document provides a shared terminology reference for Asterweave contributor
 
 Definitions explain established product concepts and their relationships. This document is informative and does not independently establish functional requirements, architectural decisions, technical contracts or implementation obligations.
 
-The [Product Overview](PRODUCT_OVERVIEW.md) and applicable approved requirements, architecture documentation, technical contracts and engineering standards remain authoritative for their respective subjects.
+The [Product Overview](PRODUCT_OVERVIEW.md), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md), [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) and applicable approved architecture documentation, technical contracts and engineering standards remain authoritative for their respective subjects.
 
 Terminology describing intended capabilities does not establish that those capabilities are implemented, verified, supported or released.
 
@@ -61,15 +61,27 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-
 
 #### Asterweave Creator
 
-The specialized integrated development environment for interactive fiction development, supporting language-based and graphical authoring, conversion, compilation and distribution preparation. Also referred to as Creator.
+The specialized integrated development environment for interactive fiction development, supporting language-based and graphical authoring, conversion, project management, validation, playtesting, debugging, compilation and distribution preparation. Also referred to as Creator.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#asterweave-creator).
 
 #### Authored Choice
 
 An author-defined alternative through which a player can initiate an interaction or influence gameplay.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Authored Condition
+
+A game-defined requirement governing the availability of an interaction or outcome.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
+
+#### Authored Consequence
+
+A game-defined result applied through supported engine behavior.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
 #### Authoritative Gameplay State
 
@@ -91,11 +103,17 @@ The established common data representation into which supported alternative repr
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
 
+#### Character
+
+An authored participant within the game world.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
 #### Command
 
-A textual instruction through which a player initiates a game-defined interaction.
+A textual instruction through which a player initiates a game-defined interaction. A command is distinct from the semantic gameplay action it initiates.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
 #### Compatibility
 
@@ -127,19 +145,37 @@ The compiled engine artifact and encrypted game definition that together provide
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
 
+#### Completion Condition
+
+An authored condition determining when a game is complete.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialogue-and-progression).
+
+#### Connection
+
+A potential means of moving between locations.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
+#### Container
+
+An entity capable of containing other entities.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
 #### Core Engine
 
-The independently usable foundation of the Asterweave engine responsible for interpreting canonical game definitions, providing foundational gameplay behavior and maintaining authoritative gameplay state.
+The independently usable foundation of the Asterweave engine responsible for interpreting canonical game definitions, providing the approved minimum gameplay capabilities and maintaining authoritative gameplay state.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#engine-capabilities-and-responsibilities).
 
 ### D
 
 #### Data-Driven Gameplay
 
-Gameplay in which authored data defines game-specific content, rules and intended behavior while the engine provides reusable mechanics.
+Gameplay in which canonical JSON game definitions determine game-specific outcomes through authored content, rules, conditions and consequences interpreted by reusable engine behavior.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
 #### Declarative Authoring
 
@@ -155,9 +191,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 #### Deterministic Gameplay
 
-Gameplay behavior that produces equivalent outcomes under equivalent initial conditions, inputs and random state where applicable.
+Gameplay behavior that produces equivalent outcomes under equivalent initial conditions, inputs and applicable random or time-dependent conditions.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md#determinism-reliability-and-state-integrity).
 
 #### Development Runtime
 
@@ -190,6 +226,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
 A distributed form of the engine intended for use within a compatible execution environment or application.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Entity
+
+An identifiable element represented within the game world.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
 ### F
 
@@ -273,11 +315,23 @@ The interactions, mechanics and world behavior through which a player experience
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
+#### Gameplay Action
+
+A semantic gameplay operation supported by the engine, independently of its initiating interaction method.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
+
 #### Gameplay Mechanics
 
 Reusable engine behavior supporting game-defined rules and interactions.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Gameplay Outcome
+
+The result of processing a gameplay interaction under applicable authored rules and conditions.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
 #### Gameplay Semantics
 
@@ -287,9 +341,15 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
 #### Gameplay State
 
-The mutable conditions of a particular playthrough, maintained separately from its authored game definition.
+The mutable conditions of a particular playthrough, including applicable properties, relationships, gameplay variables and progression, maintained separately from its authored game definition.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-state-and-persistence).
+
+#### Gameplay Variable
+
+An author-defined value maintained within gameplay state.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-state-and-persistence).
 
 #### Genre Independence
 
@@ -381,7 +441,19 @@ The first-party tool translating valid content written in Asterweave's declarati
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
+#### Location
+
+A place within the game world.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
 ### N
+
+#### Narrative Progression
+
+Advancement through authored narrative content according to applicable gameplay conditions.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialogue-and-progression).
 
 #### Normalization
 
@@ -391,11 +463,23 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-
 
 ### O
 
+#### Object
+
+An identifiable element that may participate in gameplay interactions.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
 #### Object Interaction
 
 Player interaction with an object within an authored game world. The term does not prescribe an object model or interaction mechanism.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Objective
+
+An author-defined gameplay or narrative goal with applicable satisfaction conditions.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialogue-and-progression).
 
 #### Official Host
 
@@ -431,15 +515,9 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 #### Player
 
-A person experiencing and interacting with an authored game.
+A person experiencing and interacting with an authored game. The player's applicable representation within the game world is distinct from the person playing.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases).
-
-#### Player-Facing Distribution
-
-A game distribution providing or making available the host application, player interface, presentation and resources needed for its intended playable experience.
-
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cases), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
 #### Player Interface
 
@@ -447,11 +525,29 @@ The interface through which a player experiences a game and initiates gameplay i
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
 
+#### Player-Facing Distribution
+
+A game distribution providing or making available the host application, player interface, presentation and resources needed for its intended playable experience.
+
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Playtesting
+
+Experiencing an authored game using authoritative engine functionality to evaluate its behavior.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#asterweave-creator).
+
 #### Portable Game Data
 
 Game definitions and saved gameplay state represented independently of the platforms, applications and physical storage mechanisms consuming them.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Possession
+
+A relationship identifying entities held or carried by another entity.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
 #### Potentially Compatible
 
@@ -470,6 +566,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-
 Resources used by an application to present a game, such as images, audio and other media.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Property
+
+An authored or mutable characteristic of a world element.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
 #### Public API
 
@@ -490,6 +592,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#engineering-security-and-compa
 An example game intended to provide a practical reference for using established engine capabilities.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
+
+#### Relationship
+
+An association between world elements.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
 ### S
 
@@ -545,6 +653,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
 ### W
 
+#### World
+
+The authored environment in which gameplay occurs.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
 #### World Behavior
 
 The behavior of an authored game world as governed by its game rules, gameplay state and applicable engine mechanics.
@@ -575,6 +689,8 @@ The following alternative expressions refer to the principal glossary terms. The
 ## Related Documentation
 
 - [Product Overview](PRODUCT_OVERVIEW.md)
+- [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md)
+- [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Requirements Documentation](README.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Architecture](../architecture/README.md)
@@ -585,6 +701,7 @@ The following alternative expressions refer to the principal glossary terms. The
 - [Security Policy](../../SECURITY.md)
 - [Decision 5.3.1 — Approved glossary coverage](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7401553151)
 - [DOC-00096 — Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/96#issuecomment-7472080925)
+- [DOC-00098 — Decision 4.1](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491832042)
 
 ## Contributors
 
