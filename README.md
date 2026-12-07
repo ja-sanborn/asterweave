@@ -4,46 +4,80 @@
 
 ## About
 
-Asterweave is an open-source, platform-independent interactive fiction engine designed to empower storytellers through exploration, imagination, and meaningful choices.
+Asterweave is an open-source, platform-independent interactive fiction engine designed to empower storytellers to create imaginative worlds, engaging narratives, and meaningful choices.
 
-## Project Status
+Imagine a mysterious world to explore, a conversation that changes the course of a story, or an adventure shaped by the player's decisions. Asterweave is designed to provide reusable gameplay mechanics so authors can focus on the worlds, characters, rules, and stories they want to share.
 
-Asterweave is currently in initial development. The project is establishing its governance, engineering standards, repository organization and development foundations.
+Asterweave is an engine, not a game. Its goal is to support creative expression across genres without prescribing a setting, narrative structure, or interaction style.
 
-A playable engine and official software releases are not yet available.
+**Asterweave is in initial development.** The creative possibilities and capabilities described below represent the approved product direction, not functionality available today. See [Project Status](#project-status) for current availability.
 
-The project's [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) provide the authoritative development backlog, approved work scope and applicable progress information.
+## What You Can Create
+
+Inspired by text adventures, visual novels, and Choose Your Own Adventure experiences, Asterweave is intended to support:
+
+- **Text adventures** — Explore locations, interact with objects, and solve problems through text-based commands.
+- **Choice-based stories** — Shape relationships, narrative progression, and outcomes through authored decisions.
+- **Visual experiences** — Present interactive stories through graphics, dialogue, and multimedia supplied by a host application.
+- **Hybrid games** — Combine commands, choices, and object interactions within a single experience.
+
+These are illustrative possibilities, not required game features. Authors will be able to choose interaction methods appropriate to their games, with equivalent gameplay interactions sharing the same underlying engine behavior.
+
+## Who Asterweave Is For
+
+- **Storytellers and game authors** — Create interactive worlds without having to implement common gameplay mechanics or modify the engine itself. The planned authoring approaches aim to accommodate both newcomers to programming and experienced technical authors.
+- **Players** — Explore, discover, and make meaningful decisions in independently authored interactive experiences without needing the tools used to create them.
+- **Integration developers** — Embed the engine in independently developed applications and create interfaces and presentation suited to their audiences.
+- **Contributors** — Help shape and develop an open-source foundation for interactive storytelling.
+
+## Creating Your Game
+
+Asterweave's planned authoring approaches are complementary, giving authors flexibility in how they work:
+
+- **Direct JSON authoring** — Define game content and rules directly in the engine's canonical game definition format using a preferred text editor.
+- **Declarative authoring language** — Write games in a human-readable language designed for storytellers without traditional programming experience. A first-party converter will translate authored content into JSON independently of Creator.
+- **Asterweave Creator** — A planned integrated development environment (IDE) dedicated to interactive fiction, combining language-based and graphical authoring with conversion, compilation, and distribution preparation. Creator is also intended to offer selected player-facing interface options so authors can prepare playable experiences without developing their own host applications.
+
+The authoring tools are intended to be optional during gameplay: players will not need Creator, the language converter, or the original development environment to experience a prepared game.
 
 ## Design Direction
 
-Asterweave's established technical standards support the development of an embeddable, platform-independent interactive fiction engine.
+Asterweave is designed around reusable gameplay behavior that is separate from presentation and platform-specific services. The approved direction includes:
 
-Approved technical standards include:
+- **Flexible interaction** — Games may combine different interaction styles without duplicating their underlying gameplay logic.
+- **Portable, offline-first gameplay** — The engine is designed to run without requiring a particular browser, operating system, JavaScript runtime product, user interface, internet connection, or third-party engine runtime dependencies.
+- **Embeddable engine** — Independently developed host applications can provide player interfaces, presentation, storage, and other platform-specific services through planned documented integration contracts.
+- **Independent distribution** — A planned game-specific build process will package the required engine capabilities and game definition for use without the original authoring tools or source repository.
 
-- Standard JavaScript (ECMAScript) and native ECMAScript modules.
-- Independence from specific browser, operating system, runtime product, internet connection and user interface requirements.
-- Separation of platform-specific capabilities from the portable engine.
-- Node.js as a development and verification runtime rather than an inherent engine dependency.
-- Evidence-based compatibility and support claims.
+Browser interfaces, terminals, desktop and mobile applications, and community-platform integrations are examples of potential host experiences, not claims of current or guaranteed platform support. Games will require a compatible execution environment, and optional network-dependent host experiences may require connectivity.
 
-These standards establish the project's technical direction rather than currently implemented or verified engine capabilities.
+## Project Status
 
-See the [Asterweave Product Overview](docs/requirements/PRODUCT_OVERVIEW.md) for approved product vision, scope, intended capabilities and foundational requirements, and the [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) for authoritative language and runtime requirements.
+Asterweave is currently in initial development. Project governance and engineering foundations have been established, and foundational product documentation, requirements, architecture, and development planning are being developed.
+
+A playable engine, authoring tools, sample games, and official software releases are not yet available. No platform compatibility or feature availability is claimed on the basis of planned capabilities.
+
+The project's [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) provide the authoritative development backlog, approved work scope and applicable progress information.
 
 ## Documentation
 
-Start with the [Central Documentation Index](DOC_INDEX.md) and its [task-specific reading paths](DOC_INDEX.md#reading-paths) to find available project documentation and applicable authoritative requirements.
+Explore the product direction and terminology:
+
+- [Asterweave Product Overview](docs/requirements/PRODUCT_OVERVIEW.md) — Approved product vision, scope, intended capabilities, and foundational requirements.
+- [Asterweave Product Glossary](docs/requirements/GLOSSARY.md) — Informative reference for established product terminology.
+
+For development and contribution documentation, start with the [Central Documentation Index](DOC_INDEX.md) and its [task-specific reading paths](DOC_INDEX.md#reading-paths).
 
 | Resource | Purpose |
 | --- | --- |
 | [Contributing](CONTRIBUTING.md) | Contributor participation, responsibilities and community communication. |
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community behavior, conduct reporting and moderation. |
 | [Issue Management](docs/development/ISSUE_MANAGEMENT.md) | Development backlog, issue lifecycle, authorization and completion requirements. |
-| [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Language, runtime, portability, compatibility and dependency requirements. |
+| [Programming Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md) | Authoritative language, runtime, portability, compatibility and dependency requirements. |
 | [Security Policy](SECURITY.md) | Private vulnerability reporting and information protection. |
 | [AI Contributor Instructions](AGENTS.md) | Applicable operational instructions for AI contributors. |
 
-Additional documentation will be introduced as project requirements and standards are established.
+Additional documentation will be introduced as product requirements and capabilities are established.
 
 ## Contributing and Community
 
