@@ -27,6 +27,9 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00003 — Event-Oriented Engine Collaboration](ADR-00003_EVENT_ORIENTED_ENGINE_COLLABORATION.md) | Accepted | None |
 | [ADR-00004 — Engine Lifecycle and Authoritative State Ownership](ADR-00004_ENGINE_LIFECYCLE_AND_AUTHORITATIVE_STATE_OWNERSHIP.md) | Accepted | None |
 | [ADR-00005 — Declarative Gameplay Model](ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md) | Accepted | None |
+| [ADR-00006 — Coordinated State Consistency and Failure Integrity](ADR-00006_COORDINATED_STATE_CONSISTENCY_AND_FAILURE_INTEGRITY.md) | Accepted | None |
+| [ADR-00007 — Controlled Randomness, Time and Semantic Determinism](ADR-00007_CONTROLLED_RANDOMNESS_TIME_AND_SEMANTIC_DETERMINISM.md) | Accepted | None |
+| [ADR-00008 — Portable Saved-Game Representation and Restoration](ADR-00008_PORTABLE_SAVED_GAME_REPRESENTATION_AND_RESTORATION.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).

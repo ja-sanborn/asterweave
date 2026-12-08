@@ -29,6 +29,8 @@ The authority of a technical contract is determined by its approved scope and su
 | --- | --- |
 | [Engine Extension Contract](ENGINE_EXTENSION_CONTRACT.md) | Foundational first-party extension participation, collaboration, lifecycle and integrity obligations. |
 | [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md) | Foundational authoritative gameplay interaction, rule evaluation, outcomes, event, determinism and lifecycle obligations. |
+| [State Contract](STATE_CONTRACT.md) | Foundational state ownership, access, mutation, consistency, isolation and reproducibility obligations. |
+| [Saved-Game Contract](SAVED_GAME_CONTRACT.md) | Foundational canonical JSON differential persistence, compatibility, validation and restoration obligations. |
 
 
 Additional contracts will be introduced through subsequent approved architectural and documentation work.
