@@ -26,6 +26,8 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00002 — Modular Core and Extension Architecture](ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md) | Accepted | None |
 | [ADR-00003 — Event-Oriented Engine Collaboration](ADR-00003_EVENT_ORIENTED_ENGINE_COLLABORATION.md) | Accepted | None |
 | [ADR-00004 — Engine Lifecycle and Authoritative State Ownership](ADR-00004_ENGINE_LIFECYCLE_AND_AUTHORITATIVE_STATE_OWNERSHIP.md) | Accepted | None |
+| [ADR-00005 — Declarative Gameplay Model](ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md) | Accepted | None |
+
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
 

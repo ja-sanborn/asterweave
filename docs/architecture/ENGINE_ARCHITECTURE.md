@@ -420,6 +420,8 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 
 - [System Architecture](SYSTEM_ARCHITECTURE.md)
 - [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md)
+- [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md)
+- [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md)
 - [Product Glossary](../requirements/GLOSSARY.md)
 - [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md)
@@ -428,6 +430,7 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 - [ADR-00002 — Modular Core and Extension Architecture](decisions/ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md)
 - [ADR-00003 — Event-Oriented Engine Collaboration](decisions/ADR-00003_EVENT_ORIENTED_ENGINE_COLLABORATION.md)
 - [ADR-00004 — Engine Lifecycle and Authoritative State Ownership](decisions/ADR-00004_ENGINE_LIFECYCLE_AND_AUTHORITATIVE_STATE_OWNERSHIP.md)
+- [ADR-00005 — Declarative Gameplay Model](decisions/ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md)
 - [Architecture](README.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [DOC-00100](https://github.com/ja-sanborn/asterweave/issues/100)

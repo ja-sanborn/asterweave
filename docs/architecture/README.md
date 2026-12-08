@@ -30,6 +30,7 @@ Directory placement does not establish precedence between architectural document
 | --- | --- |
 | [System Architecture](SYSTEM_ARCHITECTURE.md) | Approved product-level architecture, component responsibilities and system boundaries. |
 | [Engine Architecture](ENGINE_ARCHITECTURE.md) | Approved foundational engine organization, composition, collaboration, lifecycle and integrity. |
+| [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md) | Approved foundational gameplay model, world semantics, coordination, narrative and behavioral boundaries. |
 | [Technical Contracts](contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](decisions/README.md) | Enduring architectural and technical decision records. |
 
