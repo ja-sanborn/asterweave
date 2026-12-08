@@ -30,6 +30,10 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00006 — Coordinated State Consistency and Failure Integrity](ADR-00006_COORDINATED_STATE_CONSISTENCY_AND_FAILURE_INTEGRITY.md) | Accepted | None |
 | [ADR-00007 — Controlled Randomness, Time and Semantic Determinism](ADR-00007_CONTROLLED_RANDOMNESS_TIME_AND_SEMANTIC_DETERMINISM.md) | Accepted | None |
 | [ADR-00008 — Portable Saved-Game Representation and Restoration](ADR-00008_PORTABLE_SAVED_GAME_REPRESENTATION_AND_RESTORATION.md) | Accepted | None |
+| [ADR-00009 — Direct Canonical Game Definition Model](ADR-00009_DIRECT_CANONICAL_GAME_DEFINITION_MODEL.md) | Accepted | None |
+| [ADR-00010 — Coordinated Game Definition Validation](ADR-00010_COORDINATED_GAME_DEFINITION_VALIDATION.md) | Accepted | None |
+| [ADR-00011 — Independent Game Definition Versioning and Compatibility](ADR-00011_INDEPENDENT_GAME_DEFINITION_VERSIONING_AND_COMPATIBILITY.md) | Accepted | None |
+| [ADR-00012 — Unified Game Definition Loading and Normalization](ADR-00012_UNIFIED_GAME_DEFINITION_LOADING_AND_NORMALIZATION.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).

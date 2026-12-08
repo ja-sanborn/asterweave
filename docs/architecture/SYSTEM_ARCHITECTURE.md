@@ -407,7 +407,7 @@ The system-level architecture provides sufficient foundational boundaries for su
 | [DOC-00100](https://github.com/ja-sanborn/asterweave/issues/100) | Engine organization, core/extension collaboration, lifecycle, encapsulation and extension contracts |
 | [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101) | Gameplay interactions, rules, outcomes, determinism and failure responsibilities |
 | [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) | State ownership, mutation, isolation, time/randomness, persistence and saved-game contracts |
-| [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definitions, validation, normalization and loading contracts |
+| [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definitions, validation, normalization and loading contracts — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion and diagnostics |
 | [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public API, application integration, presentation and platform boundaries |
 | [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Build and distribution, selective compilation, encryption and packaging responsibilities |
@@ -417,6 +417,9 @@ These relationships do not activate the stories or modify native dependencies. A
 
 ## Related Documentation
 
+- [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
+- [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
+- [Game Definition Loading Contract](contracts/GAME_DEFINITION_LOADING_CONTRACT.md)
 - [Product Overview](../requirements/PRODUCT_OVERVIEW.md)
 - [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)

@@ -232,6 +232,7 @@ See the [State Contract verification expectations](STATE_CONTRACT.md#verificatio
 
 ## Related Documentation
 
+- [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](../STATE_ARCHITECTURE.md)
 - [Engine Architecture](../ENGINE_ARCHITECTURE.md)
 - [Gameplay Architecture](../GAMEPLAY_ARCHITECTURE.md)

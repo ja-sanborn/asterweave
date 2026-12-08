@@ -168,6 +168,8 @@ Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
+- [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](STATE_ARCHITECTURE.md)
 - [State Contract](contracts/STATE_CONTRACT.md)
 - [Saved-Game Contract](contracts/SAVED_GAME_CONTRACT.md)

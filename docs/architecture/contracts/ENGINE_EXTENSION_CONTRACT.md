@@ -118,6 +118,7 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 
 ## Related Documentation
 
+- [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](../STATE_ARCHITECTURE.md)
 - [State Contract](STATE_CONTRACT.md)
 - [Saved-Game Contract](SAVED_GAME_CONTRACT.md)
