@@ -8,6 +8,7 @@ This normative foundational contract governs the language-specific semantics, ca
 - [Language Semantics and Capability Coverage](#language-semantics-and-capability-coverage)
 - [Language Validation and Compatibility](#language-validation-and-compatibility)
 - [Independent Authoring and Representation Boundaries](#independent-authoring-and-representation-boundaries)
+- [Author-Defined Presentation Parameters](#author-defined-presentation-parameters)
 - [Verification Expectations](#verification-expectations)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
@@ -102,6 +103,17 @@ Approval: [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 Approval: [DOC-00104 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505782212).
 
+## Author-Defined Presentation Parameters
+
+**Authoring coverage.** Authors shall be capable of defining applicable presentation parameters through direct JSON authoring and the declarative authoring language.
+
+**Open-ended authoring.** Introduction of new host-specific presentation parameters within the supported generic data contract shall not inherently require modifications to the engine, authoring language grammar or authoritative language converter.
+
+The [canonical presentation configuration boundary](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) governs generic validity and preservation. Open-ended data does not establish custom grammar or executable authoring behavior. The [Conversion Contract](CONVERSION_CONTRACT.md) retains authoritative language translation; host converters are governed by the [Presentation Contract](PRESENTATION_CONTRACT.md). See applicable [future verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+
+Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
+
 ## Verification Expectations
 
 Subsequent authorized implementation verification shall address the following objectives. These are not evidence of implementation, verification, release or support.
@@ -119,6 +131,9 @@ Approval: [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Presentation Contract](PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md)

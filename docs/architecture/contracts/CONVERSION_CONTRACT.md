@@ -25,6 +25,8 @@ This normative foundational contract governs the authoritative first-party conve
 
 **Semantic preservation.** Successful conversion shall preserve applicable authored content, identities, relationships, rules, conditions, consequences, initial conditions, capability declarations and compatibility information.
 
+Applicable preservation of unfamiliar conforming authored presentation data is governed by the [Game Definition Contract — Extensible Presentation Configuration](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168). The authoritative language converter preserves data without interpreting host-specific presentation semantics; it is distinct from a [host converter](PRESENTATION_CONTRACT.md#host-converter-responsibilities). See [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+
 **Deterministic translation.** Equivalent authoring inputs under equivalent applicable language, conversion and compatibility conditions shall produce semantically equivalent canonical game definitions.
 
 **Representation flexibility.** Semantic equivalence shall not require byte-for-byte identical serialized JSON where representation differences have no effect on authoritative definition semantics.
@@ -141,6 +143,9 @@ Approval: [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Presentation Contract](PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md)

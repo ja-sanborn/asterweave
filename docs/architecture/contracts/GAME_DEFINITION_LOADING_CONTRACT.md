@@ -32,6 +32,8 @@ See the [Conversion Contract](CONVERSION_CONTRACT.md#independent-conversion-and-
 
 **Semantic preservation.** Normalization shall preserve applicable authored content, identities, relationships, rules, initial conditions, capability declarations and compatibility information.
 
+Applicable preservation of unfamiliar conforming authored presentation data is governed by the [Game Definition Contract — Extensible Presentation Configuration](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168). Normalization preserves that data across supported representations without introducing host-specific interpretation or relaxing canonical validation. See [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+
 **Explicit declarations.** Normalization shall preserve the explicit capability declaration requirements established in Decision 1.4 and shall not silently repair incomplete canonical definitions.
 
 **Engine independence.** The portable engine shall remain independent of original authoring or distribution representations and applicable conversion, decryption and physical resource access mechanisms.
@@ -101,6 +103,9 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 
 ## Related Documentation
 
+- [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Presentation Contract](PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](CONVERSION_CONTRACT.md)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)

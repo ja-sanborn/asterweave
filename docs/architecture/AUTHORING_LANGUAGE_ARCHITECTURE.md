@@ -51,6 +51,8 @@ Language compatibility identifies applicable grammar, interpretation and transla
 
 ## Authoring and Integration
 
+Author-defined presentation parameters are supported through the [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md#author-defined-presentation-parameters). The authoritative language converter preserves conforming presentation data in canonical JSON without interpreting its host-specific semantics or requiring grammar changes for every new parameter. This is distinct from external host converters governed by the [Presentation Contract](contracts/PRESENTATION_CONTRACT.md). See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 Authors may use Creator or suitable external editors. Independent author-facing conversion does not require Creator or supporting application code and can produce canonical JSON files; applicable programmatic consumers can obtain canonical data directly. Creator reuses authoritative conversion and validation rather than duplicate them. Applicable game preparation can consume converted definitions and reuse conversion. See [independent conversion and integration](contracts/CONVERSION_CONTRACT.md#independent-conversion-and-integration).
 
 ```text
@@ -77,6 +79,11 @@ Concrete grammar, keywords, construct inventories, parser architecture, conversi
 
 ## Related Documentation
 
+- [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)

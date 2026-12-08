@@ -76,7 +76,7 @@ The engine shall not be designed around any particular fictional genre, setting,
 
 Sample and reference games demonstrate engine capabilities, support learning and provide practical examples; they remain separate from the engine and do not establish game-specific design requirements.
 
-The broader product includes the core engine, optional first-party extensions, declarative game definitions, authoring language and converter, Creator, a custom build tool, loading capabilities, and documented application integration. The engine owns reusable gameplay behavior; authors own game-specific content, narrative and rules; integrating applications own presentation and platform services.
+The broader product includes the core engine, optional first-party extensions, declarative game definitions, authoring language and converter, Creator, a custom build tool, loading capabilities, first-party host converters and documented application integration. The engine owns reusable gameplay behavior; authors own game-specific content, narrative, rules and presentation configuration; integrating applications own presentation and platform services.
 
 Asterweave is not intended to be a single game, a replica of an existing system, or a universal presentation or storage framework. It does not prescribe a fictional setting, narrative structure, player interface, physical storage technology or mandatory interaction style. Creator and development tools are not gameplay prerequisites. The portable engine does not incorporate graphical rendering, audio playback or other platform-specific presentation mechanisms as inherent responsibilities.
 
@@ -97,6 +97,7 @@ The architecture separates the portable gameplay engine from authored data, auth
 | Creator | Provide an integrated development environment for language-based and graphical authoring, conversion, building and preparation of game distributions. |
 | Build tool | Prepare game-specific engine artifacts and encrypted game definitions, independently or through Creator. |
 | Loading capabilities | Normalize supported game definition representations for the core engine. |
+| Host converter | Interpret applicable engine responses and authored presentation data for a consuming host. |
 | Host application | Provide or coordinate compatible execution, player interaction, presentation, physical storage and platform-specific services. |
 
 The engine shall consist of cohesive, reusable components. Games should be able to utilize the capabilities they require without being burdened by unrelated functionality. No particular interaction style shall be mandatory.
@@ -215,6 +216,8 @@ A host application provides or coordinates the environment, player interface, in
 
 Creator is intended to offer selected player-facing interface and presentation options so authors can prepare playable experiences without developing their own host applications. HTML-based interfaces are a potential initial approach, not a mandatory technology. Interfaces prepared through Creator are intended to operate independently of Creator during gameplay and must respect the same engine boundaries and contracts as independently developed applications.
 
+Applicable first-party host converters support these workflows. Independently developed host converters may interpret author-defined presentation parameters without changes to the portable engine. Canonical JSON is the sole authored game configuration authority; host-specific data is preserved without engine interpretation. The [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md) and [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md) explain the distinction from the authoritative language converter. Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 Integrators may instead create their own hosts and UI/UX using documented engine contracts. They remain responsible for their execution environments, platform integrations and presentation. Optional network-dependent experiences, such as a Discord integration, may require connectivity to use that particular application; this does not introduce connectivity dependencies into the portable engine or change its offline-first requirements.
 
 Specific presentation options, customization, hosting mechanisms, public interfaces and platform support remain subject to subsequent requirements and design.
@@ -235,6 +238,11 @@ Normalization does not establish trust or remove applicable validation, compatib
 
 ## Related Documentation
 
+- [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Asterweave Product Glossary](GLOSSARY.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Requirements Documentation](README.md)

@@ -231,6 +231,12 @@ Creator-prepared and independent hosts respect the same applicable validation, s
 
 Approval: [DOC-00098 Decision 1.9](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491108463).
 
+**First-party host converters.** Asterweave shall provide first-party host converters supporting its approved player-facing interface capabilities and applicable Creator playtesting and distribution preparation workflows.
+
+First-party and independently developed host converters participate through the common documented integration boundary; the [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md), [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md) and [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md) govern their respective responsibilities. The [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) establishes authored presentation data authority and generic validation. The [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#author-defined-presentation-parameters) governs language coverage. Applicable Creator playtesting and distribution preparation reuse first-party host converters; independent hosts require neither Creator during gameplay nor first-party converters. See [future integration verification objectives](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+
+Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 ## Compilation and Distribution
 
 ### Asterweave Build Tool
@@ -277,6 +283,11 @@ The [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish rela
 
 ## Related Documentation
 
+- [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)

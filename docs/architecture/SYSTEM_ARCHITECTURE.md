@@ -26,7 +26,7 @@ This document establishes logical boundaries; it does not authorize implementati
 
 ## Architectural Principles
 
-Asterweave shall adopt a modular, engine-centered system architecture comprising a portable interactive fiction engine, optional first-party engine extensions, supporting authoring and conversion capabilities, Creator, game compilation and distribution capabilities, applicable loading capabilities, and compatible host applications.
+Asterweave shall adopt a modular, engine-centered system architecture comprising a portable interactive fiction engine, optional first-party engine extensions, supporting authoring and conversion capabilities, Creator, game compilation and distribution capabilities, applicable loading capabilities, external host converters, and compatible host applications.
 
 Each major component shall maintain cohesive responsibilities and deliberate architectural boundaries. Components shall collaborate through applicable documented contracts and reuse authoritative functionality rather than establish competing implementations of common gameplay, conversion, validation or compilation behavior.
 
@@ -49,7 +49,8 @@ Authoring and preparation
 
 Gameplay and playtesting
   Compatible host --> Applicable loading capabilities (as needed)
-  Compatible host --> Public engine API
+  Compatible host --> Applicable host converter
+  Compatible host / host converter --> Public engine API
                       |
                       v
                   Portable engine
@@ -60,7 +61,7 @@ Gameplay and playtesting
                   +-----------------------------+
 ```
 
-The converter translates language-based definitions; the build tool prepares compiled gameplay artifacts; loading capabilities normalize supplied representations. The host provides the interface and services outside the portable engine. The core remains independently usable, and optional extensions participate only as required. Direct JSON authoring and uncompiled gameplay need not use conversion or compilation. The diagram does not require separate applications for every logical capability.
+The language converter translates language-based definitions; host converters interpret applicable engine responses and authored presentation data for their consuming hosts; the build tool prepares compiled gameplay artifacts; loading capabilities normalize supplied representations. The host provides the interface and services outside the portable engine. The core remains independently usable, and optional extensions participate only as required. Direct JSON authoring and uncompiled gameplay need not use conversion or compilation. The diagram does not require separate applications for every logical capability.
 
 ## Component Responsibilities
 
@@ -68,13 +69,14 @@ The converter translates language-based definitions; the build tool prepares com
 | --- | --- | --- |
 | Core engine | Reusable gameplay mechanics, authoritative state, rule evaluation and instance lifecycle | No presentation, physical storage, authoring or platform-specific services |
 | First-party extensions | Augment supported engine capabilities | Respect core contracts, state ownership and portability |
-| Game definition | Declarative representation of game content, rules and initial conditions | Data, not executable application logic or mutable gameplay state |
+| Game definition | Declarative representation of game content, rules, initial conditions and presentation configuration | Data, not executable application logic or mutable gameplay state |
 | Authoring language | Human-readable representation of game definitions | Does not establish independent gameplay semantics |
 | Converter | Translate authoring language into canonical JSON | Independent of Creator; no competing gameplay implementation |
 | Creator | Integrated authoring, project management, playtesting, debugging and distribution preparation | Reuses authoritative components rather than reimplementing them |
 | Build tool | Determine required capabilities and prepare compiled game artifacts | Independent of Creator; not required during gameplay |
 | Loading capabilities | Recover and normalize supported game definition representations | Keep conversion, decryption and physical resource access outside the portable engine |
 | Distribution capabilities | Prepare independent gameplay foundations and player-facing distributions | No competing gameplay semantics or mandatory authoring dependencies |
+| Host converter | Interpret applicable structured responses and authored presentation data | External to engine; no authoritative gameplay evaluation |
 | Host application | Player interaction, presentation, resource access, physical storage and platform services | Uses public engine contracts; does not own authoritative gameplay state |
 
 The game definition and authoring language are representations rather than executing components. Distribution capabilities describe responsibilities rather than mandate a separate application. The core's minimum world, gameplay and narrative capabilities are governed by the Functional Requirements. Creator shall support the approved language-based and graphical authoring workflows, project management, diagnostics, playtesting, debugging, compilation and distribution preparation, without duplicating authoritative product functionality.
@@ -102,8 +104,9 @@ Detailed module organization, interface signatures, extension mechanisms, valida
 | Consumer | Applicable capabilities used | Constraint |
 | --- | --- | --- |
 | First-party extension | Core and explicitly defined extension dependencies | Core does not require optional implementations; may coordinate selected extensions through approved contracts |
-| Creator | Converter, validation, engine through playtesting, build and distribution preparation | Consumed capabilities do not depend on Creator |
-| Host | Public engine API and applicable loading or input interpretation capabilities | No privileged access, presentation-dependent engine logic or competing authoritative state |
+| Creator | Language converter, validation, engine through playtesting, applicable first-party host converters, build and distribution preparation | Consumed capabilities do not depend on Creator |
+| Host | Public engine API and applicable loading, host converter or input interpretation capabilities | No privileged access, presentation-dependent engine logic or competing authoritative state |
+| Host converter | Public engine response and authored presentation data | No reverse engine dependency or privileged state access |
 | Loading capabilities | Applicable conversion or decryption mechanisms | Engine does not depend on original representations or physical resource access |
 | Build and distribution preparation | Required engine capabilities and applicable validated definitions and resources | Build-time selection is not a gameplay runtime dependency |
 
@@ -141,6 +144,7 @@ Authored game definitions, active gameplay state and saved-game data shall maint
 | Information category | Authoritative responsibility | Representation |
 | --- | --- | --- |
 | Authored game definition | Game author | Canonical JSON |
+| Authored presentation configuration | Game author | Extensible data within canonical JSON; host-interpreted |
 | Language-based game definition | Game author | Declarative authoring language |
 | Authoring project information | Creator | To be determined |
 | Compiled engine functionality | Build tool | Single minified JavaScript file |
@@ -188,7 +192,7 @@ Validated canonical definition + required engine capabilities
 
 Game compilation shall preserve applicable gameplay semantics and produce the approved compiled gameplay foundation comprising the single minified JavaScript artifact and separate encrypted JSON game definition. Applicable loading, host and resource capabilities shall support independent gameplay without requiring the original authoring or build environment.
 
-The separate encrypted JSON definition uses a custom file extension, as required by the Functional Requirements. The build tool identifies required core modules, optional first-party extensions and their necessary dependencies, excluding unrelated engine functionality. Encryption changes representation, not meaning. The two artifacts form a compiled gameplay foundation, not necessarily a complete player-facing distribution. Complete player-facing distributions additionally supply or make available the compatible host, interface, applicable loading capabilities and necessary resources. Build tooling is not required during gameplay.
+The separate encrypted JSON definition uses a custom file extension, as required by the Functional Requirements. The build tool identifies required core modules, optional first-party extensions and their necessary dependencies, excluding unrelated engine functionality. Encryption changes representation, not meaning. The two artifacts form a compiled gameplay foundation, not necessarily a complete player-facing distribution. Complete player-facing distributions additionally supply or make available the compatible host, interface, applicable host converter and loading capabilities and necessary resources. Build tooling is not required during gameplay.
 
 ### Game Definition Loading
 
@@ -211,14 +215,17 @@ Externally supplied information shall satisfy applicable authoritative validatio
 ### Gameplay Interactions
 
 ```text
-Player <--> Host application <--> Public engine API <--> Portable engine
-            Input and              Requests and          Gameplay behavior
-            presentation           outcomes              and authoritative state
+Player input -> Host application -> Public engine API -> Portable engine
+Portable engine -> Public engine API -> Host converter -> Host presentation
+
+Input: semantic requests; output: outcomes and applicable authored data.
 ```
 
 Player interactions and gameplay outcomes shall flow through applicable documented public engine contracts. Host applications shall retain responsibility for input interpretation, presentation and physical resource storage and retrieval.
 
 All UI/UX and network-originated engine interactions pass through the documented public engine API. Hosts translate player input into supported requests and present applicable outcomes without independently reproducing authoritative gameplay decisions. Equivalent interactions through typed commands, graphical interactions, dialogue choices or other supported input methods preserve equivalent gameplay semantics.
+
+Host converters are logical external components, not third-party engine extensions. They interpret applicable authored presentation data without requiring engine knowledge of host identity or semantics. Canonical configuration, generic validation and preservation are governed by the [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration); host-specific interpretation by the [Presentation Contract](contracts/PRESENTATION_CONTRACT.md); integration by the [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md). First-party converters are planned product deliverables; independent converters use the same public contracts. Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
 
 ### Gameplay Persistence and Restoration
 
@@ -417,6 +424,11 @@ These relationships do not activate the stories or modify native dependencies. A
 
 ## Related Documentation
 
+- [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)

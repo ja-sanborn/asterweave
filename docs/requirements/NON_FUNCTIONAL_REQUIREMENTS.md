@@ -101,6 +101,8 @@ Approval: [DOC-00098 Decision 2.4 — Revised Option B](https://github.com/ja-sa
 
 ## Compatibility and Interoperability
 
+Applicable host converters remain external to the portable engine. Their integration, presentation data preservation, validation responsibilities and compatibility evidence are governed by the [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md), [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) and [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md). The existing platform-independence, offline, dependency and verification requirements remain applicable. See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 Engine compatibility shall be determined by applicable execution environment capabilities rather than specific device brands or platforms. Applicable execution requirements and compatibility limitations shall be documented. Core components, first-party extensions and supporting tools shall conform to their applicable shared technical contracts. Public integration contracts shall allow compatible applications to utilize engine functionality without depending on internal implementation details.
 
 Canonical game definitions and saved-game data shall be interoperable across compatible hosts. Equivalent valid definitions supplied through supported representations shall retain equivalent gameplay semantics. Incompatible data, components and required capabilities shall be identified and handled according to applicable contracts. Changes affecting public interfaces, data formats or component compatibility shall be evaluated and documented. Compatibility and official support claims shall be supported by applicable verification evidence.
@@ -193,6 +195,11 @@ Approval: [DOC-00098 Decision 2.9](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
