@@ -267,6 +267,9 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 
 ## Related Documentation
 
+- [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](CONVERSION_CONTRACT.md)
+- [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md)
 - [Game Definition Architecture](../GAME_DEFINITION_ARCHITECTURE.md)
 - [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md)

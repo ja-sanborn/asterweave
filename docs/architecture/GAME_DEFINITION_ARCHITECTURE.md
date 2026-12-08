@@ -71,7 +71,7 @@ Encrypted JSON -----> Applicable decryption -----+         |
                                             Engine definition acceptance
 ```
 
-These are logical obligations, not a required physical pipeline or validation placement. Already materialized canonical objects can be submitted directly for applicable acceptance; they are not a fourth format. Only relevant normalization capabilities are required. Physical retrieval, conversion and decryption stay outside the portable engine. The build tool and Creator remain separately governed; saved-game restoration is distinct. See [unified loading and normalization](contracts/GAME_DEFINITION_LOADING_CONTRACT.md#unified-loading-and-normalization).
+These are logical obligations, not a required physical pipeline or validation placement. Already materialized canonical objects can be submitted directly for applicable acceptance; they are not a fourth format. Only relevant normalization capabilities are required. Physical retrieval, conversion and decryption stay outside the portable engine. Language-based loading invokes the authoritative converter without requiring prior manual conversion, as elaborated in [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md#integrated-game-loading) and the [Conversion Contract](contracts/CONVERSION_CONTRACT.md#independent-conversion-and-integration). The build tool and Creator remain separately governed; saved-game restoration is distinct. See [unified loading and normalization](contracts/GAME_DEFINITION_LOADING_CONTRACT.md#unified-loading-and-normalization).
 
 Approval: [DOC-00103 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504792190).
 
@@ -83,7 +83,7 @@ Approval: [DOC-00103 Decision 1.8](https://github.com/ja-sanborn/asterweave/issu
 
 ## Architectural Boundaries and Deferrals
 
-Concrete gameplay schemas, identifiers, class models, expression operators, grammar, conversion algorithms, composition and validation mechanisms, diagnostic schemas, resource limits, versioning and migration mechanisms, cryptographic mechanisms and physical component organization remain subsequent design responsibilities. No separate loading architecture, arbitrary scripting environment or saved-game restoration mechanism is established here. The verification expectations in the two contracts are for subsequent authorized implementation. [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) and [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) address downstream language and integration design; [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) addresses build and distribution. These references confer no activation or implementation authority.
+Concrete gameplay schemas, identifiers, class models, expression operators, grammar, conversion algorithms, composition and validation mechanisms, diagnostic schemas, resource limits, versioning and migration mechanisms, cryptographic mechanisms and physical component organization remain subsequent design responsibilities. No separate loading architecture, arbitrary scripting environment or saved-game restoration mechanism is established here. The verification expectations in the two contracts are for subsequent authorized implementation. [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) establishes the [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md); [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) addresses downstream integration design; [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) addresses build and distribution. These references confer no activation or implementation authority.
 
 Approval: [DOC-00103 Decision 1.9](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504875567).
 
@@ -91,6 +91,9 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 
 ## Related Documentation
 
+- [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
+- [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](contracts/GAME_DEFINITION_LOADING_CONTRACT.md)
 - [System Architecture](SYSTEM_ARCHITECTURE.md)

@@ -407,7 +407,7 @@ The [System Architecture invariants](SYSTEM_ARCHITECTURE.md#architectural-constr
 | [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101) | Gameplay actions, rules, consequences, event semantics and ordering, outcomes and failures |
 | [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) | State representation, mutation, consistency, isolation, references, time/randomness, persistence, restart, restoration and state notifications |
 | [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definition acceptance, capability declarations, validation, normalization and loading — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
-| [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language and independent conversion |
+| [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion and integrated loading — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public integration, lifecycle interfaces, operations, outcomes and host-facing notifications |
 | [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Capability selection, dependency resolution, compilation, distribution and entry points |
 | [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) | Creator integration and playtesting lifecycle |
@@ -418,6 +418,9 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 
 ## Related Documentation
 
+- [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
+- [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](contracts/GAME_DEFINITION_LOADING_CONTRACT.md)

@@ -84,6 +84,12 @@ A game-defined result applied through supported engine behavior.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
+#### Authoring Abstraction
+
+A supported language construct expressing canonical semantics without requiring their underlying structural detail.
+
+Reference: [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#language-semantics-and-capability-coverage).
+
 #### Authoritative Gameplay State
 
 The engine-maintained representation of the current gameplay conditions of a game instance.
@@ -170,6 +176,12 @@ An entity capable of containing other entities.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
+#### Conversion Outcome
+
+The result of translation, including a conforming definition on success or applicable failure information.
+
+Reference: [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md#validation-diagnostics-and-failure-integrity).
+
 #### Core Engine
 
 The independently usable foundation of the Asterweave engine responsible for interpreting canonical game definitions, providing the approved minimum gameplay capabilities and maintaining authoritative gameplay state.
@@ -192,7 +204,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 #### Declarative Authoring Language
 
-Asterweave's intended human-readable language for authoring game definitions without requiring traditional programming knowledge.
+Asterweave's intended structured, domain-specific declarative scripting language for authoring complete game definitions without requiring traditional programming knowledge. Its formally defined constructs express canonical gameplay semantics rather than execute arbitrary code.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
@@ -580,11 +592,29 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cas
 
 ### L
 
+#### Language Compatibility
+
+Compatibility with applicable authoring grammar, interpretation and translation requirements.
+
+Reference: [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#language-validation-and-compatibility).
+
 #### Language Converter
 
-The first-party tool translating valid content written in Asterweave's declarative authoring language into a conforming canonical JSON game definition.
+The authoritative first-party capability translating valid declarative authoring language source into a conforming canonical JSON-compatible game definition. It supports independent conversion and integrated loading without requiring Creator or executing gameplay.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+
+#### Language Grammar
+
+Formally defined rules governing valid authoring language structure.
+
+Reference: [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#language-model-and-objectives).
+
+#### Language Validation
+
+Assessment of authored source against applicable language-specific requirements.
+
+Reference: [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#language-validation-and-compatibility).
 
 #### Location
 
@@ -806,11 +836,23 @@ Inclusion of required engine capabilities and their necessary dependencies witho
 
 Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
 
+#### Semantic Equivalence
+
+Preservation of applicable authoritative meaning across representations.
+
+Reference: [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md#conversion-architecture-and-semantic-preservation).
+
 #### Semantic Validation
 
 Evaluation of authored meaning, relationships, supported behavior and applicable gameplay constraints.
 
 Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#authoritative-validation).
+
+#### Source Traceability
+
+Correspondence between authored source and resulting structures sufficient to identify affected authored content where practicable.
+
+Reference: [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md#validation-diagnostics-and-failure-integrity).
 
 #### State Integrity
 
@@ -860,7 +902,7 @@ Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#state-mode
 
 #### Unified Game Definition Loading
 
-The product capability through which supported game definition representations converge on the same canonical representation while preserving equivalent gameplay semantics.
+The product capability through which supported game definition representations converge on the same canonical representation while preserving equivalent gameplay semantics, including automatic use of the authoritative converter for language-based definitions without prior manual conversion.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
 
@@ -891,22 +933,29 @@ The following alternative expressions refer to the principal glossary terms. The
 | Alternative expression | Principal term |
 | --- | --- |
 | Authoring Language | [Declarative Authoring Language](#declarative-authoring-language) |
+| Authoring Script | [Declarative Authoring Language](#declarative-authoring-language) |
 | Build Tool | [Asterweave Build Tool](#asterweave-build-tool) |
 | Choice | [Authored Choice](#authored-choice) |
 | Converter | [Language Converter](#language-converter) |
 | Creator | [Asterweave Creator](#asterweave-creator) |
 | Core | [Core Engine](#core-engine) |
+| Declarative Scripting Language | [Declarative Authoring Language](#declarative-authoring-language) |
 | Engine State | [Gameplay State](#gameplay-state) |
 | Extension | [First-Party Extension](#first-party-extension) |
 | Game Configuration | [Game Definition](#game-definition) (when referring to authored game data) |
 | Gameplay Foundation | [Compiled Gameplay Foundation](#compiled-gameplay-foundation) |
 | Host | [Host Application](#host-application) |
+| Integrated Language-Based Loading | [Unified Game Definition Loading](#unified-game-definition-loading) |
 | Player-Facing Interface | [Player Interface](#player-interface) |
 | Save Data | [Saved Game](#saved-game) |
 | Text-Based Command | [Command](#command) |
 
 ## Related Documentation
 
+- [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
+- [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
+- [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505838675)
 - [Game Definition Architecture](../architecture/GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](../architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md)

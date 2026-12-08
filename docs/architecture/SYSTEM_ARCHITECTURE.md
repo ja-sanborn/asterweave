@@ -408,7 +408,7 @@ The system-level architecture provides sufficient foundational boundaries for su
 | [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101) | Gameplay interactions, rules, outcomes, determinism and failure responsibilities |
 | [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) | State ownership, mutation, isolation, time/randomness, persistence and saved-game contracts |
 | [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definitions, validation, normalization and loading contracts — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
-| [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion and diagnostics |
+| [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion, integrated loading and diagnostics — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public API, application integration, presentation and platform boundaries |
 | [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Build and distribution, selective compilation, encryption and packaging responsibilities |
 | [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) | Creator authoring, validation, playtesting and component integration |
@@ -417,6 +417,9 @@ These relationships do not activate the stories or modify native dependencies. A
 
 ## Related Documentation
 
+- [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
+- [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](contracts/GAME_DEFINITION_LOADING_CONTRACT.md)
