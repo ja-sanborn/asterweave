@@ -357,6 +357,18 @@ Organization of participating engine behavior to establish authoritative gamepla
 
 Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#gameplay-coordination-and-state-ownership).
 
+#### Gameplay Diagnostic
+
+Information concerning an applicable gameplay problem or failure, communicated to an appropriate consumer.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#outcomes-events-and-diagnostics).
+
+#### Gameplay Effect
+
+A supported operation capable of producing a defined gameplay change or result.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#rules-conditions-and-consequences).
+
 #### Gameplay Mechanics
 
 Reusable engine behavior supporting game-defined rules and interactions.
@@ -368,6 +380,18 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 The result of processing a gameplay interaction under applicable authored rules and conditions.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
+
+#### Gameplay Query
+
+A request to obtain applicable gameplay information without independently authorizing state mutation.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#outcomes-events-and-diagnostics).
+
+#### Gameplay Request
+
+A request for the engine to evaluate or perform applicable gameplay behavior.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#outcomes-events-and-diagnostics).
 
 #### Gameplay Semantics
 
