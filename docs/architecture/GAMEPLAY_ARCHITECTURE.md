@@ -56,7 +56,7 @@ Games shall not be required to utilize world concepts, entity roles, capabilitie
 
 First-party extensions shall be capable of augmenting supported world concepts, relationships and capabilities through approved contracts without establishing competing authoritative semantics or state ownership.
 
-Authored definitions and mutable world information shall remain distinct, with applicable state ownership, representation and persistence responsibilities governed by State Architecture.
+Authored definitions and mutable world information shall remain distinct, with applicable state ownership, representation and persistence responsibilities governed by [State Architecture](STATE_ARCHITECTURE.md).
 
 The architecture shall not prescribe a fixed entity hierarchy, inheritance model, entity-component system, graph representation, physical data structure or concrete JSON schema.
 
@@ -158,16 +158,19 @@ Approval: [DOC-00101 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 ## Architectural Boundaries
 
-Applicable randomness, time, authoritative state representation, mutation, isolation, persistence and restoration mechanisms shall be established through State Architecture and its associated contracts without introducing competing gameplay semantics.
+Applicable randomness, time, authoritative state representation, mutation, isolation, persistence and restoration mechanisms are governed by [State Architecture](STATE_ARCHITECTURE.md) and its associated contracts without introducing competing gameplay semantics.
 
 The architecture shall not prescribe a particular random-number algorithm, seed representation, clock model, turn system, scheduling mechanism, event queue, concurrency model, transaction mechanism, replay system or lifecycle state machine.
 
-The engine interprets validated authored definitions, owns authoritative gameplay state and cooperates with hosts and applicable first-party extensions within approved boundaries. The host presents results and provides applicable platform services; the author defines game-specific behavior. [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) governs the subsequent State Architecture work; [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) covers canonical game definition structures and applicable rule/expression representations; [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) covers authoring language syntax; [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) covers public integration and host notification contracts. Concrete mechanics and algorithms remain subsequent detailed design work. These boundaries do not activate subsequent work or change dependencies.
+The engine interprets validated authored definitions, owns authoritative gameplay state and cooperates with hosts and applicable first-party extensions within approved boundaries. The host presents results and provides applicable platform services; the author defines game-specific behavior. [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) governs the [State Architecture](STATE_ARCHITECTURE.md) work; [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) covers canonical game definition structures and applicable rule/expression representations; [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) covers authoring language syntax; [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) covers public integration and host notification contracts. Concrete mechanics and algorithms remain subsequent detailed design work. These boundaries do not activate subsequent work or change dependencies.
 
 Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
 
 ## Related Documentation
 
+- [State Architecture](STATE_ARCHITECTURE.md)
+- [State Contract](contracts/STATE_CONTRACT.md)
+- [Saved-Game Contract](contracts/SAVED_GAME_CONTRACT.md)
 - [System Architecture](SYSTEM_ARCHITECTURE.md)
 - [Engine Architecture](ENGINE_ARCHITECTURE.md)
 - [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md)

@@ -31,6 +31,7 @@ General software engineering concepts are addressed separately in the [Engineeri
   - [P](#p)
   - [R](#r)
   - [S](#s)
+  - [T](#t)
   - [U](#u)
   - [W](#w)
 - [Terminology Cross-References](#terminology-cross-references)
@@ -189,17 +190,29 @@ Asterweave's intended human-readable language for authoring game definitions wit
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
+#### Derived Information
+
+Information calculated from authoritative sources without independently establishing authoritative gameplay facts.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#state-model-and-authoritative-ownership).
+
 #### Deterministic Gameplay
 
 Gameplay behavior that produces equivalent outcomes under equivalent initial conditions, inputs and applicable random or time-dependent conditions.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md#determinism-reliability-and-state-integrity).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md#determinism-reliability-and-state-integrity), [State Architecture](../architecture/STATE_ARCHITECTURE.md#randomness-time-and-reproducibility).
 
 #### Development Runtime
 
 The execution environment designated for official product development and verification. Node.js is the approved development runtime but is not an inherent engine dependency.
 
 Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+
+#### Differential Persistence
+
+Representation of saved gameplay state through applicable differences from reconstructible authored initial or default conditions.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#restoration-and-persistence-responsibilities).
 
 #### Direct JSON Authoring
 
@@ -245,6 +258,12 @@ An identifiable element represented within the game world.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
+#### Environmental Time
+
+Real-world time supplied by the execution environment, distinct from gameplay time.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#randomness-time-and-reproducibility).
+
 #### Event Notification
 
 Communication of a relevant occurrence to interested participants through an established collaboration contract.
@@ -258,6 +277,12 @@ The controlled contribution of first-party extension functionality to an engine 
 Reference: [Engine Extension Contract](../architecture/contracts/ENGINE_EXTENSION_CONTRACT.md#registration-and-composition).
 
 ### F
+
+#### Failure Containment
+
+Limitation of a failure's effects to preserve applicable integrity and prevent unintended interference with independent responsibilities or instances.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#consistency-and-failure-integrity).
 
 #### First-Party Component
 
@@ -405,6 +430,12 @@ The mutable conditions of a particular playthrough, including applicable propert
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-state-and-persistence).
 
+#### Gameplay Time
+
+Time represented or interpreted through supported gameplay semantics.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#randomness-time-and-reproducibility).
+
 #### Gameplay Variable
 
 An author-defined value maintained within gameplay state.
@@ -461,7 +492,7 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 The authored starting conditions from which gameplay begins.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [State Architecture](../architecture/STATE_ARCHITECTURE.md#instance-lifecycle-and-isolation).
 
 #### Integration Contract
 
@@ -506,6 +537,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 A place within the game world.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
+#### Logical Atomicity
+
+Treatment of interdependent authoritative state changes as a coherent unit wherever independent establishment would violate applicable semantics or invariants.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#consistency-and-failure-integrity).
 
 ### N
 
@@ -647,6 +684,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#engineering-security-and-compa
 
 ### R
 
+#### Random Progression State
+
+Gameplay-affecting information determining applicable continuation of random behavior within a game instance.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#randomness-time-and-reproducibility).
+
 #### Reference Game
 
 An example game intended to provide a practical reference for using established engine capabilities.
@@ -659,6 +702,12 @@ An association between world elements.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
 
+#### Restoration Baseline
+
+Applicable compatible initial or default gameplay conditions from which saved differences are reconstructed.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#restoration-and-persistence-responsibilities).
+
 ### S
 
 #### Sample Game
@@ -669,9 +718,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
 
 #### Saved Game
 
-Saved gameplay state represented in canonical JSON for applicable restoration behavior, independently of the physical storage mechanism.
+Saved gameplay state represented in canonical JSON through differences from applicable reconstructible authored defaults, with necessary compatibility and continuation information, independently of physical storage.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md#differential-persistence).
 
 #### Selective Compilation
 
@@ -689,7 +738,13 @@ Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependen
 
 Protection of authoritative gameplay state against unintended changes, inconsistent data and unauthorized operations.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [State Architecture](../architecture/STATE_ARCHITECTURE.md#consistency-and-failure-integrity).
+
+#### State Invariant
+
+A condition that must remain true for authoritative gameplay state to be valid under applicable engine semantics and authored constraints.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#consistency-and-failure-integrity).
 
 #### State Isolation
 
@@ -697,11 +752,25 @@ Separation of gameplay state between independently running game instances, preve
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
+#### State Ownership
+
+Responsibility for maintaining and controlling authoritative gameplay information.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#state-model-and-authoritative-ownership).
+
 #### State Restoration
 
-Reestablishment of gameplay state from saved gameplay data according to applicable contracts.
+Reestablishment of gameplay state from compatible validated saved gameplay information using an applicable restoration baseline.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md#validation-and-restoration).
+
+### T
+
+#### Transient Processing Information
+
+Temporary information supporting engine operations without independently establishing authoritative gameplay facts.
+
+Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#state-model-and-authoritative-ownership).
 
 ### U
 
@@ -754,6 +823,10 @@ The following alternative expressions refer to the principal glossary terms. The
 
 ## Related Documentation
 
+- [State Architecture](../architecture/STATE_ARCHITECTURE.md)
+- [State Contract](../architecture/contracts/STATE_CONTRACT.md)
+- [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md)
+- [DOC-00102 — Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501390033)
 - [Product Overview](PRODUCT_OVERVIEW.md)
 - [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md)
