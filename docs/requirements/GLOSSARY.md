@@ -94,7 +94,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
 #### Canonical Game Definition
 
-The standard JSON representation of a game definition consumed by the core engine, regardless of its original authoring or distribution format.
+The authoritative JSON representation of an authored game, consumed directly by the core engine as a validated canonical JSON-compatible object model regardless of its original authoring or distribution format.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
@@ -103,6 +103,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 The established common data representation into which supported alternative representations are normalized.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+
+#### Capability Declaration
+
+Explicit identification of required core gameplay capabilities or applicable first-party extensions.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#capability-declarations).
 
 #### Character
 
@@ -118,7 +124,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), 
 
 #### Compatibility
 
-The ability of an execution environment, application or distribution to satisfy applicable technical requirements. Compatibility does not independently establish official support.
+The ability of data, capabilities, components, execution environments, applications or distributions to satisfy applicable technical requirements and supported semantics. Compatibility does not independently establish official support.
 
 Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
 
@@ -190,6 +196,30 @@ Asterweave's intended human-readable language for authoring game definitions wit
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
+#### Declarative Expression
+
+Structured canonical data representing a value or supported evaluation.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#declarative-rules-and-expressions).
+
+#### Definition Diagnostic
+
+Interpretable information concerning game definition loading, normalization or validity.
+
+Reference: [Game Definition Loading Contract](../architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md#failures-and-diagnostics).
+
+#### Definition Format Version
+
+Identification of the applicable canonical definition data contract and interpretation requirements.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility).
+
+#### Definition Object
+
+A distinct canonical JSON-compatible object representing an independently identifiable authored gameplay element.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#definition-objects-identities-and-relationships).
+
 #### Derived Information
 
 Information calculated from authoritative sources without independently establishing authoritative gameplay facts.
@@ -221,6 +251,12 @@ Creation or modification of game definitions directly in their canonical JSON fo
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 ### E
+
+#### Element Identity
+
+Unambiguous identification of an authored gameplay element within its applicable identity scope, independent of mutable properties and relationships.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#definition-objects-identities-and-relationships).
 
 #### Encrypted Game Definition
 
@@ -257,6 +293,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-
 An identifiable element represented within the game world.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-entities).
+
+#### Entity Reference
+
+An authored association identifying a gameplay entity by its applicable identity.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#definition-objects-identities-and-relationships).
 
 #### Environmental Time
 
@@ -340,6 +382,12 @@ The artifacts and applicable supporting resources through which a game is delive
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
 
+#### Game Identity
+
+Identification of an authored game independent of its physical storage or supplied representation.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility).
+
 #### Game Instance
 
 An independently running occurrence of a game with its own authoritative gameplay state.
@@ -363,6 +411,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 A period of host-managed player participation in gameplay associated with a game instance, distinct from the engine-owned game instance lifecycle. The term does not independently establish session lifecycle or persistence requirements.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle).
+
+#### Game Version
+
+Identification of an authored game revision or release, distinct from the canonical format version.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility).
 
 #### Gameplay
 
@@ -596,6 +650,18 @@ The product direction supporting gameplay without mandatory internet connectivit
 
 Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
 
+#### Operand
+
+Information supplied to a supported declarative evaluation operation.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#declarative-rules-and-expressions).
+
+#### Operator
+
+A supported evaluation operation with established engine or first-party extension semantics.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#declarative-rules-and-expressions).
+
 ### P
 
 #### Platform Independence
@@ -696,6 +762,12 @@ An example game intended to provide a practical reference for using established 
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
 
+#### Reference Integrity
+
+Resolution of applicable references to valid, unambiguous and semantically compatible targets.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#definition-objects-identities-and-relationships).
+
 #### Relationship
 
 An association between world elements.
@@ -734,6 +806,12 @@ Inclusion of required engine capabilities and their necessary dependencies witho
 
 Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
 
+#### Semantic Validation
+
+Evaluation of authored meaning, relationships, supported behavior and applicable gameplay constraints.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#authoritative-validation).
+
 #### State Integrity
 
 Protection of authoritative gameplay state against unintended changes, inconsistent data and unauthorized operations.
@@ -763,6 +841,12 @@ Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#state-mode
 Reestablishment of gameplay state from compatible validated saved gameplay information using an applicable restoration baseline.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md#validation-and-restoration).
+
+#### Structural Validation
+
+Evaluation of applicable required information, permitted structures, data types and value constraints.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#authoritative-validation).
 
 ### T
 
@@ -823,6 +907,10 @@ The following alternative expressions refer to the principal glossary terms. The
 
 ## Related Documentation
 
+- [Game Definition Architecture](../architecture/GAME_DEFINITION_ARCHITECTURE.md)
+- [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md)
+- [Game Definition Loading Contract](../architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md)
+- [DOC-00103 Decision 1.9](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504875567)
 - [State Architecture](../architecture/STATE_ARCHITECTURE.md)
 - [State Contract](../architecture/contracts/STATE_CONTRACT.md)
 - [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md)

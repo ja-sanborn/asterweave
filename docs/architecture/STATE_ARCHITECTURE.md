@@ -206,10 +206,12 @@ No centralized state store, immutable state architecture, event sourcing, CQRS, 
 
 Random-number algorithms, seed and stream formats, clock units, epochs, turn counters, scheduling and injection interfaces remain deferred. Complete replay, operation histories and time-travel debugging are deferred. Differential persistence is approved, while concrete delta encoding, change tracking versus comparison, reconstruction algorithms, deletion markers and runtime entity representations remain deferred. Exact saved-game schemas, compatibility fingerprints and version identifiers, migration frameworks, file extensions, compression, encryption, digital signatures, physical storage technologies, save-slot management and automatic checkpoint systems are not prescribed. No quantified performance improvement, indefinite backward compatibility, anti-cheat or cryptographic security guarantee is established.
 
-[DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) governs game definition structures and applicable rule/expression representations; [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) governs public integration interfaces and host notifications. No subsequent work is activated by these references.
+The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md) governs game definition structures and applicable rule/expression representations under [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103); [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) governs public integration interfaces and host notifications. No subsequent work is activated by these references.
 
 ## Related Documentation
 
+- [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
+- [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [System Architecture](SYSTEM_ARCHITECTURE.md)
 - [Engine Architecture](ENGINE_ARCHITECTURE.md)
 - [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md)

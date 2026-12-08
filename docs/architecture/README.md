@@ -32,6 +32,7 @@ Directory placement does not establish precedence between architectural document
 | [Engine Architecture](ENGINE_ARCHITECTURE.md) | Approved foundational engine organization, composition, collaboration, lifecycle and integrity. |
 | [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md) | Approved foundational gameplay model, world semantics, coordination, narrative and behavioral boundaries. |
 | [State Architecture](STATE_ARCHITECTURE.md) | Approved foundational state, lifecycle, integrity, reproducibility and persistence architecture. |
+| [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) | Approved canonical object model, validation, compatibility and unified loading architecture. |
 | [Technical Contracts](contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](decisions/README.md) | Enduring architectural and technical decision records. |
 

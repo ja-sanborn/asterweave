@@ -285,6 +285,7 @@ Future authorized implementation verification addresses the following objectives
 
 ## Related Documentation
 
+- [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](../STATE_ARCHITECTURE.md)
 - [Engine Architecture](../ENGINE_ARCHITECTURE.md)
 - [Gameplay Architecture](../GAMEPLAY_ARCHITECTURE.md)
