@@ -33,6 +33,7 @@ Directory placement does not establish precedence between architectural document
 | [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md) | Approved foundational gameplay model, world semantics, coordination, narrative and behavioral boundaries. |
 | [State Architecture](STATE_ARCHITECTURE.md) | Approved foundational state, lifecycle, integrity, reproducibility and persistence architecture. |
 | [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) | Approved canonical object model, validation, compatibility and unified loading architecture. |
+| [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) | Approved structured declarative language, semantic conversion and integrated loading boundaries. |
 | [Technical Contracts](contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](decisions/README.md) | Enduring architectural and technical decision records. |
 

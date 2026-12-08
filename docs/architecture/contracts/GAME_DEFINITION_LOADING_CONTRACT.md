@@ -24,6 +24,8 @@ This normative foundational contract governs the unified loading boundary outsid
 
 **Language conversion.** Language-based game definition normalization shall utilize the authoritative first-party converter without establishing competing conversion or gameplay semantics.
 
+See the [Conversion Contract](CONVERSION_CONTRACT.md#independent-conversion-and-integration) for integrated loading without prior manual conversion.
+
 **Encrypted definition loading.** Encrypted game definition normalization shall recover the applicable canonical definition through supported decryption and representation recovery capabilities.
 
 **Direct canonical acceptance.** Already materialized canonical game definition objects shall be eligible for applicable authoritative validation and acceptance without requiring unnecessary serialization or representation transformations.
@@ -99,6 +101,9 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 
 ## Related Documentation
 
+- [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](CONVERSION_CONTRACT.md)
+- [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Architecture](../GAME_DEFINITION_ARCHITECTURE.md)
 - [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md)

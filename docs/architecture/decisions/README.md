@@ -34,6 +34,8 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00010 — Coordinated Game Definition Validation](ADR-00010_COORDINATED_GAME_DEFINITION_VALIDATION.md) | Accepted | None |
 | [ADR-00011 — Independent Game Definition Versioning and Compatibility](ADR-00011_INDEPENDENT_GAME_DEFINITION_VERSIONING_AND_COMPATIBILITY.md) | Accepted | None |
 | [ADR-00012 — Unified Game Definition Loading and Normalization](ADR-00012_UNIFIED_GAME_DEFINITION_LOADING_AND_NORMALIZATION.md) | Accepted | None |
+| [ADR-00013 — Structured Declarative Authoring Language](ADR-00013_STRUCTURED_DECLARATIVE_AUTHORING_LANGUAGE.md) | Accepted | None |
+| [ADR-00014 — Modular Semantic Conversion Architecture](ADR-00014_MODULAR_SEMANTIC_CONVERSION_ARCHITECTURE.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).

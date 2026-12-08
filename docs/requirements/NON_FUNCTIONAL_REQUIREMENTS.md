@@ -193,6 +193,9 @@ Approval: [DOC-00098 Decision 2.9](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
+- [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
 - [Requirements](README.md)
 - [Product Overview](PRODUCT_OVERVIEW.md)
 - [Product Glossary](GLOSSARY.md)

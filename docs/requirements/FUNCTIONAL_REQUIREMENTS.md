@@ -277,6 +277,9 @@ The [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish rela
 
 ## Related Documentation
 
+- [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
+- [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
+- [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
 - [Requirements](README.md)
 - [Product Overview](PRODUCT_OVERVIEW.md)
 - [Product Glossary](GLOSSARY.md)
