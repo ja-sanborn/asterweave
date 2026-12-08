@@ -24,6 +24,8 @@ Approval: [DOC-00103 Decision 1.1](https://github.com/ja-sanborn/asterweave/issu
 
 ## Canonical Game Definition Model
 
+Canonical JSON includes the sole authoritative authored configuration, including extensible presentation data. The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) establishes the generic presentation-data boundary, preservation and strict gameplay validation. The portable engine does not interpret host-specific presentation semantics; [host converters](contracts/PRESENTATION_CONTRACT.md#host-converter-responsibilities) do. See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 Content, entities, relationships, rules, conditions, consequences, configuration and initial conditions express game-specific behavior through supported capabilities. Independently identifiable authored elements are distinct definition objects. A location, character and key may each be an object with its own identity; the key's initial location is authored, and its current location belongs to state. This is a graph-like relational model without a required generic node/edge framework, class hierarchy or physical storage arrangement. Embedded values do not all require identities. See [definition objects, identities and relationships](contracts/GAME_DEFINITION_CONTRACT.md#definition-objects-identities-and-relationships).
 
 Approval: [DOC-00103 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504580862).
@@ -91,6 +93,11 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 
 ## Related Documentation
 
+- [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)

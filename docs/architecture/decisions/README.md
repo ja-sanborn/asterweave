@@ -36,6 +36,8 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00012 — Unified Game Definition Loading and Normalization](ADR-00012_UNIFIED_GAME_DEFINITION_LOADING_AND_NORMALIZATION.md) | Accepted | None |
 | [ADR-00013 — Structured Declarative Authoring Language](ADR-00013_STRUCTURED_DECLARATIVE_AUTHORING_LANGUAGE.md) | Accepted | None |
 | [ADR-00014 — Modular Semantic Conversion Architecture](ADR-00014_MODULAR_SEMANTIC_CONVERSION_ARCHITECTURE.md) | Accepted | None |
+| [ADR-00015 — Common Public Engine Integration Boundary](ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) | Accepted | None |
+| [ADR-00016 — Host-Owned Integration and Presentation](ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).

@@ -126,6 +126,8 @@ Approval: [DOC-00101 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 ## Gameplay Communication
 
+Applicable authored presentation configuration is exposed through the [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#host-independence-and-presentation-data-exposure) according to authoritative information disclosure and outcome semantics. The [Presentation Contract](contracts/PRESENTATION_CONTRACT.md) governs external host converter interpretation; no competing gameplay authority or host-specific evaluation is introduced. See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 The engine shall support applicable event-oriented gameplay collaboration in accordance with the approved Engine Architecture and Engine Extension Contract.
 
 Host applications shall remain responsible for presenting applicable gameplay outcomes, events, authored feedback and diagnostics without independently redefining authoritative gameplay results.
@@ -168,6 +170,11 @@ Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](STATE_ARCHITECTURE.md)

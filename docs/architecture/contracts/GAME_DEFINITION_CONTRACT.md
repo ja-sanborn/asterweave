@@ -11,6 +11,7 @@ This normative foundational contract governs canonical game definition data, int
 - [Authoritative Validation](#authoritative-validation)
 - [Versioning and Compatibility](#versioning-and-compatibility)
 - [Definition Acceptance and Integrity](#definition-acceptance-and-integrity)
+- [Extensible Presentation Configuration](#extensible-presentation-configuration)
 - [Verification Expectations](#verification-expectations)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
@@ -245,6 +246,25 @@ Shared failure classification, diagnostics, recovery and information protection 
 
 Approval: [DOC-00103 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504828172).
 
+## Extensible Presentation Configuration
+
+**Canonical configuration authority.** The canonical JSON game definition shall constitute the sole authoritative representation of authored game configuration, including applicable game-specific presentation configuration.
+
+**Extensible presentation data.** Canonical game definitions shall support author-defined, extensible JSON-compatible presentation data without requiring the portable engine to recognize every supported host or presentation parameter.
+
+**Semantic separation.** Authored presentation data shall remain distinguishable from engine-interpreted gameplay configuration and shall not independently establish authoritative gameplay behavior.
+
+**Representation preservation.** Applicable authoring, conversion, normalization, compilation and loading capabilities shall preserve authored presentation data without silently discarding unfamiliar conforming presentation parameters.
+
+**Validation separation.** Canonical definition validation shall enforce applicable presentation data structure, type, integrity and resource-safety requirements independently of host-specific presentation semantics.
+
+**Gameplay validation integrity.** Extensible presentation data shall not permit unsupported gameplay constructs, undeclared gameplay capabilities or invalid gameplay configuration to bypass authoritative engine validation.
+
+This approved elaboration preserves strict gameplay validation and definition acceptance. Conforming presentation data has an explicit generic data boundary, not permission to accept unknown gameplay properties everywhere. Host-specific meaning and resource validation belong to the [Presentation Contract](PRESENTATION_CONTRACT.md); applicable public exposure and disclosure belong to the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md). Mutable gameplay state remains separate; presentation data is not an engine extension. See the [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+
+Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
+
 ## Verification Expectations
 
 Subsequent authorized implementation verification shall address the following objectives. These are not evidence of implementation, verification, release or support.
@@ -267,6 +287,9 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 
 ## Related Documentation
 
+- [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Presentation Contract](PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](CONVERSION_CONTRACT.md)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)

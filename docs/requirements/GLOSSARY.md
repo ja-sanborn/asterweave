@@ -46,7 +46,7 @@ General software engineering concepts are addressed separately in the [Engineeri
 
 Incorporation of Asterweave engine capabilities into a host application through documented public contracts.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture), [Application integration obligations](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md).
 
 #### Asterweave
 
@@ -83,6 +83,13 @@ Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions
 A game-defined result applied through supported engine behavior.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
+
+#### Authored Feedback
+
+Game-specific response information defined by the author and made available through applicable gameplay evaluation.
+
+Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md).
+
 
 #### Authoring Abstraction
 
@@ -350,6 +357,13 @@ An optional first-party engine component providing additional functionality thro
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
 
+#### First-Party Host Converter
+
+A host converter provided as part of the Asterweave product to support applicable first-party player interfaces and Creator workflows.
+
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#application-integration).
+
+
 ### G
 
 #### Game
@@ -422,7 +436,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 A period of host-managed player participation in gameplay associated with a game instance, distinct from the engine-owned game instance lifecycle. The term does not independently establish session lifecycle or persistence requirements.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle), [Application integration obligations](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md).
 
 #### Game Version
 
@@ -470,7 +484,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
 The result of processing a gameplay interaction under applicable authored rules and conditions.
 
-Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
+Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics), [Application integration obligations](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md).
 
 #### Gameplay Query
 
@@ -526,7 +540,21 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 An application providing or coordinating game execution, player interaction, presentation, physical storage and applicable platform-specific services.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture), [Application integration obligations](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md).
+
+#### Host Converter
+
+An external integration component that interprets applicable engine responses and authored presentation data for a consuming host.
+
+Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md#host-converter-responsibilities).
+
+
+#### Host Metadata
+
+Application-specific information maintained separately from authoritative gameplay state.
+
+Reference: [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md).
+
 
 #### Hybrid Interactive Experience
 
@@ -552,13 +580,27 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-
 
 An integration developed outside Asterweave's first-party product implementation using its documented public contracts.
 
-Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md), [Application integration obligations](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md).
 
 #### Initial Conditions
 
 The authored starting conditions from which gameplay begins.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [State Architecture](../architecture/STATE_ARCHITECTURE.md#instance-lifecycle-and-isolation).
+
+#### Input Interpretation
+
+Translation of player-facing input into supported semantic gameplay requests.
+
+Reference: [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md#input-interpretation).
+
+
+#### Integration Compatibility
+
+Satisfaction of applicable execution, public contract and host integration requirements.
+
+Reference: [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md#host-compatibility).
+
 
 #### Integration Contract
 
@@ -600,7 +642,7 @@ Reference: [Authoring Language Contract](../architecture/contracts/AUTHORING_LAN
 
 #### Language Converter
 
-The authoritative first-party capability translating valid declarative authoring language source into a conforming canonical JSON-compatible game definition. It supports independent conversion and integrated loading without requiring Creator or executing gameplay.
+The authoritative first-party capability translating valid declarative authoring language source into a conforming canonical JSON-compatible game definition. It supports independent conversion and integrated loading without requiring Creator or executing gameplay. It is distinct from a [Host Converter](#host-converter), which interprets presentation data for a host.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
@@ -704,7 +746,7 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 Capabilities provided outside the portable engine, such as physical storage, rendering, audio playback and applicable network services.
 
-Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md), [Application integration obligations](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md).
 
 #### Player
 
@@ -752,13 +794,34 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 The application-managed representation of gameplay through text, graphics, audio or other media, independently of underlying engine behavior.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading), [Application integration obligations](../architecture/contracts/PRESENTATION_CONTRACT.md).
 
 #### Presentation Assets
 
 Resources used by an application to present a game, such as images, audio and other media.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading), [Application integration obligations](../architecture/contracts/PRESENTATION_CONTRACT.md).
+
+#### Presentation Configuration
+
+Authored, extensible data within the canonical game definition describing applicable presentation information for host interpretation.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration).
+
+
+#### Presentation Reconciliation
+
+Reestablishment of host presentation using applicable authoritative gameplay information.
+
+Reference: [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#presentation-information-and-disclosure).
+
+
+#### Presentation State
+
+Host-managed interface and presentation information distinct from authoritative gameplay state.
+
+Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md).
+
 
 #### Property
 
@@ -770,7 +833,7 @@ Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-e
 
 The deliberate, documented public application programming interface through which consumers interact with engine functionality. JavaScript export or public accessibility alone does not establish supported public API status.
 
-Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md), [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md).
+Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md), [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md), [Application integration obligations](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md).
 
 #### Public Data Contract
 
@@ -947,11 +1010,17 @@ The following alternative expressions refer to the principal glossary terms. The
 | Host | [Host Application](#host-application) |
 | Integrated Language-Based Loading | [Unified Game Definition Loading](#unified-game-definition-loading) |
 | Player-Facing Interface | [Player Interface](#player-interface) |
+| Player Session | [Game Session](#game-session) |
 | Save Data | [Saved Game](#saved-game) |
 | Text-Based Command | [Command](#command) |
 
 ## Related Documentation
 
+- [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)

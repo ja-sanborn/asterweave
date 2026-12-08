@@ -19,6 +19,8 @@ This document establishes the approved foundational state and persistence archit
 
 ## State Model and Authoritative Ownership
 
+Authored presentation configuration belongs to the canonical definition; host presentation state and metadata remain outside authoritative gameplay state. Host converter interpretation does not establish state mutation authority. Applicable integration and reconciliation obligations are governed by the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](contracts/PRESENTATION_CONTRACT.md). See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 Logical information categories describe responsibilities, not separate classes, modules, stores or JSON structures. One authoritative source of gameplay truth per instance does not require one physical state object. An inventory listing does not independently establish possession. Extension-specific gameplay information remains engine-owned.
 
 | Information category | Responsibility | Illustrative examples |
@@ -210,6 +212,11 @@ The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md) governs ga
 
 ## Related Documentation
 
+- [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [System Architecture](SYSTEM_ARCHITECTURE.md)

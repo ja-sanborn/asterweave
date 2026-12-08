@@ -35,6 +35,9 @@ The authority of a technical contract is determined by its approved scope and su
 | [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md) | Foundational representation normalization, loading outcomes and diagnostic obligations. |
 | [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md) | Foundational language semantics, capability coverage and authoring obligations. |
 | [Conversion Contract](CONVERSION_CONTRACT.md) | Foundational translation, validation, diagnostics, integrity and integration obligations. |
+| [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) | Foundational public integration, structured communication, lifecycle access and verification obligations. |
+| [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) | Foundational host coordination, services, security, session and persistence obligations. |
+| [Presentation Contract](PRESENTATION_CONTRACT.md) | Foundational presentation and host converter obligations. |
 
 
 Additional contracts will be introduced through subsequent approved architectural and documentation work.

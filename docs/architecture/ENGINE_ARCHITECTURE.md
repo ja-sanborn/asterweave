@@ -328,6 +328,8 @@ Approval: [DOC-00100 Decision 1.6](https://github.com/ja-sanborn/asterweave/issu
 
 ## Interface and Integrity Boundaries
 
+The [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md) elaborates the common integration boundary, including applicable authored presentation data exposure and lifecycle access. Host converters are external consumers, not engine extensions; the portable engine is independent of their identities, implementations and presentation semantics. See the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md), [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+
 Asterweave shall establish purpose-specific interface boundaries that preserve cohesive responsibilities, interface segregation, encapsulation, controlled collaboration and authoritative gameplay integrity.
 
 Engine interfaces shall distinguish applicable public integration, first-party extension collaboration, internal component collaboration and private implementation responsibilities. Interface visibility and accessibility shall be established according to approved responsibilities and documented contracts rather than inferred solely from source organization or language-level exports.
@@ -418,6 +420,11 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 
 ## Related Documentation
 
+- [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
+- [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
+- [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
+- [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
+- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
