@@ -12,7 +12,7 @@
 - [Gameplay Behavior and State](#gameplay-behavior-and-state)
 - [Engineering, Security and Compatibility](#engineering-security-and-compatibility)
 - [Game Authoring](#game-authoring)
-- [Game Compilation, Distribution and Loading](#game-compilation-distribution-and-loading)
+- [Game Preparation, Distribution and Loading](#game-preparation-distribution-and-loading)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
 
@@ -95,12 +95,12 @@ The architecture separates the portable gameplay engine from authored data, auth
 | Game definition | Describe authored content, rules, narrative, initial conditions and intended interactions. |
 | Authoring language and converter | Provide independent human-readable authoring and translation to canonical JSON. |
 | Creator | Provide an integrated development environment for language-based and graphical authoring, conversion, building and preparation of game distributions. |
-| Build tool | Prepare game-specific engine artifacts and encrypted game definitions, independently or through Creator. |
+| Build tool | Prepare gameplay foundations and complete distributions using compatible precompiled engine artifacts and encrypted game definitions, independently or through external invocation by Creator. |
 | Loading capabilities | Normalize supported game definition representations for the core engine. |
 | Host converter | Interpret applicable engine responses and authored presentation data for a consuming host. |
 | Host application | Provide or coordinate compatible execution, player interaction, presentation, physical storage and platform-specific services. |
 
-The engine shall consist of cohesive, reusable components. Games should be able to utilize the capabilities they require without being burdened by unrelated functionality. No particular interaction style shall be mandatory.
+The engine shall consist of cohesive, reusable components. Games should utilize the capabilities they require without unnecessary runtime participation; every prepared foundation includes the complete core and only selected optional extensions and necessary dependencies. No particular interaction style shall be mandatory.
 
 Components should have cohesive responsibilities, encapsulated implementations and documented integration boundaries. This supports independent development, maintenance, verification and composition while preserving common gameplay behavior.
 
@@ -186,27 +186,35 @@ The language should emphasize clarity, consistency and accessibility. The conver
 
 ### Asterweave Creator
 
-Creator is the intended specialized integrated development environment (IDE) for interactive fiction development. It supports authoring using Asterweave's custom declarative language as well as graphical game creation and configuration. Creator utilizes the first-party language converter and hosts and uses the custom Asterweave build tool to compile games and prepare game distributions. It reuses authoritative engine, conversion and build functionality without introducing competing implementations or gameplay semantics. It must respect game definition contracts and established engine behavior.
+Creator is the intended specialized integrated development environment (IDE) for interactive fiction development. It supports authoring using Asterweave's custom declarative language as well as graphical game creation and configuration. Creator utilizes the first-party language converter and hosts and externally invokes the standalone Asterweave Build Tool to prepare games and distributions, supplying applicable project-level extension, engine release and host configuration. It reuses authoritative engine, conversion and build functionality without introducing competing implementations or gameplay semantics. It must respect game definition contracts and established engine behavior.
 
 Creator is also intended to offer selected player-facing interfaces for preparing playable experiences; see [Game Execution and Presentation](#game-execution-and-presentation). Creator and the interfaces it prepares remain distinct, so distributed games do not require Creator at runtime. Detailed editing workflows, internal representations, validation, customization, interfaces and supported environments remain subject to approved design.
 
-## Game Compilation, Distribution and Loading
+<a name="game-compilation-distribution-and-loading"></a>
 
-### Selective Compilation
+## Game Preparation, Distribution and Loading
 
-Asterweave shall support compilation of games into a single minified JavaScript file containing only the required core engine modules, first-party extensions and their necessary dependencies, together with an encrypted JSON game definition file using a custom file extension. Compiled games shall preserve gameplay behavior, platform independence and offline operation without requiring Node.js, Creator, development tools or unrelated engine functionality.
+<a name="selective-compilation"></a>
 
-The custom Asterweave build tool shall be independently usable without Creator and shall also be integrated into Creator. Authors and integrators shall be able to compile games without requiring the IDE. The invocation mechanism and execution environment remain subject to approved design.
+### Selective Game Preparation and Distribution
 
-Compilation should identify the capabilities a game requires and their dependencies. Compilation and minification must preserve gameplay semantics, security boundaries and portability. The encrypted game definition is a separate artifact derived from canonical JSON. These artifacts form the compiled gameplay foundation; they do not independently supply the host application or player-facing interface.
+Asterweave shall support preparation of games using the complete minified core engine, separately minified selected first-party extensions and their necessary dependencies, together with a separate encrypted JSON game definition using a custom file extension.
 
-Encryption does not establish trust, prevent all modification or guarantee confidentiality in every execution environment. Security objectives, encryption mechanisms, key management, artifact format and extension, selection rules, tooling and verification requirements remain subject to detailed design.
+Engine compilation and minification shall occur during applicable engine release preparation. Individual game builds shall utilize compatible precompiled engine artifacts without requiring game-specific JavaScript compilation, minification or bundling.
+
+Prepared games shall preserve gameplay behavior, platform independence and offline operation without requiring Node.js, Creator, development tools or unrelated optional extensions as inherent gameplay dependencies.
+
+The standalone Build Tool shall be independently executable and externally invoked by Creator. Authors and integrators supply equivalent configuration through common documented external contracts. Explicit extension selections and compatible artifacts, necessary dependencies and canonical requirements are validated; compilation and minification preserve gameplay semantics, security boundaries and portability. The resulting prepared gameplay foundation does not independently supply a host or player-facing interface.
+
+Approval: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) — supersedes Product Principle 20's physical selective compilation and single-file requirements. See [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md) and [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
+
+Encryption does not establish trust, prevent all modification or guarantee confidentiality in every execution environment. Encryption discourages casual viewing and modification, not deliberate reverse engineering. Specific encryption mechanisms, recovery information, artifact formats and tooling remain subject to detailed design.
 
 ### Independent Game Distribution
 
 Completed games should be distributable and playable without requiring the configuration application, development tools or the Asterweave source repository.
 
-A distribution may provide the compiled gameplay foundation for integration into a separately developed application, or a complete player-facing experience that additionally provides or makes available the host application, interface, presentation and necessary resources. Players do not need access to the authoring environment; the authoring language, converter and compilation tools are not inherent gameplay dependencies.
+A distribution may provide the prepared gameplay foundation for integration into a separately developed application, or a complete player-facing experience that additionally provides or makes available the host application, interface, presentation and necessary resources. Players do not need access to the authoring environment; the authoring language, converter and Build Tool are not inherent gameplay dependencies.
 
 Independent distribution still requires a compatible execution environment and applicable platform integration. Presentation assets and other application resources remain outside the portable engine's responsibilities. Detailed packaging, resource handling and distribution requirements belong to subsequent specifications.
 
@@ -234,7 +242,7 @@ The supported input representations converge on the same canonical definition:
 | Declarative authoring language | Translate authored content using the first-party converter. |
 | Encrypted game definition | Recover the canonical representation through applicable loading and decryption capabilities. |
 
-Normalization does not establish trust or remove applicable validation, compatibility or data integrity requirements. Equivalent valid definitions retain equivalent gameplay semantics under equivalent conditions. Only the conversion and loading capabilities needed for the supplied representation are required; not every distribution requires the language converter, and decryption is not an inherent core-engine responsibility. Detailed format identification, interfaces, placement, validation, diagnostics and failure handling must preserve platform independence and selective compilation.
+Normalization does not establish trust or remove applicable validation, compatibility or data integrity requirements. Equivalent valid definitions retain equivalent gameplay semantics under equivalent conditions. Only the conversion and loading capabilities needed for the supplied representation are required; not every distribution requires the language converter, and decryption is not an inherent core-engine responsibility. Detailed format identification, interfaces, placement, validation, diagnostics and failure handling must preserve platform independence and selective extension distribution.
 
 ## Related Documentation
 

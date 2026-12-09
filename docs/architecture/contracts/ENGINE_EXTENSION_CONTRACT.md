@@ -33,7 +33,7 @@ Approval: [DOC-00100 Decision 1.1](https://github.com/ja-sanborn/asterweave/issu
 
 ## Dependencies and Compatibility
 
-First-party extensions may depend upon applicable core functionality and explicitly identified compatible first-party extensions. Extension dependencies shall not compromise independent core usability, selective composition, authoritative behavior or applicable portability and integrity requirements.
+First-party extensions may depend upon applicable core functionality and explicitly identified compatible first-party extensions. Extension dependencies shall not compromise independent core usability, selective composition, authoritative behavior or applicable portability and integrity requirements. Applicable release identity, provided capabilities, dependencies, compatibility and integrity information for separately minified extension artifacts are governed by the [Build Tool Contract](BUILD_TOOL_CONTRACT.md). Physical inclusion of selected extensions and necessary dependencies does not independently authorize runtime participation or undeclared gameplay.
 
 First-party extensions may collaborate with applicable core components and other explicitly identified first-party extensions according to approved dependency and interface boundaries. Event-mediated collaboration shall not conceal mandatory dependencies.
 

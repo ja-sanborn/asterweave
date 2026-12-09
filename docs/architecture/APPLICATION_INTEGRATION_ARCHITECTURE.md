@@ -119,7 +119,7 @@ The [System Architecture](SYSTEM_ARCHITECTURE.md) establishes: Asterweave protec
 
 ## First-Party and Independent Integration
 
-First-party host converters are future product deliverables supporting applicable provided player-facing interfaces and Creator workflows. Independent hosts and converters use the same public API without requiring first-party converters or Creator during gameplay. Creator is development-time tooling, not a gameplay prerequisite. [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) addresses compilation and complete distribution, including applicable converters and resources; [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) addresses Creator reuse and authoring. These references do not activate subsequent work.
+First-party host converters are future product deliverables supporting applicable provided player-facing interfaces and Creator workflows. Independent hosts and converters use the same public API without requiring first-party converters or Creator during gameplay. Creator is development-time tooling, not a gameplay prerequisite. [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) establishes [game preparation](BUILD_TOOL_ARCHITECTURE.md) and [complete distribution](DISTRIBUTION_ARCHITECTURE.md), including applicable converters, recovery and resources; [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) addresses Creator reuse and authoring. These references do not activate subsequent work.
 
 ## Compatibility and Verification
 

@@ -1,6 +1,6 @@
 # ADR-00001 — Modular Engine-Centered System Architecture
 
-**Status:** Accepted
+**Status:** Partially Superseded
 
 **Approval Date:** 2026-12-07
 
@@ -76,6 +76,14 @@ Canonical information semantics support interoperable authoring, distribution an
 - [Decision Records](README.md)
 
 No previous accepted ADR or approved requirement is superseded. The original alternatives to Decision 1.5 were proposals, not accepted decisions.
+
+## Subsequent Partial Supersession
+
+**Disposition Date:** 2026-12-08
+
+**Disposition Reference:** [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969); [Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908).
+
+The original context and consequences concerning mandatory game-specific selective compilation and associated single-artifact expectations are superseded. The modular engine-centered system architecture, controlled directed dependencies, canonical representation model, capability-based execution, independent core and hosts, and consumer-owned security with engine-owned integrity remain effective. [ADR-00018 — Precompiled Modular Engine Distribution](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) records the replacement decision: complete minified core, separately minified selected extension artifacts and necessary dependencies, reusable release artifacts and no mandatory per-game source compilation, minification or bundling. The original substantive decision, alternatives, rationale and consequences above are preserved as historical decision information. See the [Build Tool Contract](../contracts/BUILD_TOOL_CONTRACT.md) and [Distribution Contract](../contracts/DISTRIBUTION_CONTRACT.md) for current obligations.
 
 ## Contributors
 

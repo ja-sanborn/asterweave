@@ -36,9 +36,9 @@ Asterweave's planned authoring approaches are complementary, giving authors flex
 
 - **Direct JSON authoring** — Define game content and rules directly in the engine's canonical game definition format using a preferred text editor.
 - **Declarative authoring language** — Write games in a human-readable language designed for storytellers without traditional programming experience. A first-party converter will translate authored content into JSON independently of Creator.
-- **Asterweave Creator** — A planned integrated development environment (IDE) dedicated to interactive fiction, combining language-based and graphical authoring with conversion, compilation, and distribution preparation. Creator is also intended to offer selected player-facing interface options so authors can prepare playable experiences without developing their own host applications.
+- **Asterweave Creator** — A planned integrated development environment (IDE) dedicated to interactive fiction, combining language-based and graphical authoring with conversion, game preparation, and distribution preparation. Creator is also intended to offer selected player-facing interface options so authors can prepare playable experiences without developing their own host applications.
 
-The authoring tools are intended to be optional during gameplay: players will not need Creator, the language converter, or the original development environment to experience a prepared game.
+The authoring tools are intended to be optional during gameplay: players will not need Creator, the Build Tool, the language converter, or the original development environment to experience a prepared game.
 
 ## Design Direction
 
@@ -47,7 +47,7 @@ Asterweave is designed around reusable gameplay behavior that is separate from p
 - **Flexible interaction** — Games may combine different interaction styles without duplicating their underlying gameplay logic.
 - **Portable, offline-first gameplay** — The engine is designed to run without requiring a particular browser, operating system, JavaScript runtime product, user interface, internet connection, or third-party engine runtime dependencies.
 - **Embeddable engine** — Independently developed host applications can provide player interfaces, presentation, storage, and other platform-specific services through planned documented integration contracts.
-- **Independent distribution** — A planned game-specific build process will package the required engine capabilities and game definition for use without the original authoring tools or source repository.
+- **Independent distribution** — The planned standalone Build Tool will prepare games using the complete precompiled minified core, selected separate extension artifacts and an encrypted game definition, with applicable host and resources for independent play.
 
 Browser interfaces, terminals, desktop and mobile applications, and community-platform integrations are examples of potential host experiences, not claims of current or guaranteed platform support. Games will require a compatible execution environment, and optional network-dependent host experiences may require connectivity.
 

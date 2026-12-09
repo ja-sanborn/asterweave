@@ -31,7 +31,7 @@ The core engine shall provide all approved foundational gameplay capabilities wi
 
 Allocation of functionality to the core shall be governed by approved foundational requirements and justified shared engine responsibilities. Additional capabilities shall be allocated according to their cohesion, dependencies, applicability and architectural benefit rather than being placed in the core solely for convenience.
 
-Membership within the core shall not imply that every core component or capability must participate in every game. The architecture shall support selective composition of required core and extension functionality, including necessary dependencies, while preserving applicable gameplay semantics and the independent usability of the complete core.
+Membership within the core shall not imply that every core component or capability must participate in every game. The architecture shall support controlled participation of required core and extension functionality, including necessary dependencies, while preserving applicable gameplay semantics and the independent usability of the complete core.
 
 Game-specific content, narrative, rules and outcomes shall remain author-defined through supported declarative capabilities. Presentation and platform-specific services shall remain outside the portable engine.
 
@@ -118,7 +118,17 @@ Core components may depend upon applicable core functionality but shall not requ
 
 Engine components shall collaborate through appropriately scoped interfaces and shall not depend upon undocumented internal representations, hidden global dependencies or unintended initialization behavior.
 
-Engine composition shall support the inclusion of required core and extension capabilities and their necessary direct and transitive dependencies without requiring unrelated optional functionality.
+Engine composition shall support controlled participation of required core and extension capabilities and their necessary direct and transitive dependencies without requiring unrelated optional functionality.
+
+The complete core engine shall be included in every prepared gameplay foundation, irrespective of the subset of core gameplay capabilities utilized by the authored game.
+
+Source-level engine modularity shall remain independent of the physical organization of prepared gameplay foundations.
+
+First-party extensions shall remain independently selectable release components governed by the approved extension and dependency contracts.
+
+Physical artifact inclusion shall remain distinguishable from applicable runtime component participation and authored gameplay capability availability.
+
+[DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) supersedes the requirement for physical selection of individual core source components. Release artifact selection, dependency resolution and validation are governed by the [Build Tool Contract](contracts/BUILD_TOOL_CONTRACT.md) and [Distribution Contract](contracts/DISTRIBUTION_CONTRACT.md).
 
 Applicable composition and initialization responsibilities shall establish that required capabilities and dependencies are available and compatible before representing the affected engine composition or game instance as ready for gameplay.
 
@@ -126,7 +136,7 @@ Composition shall preserve applicable gameplay semantics, authoritative state ow
 
 The engine's direct and indirect dependencies shall preserve platform independence, offline operation and zero third-party engine runtime dependencies. Build-time and supporting application dependencies shall not become prohibited engine runtime dependencies.
 
-The architecture shall not require a general-purpose dependency injection container, service locator, dynamic module discovery mechanism, package-management framework or particular dependency-resolution algorithm. Specific composition, registration, initialization and compilation mechanisms shall be established through applicable subsequent design.
+The architecture shall not require a general-purpose dependency injection container, service locator, dynamic module discovery mechanism, package-management framework or particular dependency-resolution algorithm. Specific composition, registration, initialization and release compilation mechanisms shall be established through applicable subsequent design.
 
 ### Permitted Dependency Relationships
 
@@ -411,7 +421,7 @@ The [System Architecture invariants](SYSTEM_ARCHITECTURE.md#architectural-constr
 | [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definition acceptance, capability declarations, validation, normalization and loading — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion and integrated loading — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public integration, lifecycle interfaces, operations, outcomes and host-facing notifications |
-| [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Capability selection, dependency resolution, compilation, distribution and entry points |
+| [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Explicit extension artifact selection, dependency resolution, release preparation and distribution boundaries |
 | [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) | Creator integration and playtesting lifecycle |
 
 Detailed gameplay, state and public notification contracts remain deferred; no separate detailed event contract is established here. These references do not activate subsequent work or change dependencies.
@@ -420,6 +430,9 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 
 ## Related Documentation
 
+- [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md)
+- [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md)
+- [ADR-00018](decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md)
 - [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)

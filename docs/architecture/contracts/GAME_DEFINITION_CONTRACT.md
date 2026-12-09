@@ -126,7 +126,7 @@ Approval: [DOC-00103 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 
 **Dependency resolution.** Declared capabilities and extensions shall participate in the approved dependency-based composition model, including necessary direct and transitive dependencies.
 
-**Selective composition.** Explicit capability declarations shall support selecting necessary engine functionality without requiring unrelated optional capabilities.
+**Selective composition.** Explicit capability declarations shall support controlled participation of necessary engine functionality without requiring unrelated optional capabilities. Game preparation validates declared requirements against explicitly selected compatible release artifacts; it does not require physical selection of individual core source modules. See the [Build Tool Contract](BUILD_TOOL_CONTRACT.md) and [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
 
 **Independent core usability.** Games utilizing only supported core capabilities shall not require optional first-party extensions.
 
@@ -142,7 +142,7 @@ Approval: [DOC-00103 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 
 **Controlled participation.** Capability declarations shall not authorize arbitrary executable code, third-party extensions, unrestricted module loading or operations outside approved engine contracts.
 
-**Responsibility separation.** Game definitions shall explicitly identify gameplay requirements; engine composition and applicable build tooling shall determine the implementation components necessary to satisfy those requirements.
+**Responsibility separation.** Game definitions shall explicitly identify gameplay requirements; runtime composition shall determine applicable participation under engine contracts, and the Build Tool shall validate explicitly selected precompiled artifacts and necessary dependencies against those requirements.
 
 **Implementation deferral.** Concrete capability identifiers, declaration schemas, authoring assistance mechanisms, dependency-resolution algorithms, module mappings, compatibility expressions and compilation mechanisms shall remain subsequent detailed design responsibilities.
 

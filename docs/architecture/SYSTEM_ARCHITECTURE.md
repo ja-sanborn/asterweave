@@ -26,9 +26,9 @@ This document establishes logical boundaries; it does not authorize implementati
 
 ## Architectural Principles
 
-Asterweave shall adopt a modular, engine-centered system architecture comprising a portable interactive fiction engine, optional first-party engine extensions, supporting authoring and conversion capabilities, Creator, game compilation and distribution capabilities, applicable loading capabilities, external host converters, and compatible host applications.
+Asterweave shall adopt a modular, engine-centered system architecture comprising a portable interactive fiction engine, optional first-party engine extensions, supporting authoring and conversion capabilities, Creator, standalone game preparation and distribution capabilities, applicable loading capabilities, external host converters, and compatible host applications.
 
-Each major component shall maintain cohesive responsibilities and deliberate architectural boundaries. Components shall collaborate through applicable documented contracts and reuse authoritative functionality rather than establish competing implementations of common gameplay, conversion, validation or compilation behavior.
+Each major component shall maintain cohesive responsibilities and deliberate architectural boundaries. Components shall collaborate through applicable documented contracts and reuse authoritative functionality rather than establish competing implementations of common gameplay, conversion, validation or preparation behavior.
 
 The architecture shall preserve independent core engine usability, platform independence, selective composition, offline gameplay, independent authoring and build capabilities, and gameplay independence from Creator and the original development environment.
 
@@ -44,8 +44,10 @@ The following logical view identifies the product's principal boundaries. The ar
 
 ```text
 Authoring and preparation
-  Creator --> Converter, build tool, playtest host
-  Independent workflows --> Applicable converter or build tool
+  Creator --> Converter, external Build Tool, playtest host
+  Independent workflows --> Applicable converter or Build Tool
+  Engine release preparation --> Precompiled core and extension artifacts
+  Build Tool --> Compatible release artifacts and preparation capabilities
 
 Gameplay and playtesting
   Compatible host --> Applicable loading capabilities (as needed)
@@ -61,7 +63,7 @@ Gameplay and playtesting
                   +-----------------------------+
 ```
 
-The language converter translates language-based definitions; host converters interpret applicable engine responses and authored presentation data for their consuming hosts; the build tool prepares compiled gameplay artifacts; loading capabilities normalize supplied representations. The host provides the interface and services outside the portable engine. The core remains independently usable, and optional extensions participate only as required. Direct JSON authoring and uncompiled gameplay need not use conversion or compilation. The diagram does not require separate applications for every logical capability.
+The language converter translates language-based definitions; host converters interpret applicable engine responses and authored presentation data for their consuming hosts; the standalone Build Tool prepares gameplay foundations and complete distributions from precompiled artifacts; loading capabilities normalize supplied representations. The host provides the interface and services outside the portable engine. The core remains independently usable, and optional extensions participate only as required. Direct JSON authoring and source-based gameplay need not use conversion or game preparation. The diagram does not require separate applications for every logical capability.
 
 ## Component Responsibilities
 
@@ -73,13 +75,14 @@ The language converter translates language-based definitions; host converters in
 | Authoring language | Human-readable representation of game definitions | Does not establish independent gameplay semantics |
 | Converter | Translate authoring language into canonical JSON | Independent of Creator; no competing gameplay implementation |
 | Creator | Integrated authoring, project management, playtesting, debugging and distribution preparation | Reuses authoritative components rather than reimplementing them |
-| Build tool | Determine required capabilities and prepare compiled game artifacts | Independent of Creator; not required during gameplay |
+| Engine release preparation | Compile, minify and verify complete core and separate extension release artifacts | Not an individual game build responsibility |
+| Build Tool | Validate explicitly selected engine composition and prepare requested game output | Standalone, externally invoked by Creator; not required during gameplay |
 | Loading capabilities | Recover and normalize supported game definition representations | Keep conversion, decryption and physical resource access outside the portable engine |
 | Distribution capabilities | Prepare independent gameplay foundations and player-facing distributions | No competing gameplay semantics or mandatory authoring dependencies |
 | Host converter | Interpret applicable structured responses and authored presentation data | External to engine; no authoritative gameplay evaluation |
 | Host application | Player interaction, presentation, resource access, physical storage and platform services | Uses public engine contracts; does not own authoritative gameplay state |
 
-The game definition and authoring language are representations rather than executing components. Distribution capabilities describe responsibilities rather than mandate a separate application. The core's minimum world, gameplay and narrative capabilities are governed by the Functional Requirements. Creator shall support the approved language-based and graphical authoring workflows, project management, diagnostics, playtesting, debugging, compilation and distribution preparation, without duplicating authoritative product functionality.
+The game definition and authoring language are representations rather than executing components. Distribution capabilities describe responsibilities rather than mandate a separate application. The core's minimum world, gameplay and narrative capabilities are governed by the Functional Requirements. Creator shall support the approved language-based and graphical authoring workflows, project management, diagnostics, playtesting, debugging, game preparation and distribution preparation, without duplicating authoritative product functionality.
 
 ## Component Relationships and Dependencies
 
@@ -87,11 +90,11 @@ Asterweave shall establish cohesive component responsibilities and controlled, d
 
 Components shall depend only upon capabilities necessary to fulfill their approved responsibilities and shall collaborate through applicable documented contracts. Mandatory component dependencies shall not form circular relationships.
 
-The portable engine shall remain independent of its consuming applications, authoring representations and tools, compilation and distribution preparation tools, physical resource access mechanisms and platform-specific services. The core engine shall remain independently usable without optional first-party extensions.
+The portable engine shall remain independent of its consuming applications, authoring representations and tools, game preparation and distribution tools, physical resource access mechanisms and platform-specific services. The core engine shall remain independently usable without optional first-party extensions.
 
 First-party extensions shall augment authoritative engine capabilities through approved contracts without establishing competing gameplay behavior or state ownership.
 
-Creator and other supporting applications shall reuse applicable authoritative capabilities without introducing reverse dependencies upon themselves. Conversion and game compilation shall remain independently usable without Creator.
+Creator and other supporting applications shall reuse applicable authoritative capabilities without introducing reverse dependencies upon themselves. Conversion and game preparation shall remain independently usable without Creator. Creator externally invokes the Build Tool using the common documented contracts.
 
 First-party and independently developed host applications shall utilize the same applicable public engine contracts and retain responsibility for presentation, player interaction and platform-specific services.
 
@@ -108,7 +111,8 @@ Detailed module organization, interface signatures, extension mechanisms, valida
 | Host | Public engine API and applicable loading, host converter or input interpretation capabilities | No privileged access, presentation-dependent engine logic or competing authoritative state |
 | Host converter | Public engine response and authored presentation data | No reverse engine dependency or privileged state access |
 | Loading capabilities | Applicable conversion or decryption mechanisms | Engine does not depend on original representations or physical resource access |
-| Build and distribution preparation | Required engine capabilities and applicable validated definitions and resources | Build-time selection is not a gameplay runtime dependency |
+| Engine release preparation | Engine source and approved development tools | No inherent gameplay dependency |
+| Build and distribution preparation | Compatible precompiled release artifacts, explicit selections, applicable validated definitions and resources | Build Tool is not a gameplay runtime dependency |
 
 Dependencies must be justified by component responsibilities. Components must not depend on undocumented internal details; optional capabilities must not become mandatory indirectly. Shared authoritative functionality shall be reused through controlled interfaces. Build-time dependencies shall not unintentionally become gameplay runtime dependencies. Supporting application dependencies shall not compromise the portable engine boundary.
 
@@ -122,7 +126,8 @@ The core and first-party extensions shall preserve portability and offline opera
 | Canonical game definition semantics | Approved game definition contracts |
 | Definition validation | Authoritative validity requirements and applicable validation capabilities |
 | Authoring language conversion | Converter |
-| Game compilation | Build tool |
+| Engine compilation and minification | Engine release preparation |
+| Game preparation | Standalone Build Tool |
 | Presentation | Host application |
 | Physical resource access | Host or applicable supporting application |
 | Authoring project management | Creator |
@@ -133,7 +138,7 @@ Approval: [DOC-00099 Decision 1.2](https://github.com/ja-sanborn/asterweave/issu
 
 ## System Information Architecture
 
-Asterweave shall establish a canonical representation model in which supported game authoring, conversion, compilation, distribution and loading workflows preserve the authoritative semantics of canonical JSON game definitions.
+Asterweave shall establish a canonical representation model in which supported game authoring, conversion, game preparation, distribution and loading workflows preserve the authoritative semantics of canonical JSON game definitions.
 
 Supported authoring and distribution representations shall converge upon canonical game definition semantics without introducing competing authoritative gameplay representations or requiring unnecessary transformation stages.
 
@@ -147,8 +152,8 @@ Authored game definitions, active gameplay state and saved-game data shall maint
 | Authored presentation configuration | Game author | Extensible data within canonical JSON; host-interpreted |
 | Language-based game definition | Game author | Declarative authoring language |
 | Authoring project information | Creator | To be determined |
-| Compiled engine functionality | Build tool | Single minified JavaScript file |
-| Compiled game definition | Build tool | Separate encrypted JSON file |
+| Precompiled engine functionality | Engine release preparation | Complete minified core and separate minified extension artifacts |
+| Encrypted game definition | Build Tool | Separate encrypted JSON file |
 | Active gameplay state | Engine | Internal representation to be determined |
 | Saved-game data | Engine | Canonical JSON |
 | Player interaction requests | Host application | Public engine API contract |
@@ -176,23 +181,29 @@ All supported authoring approaches converge on canonical game definition semanti
 ### Compilation and Distribution
 
 ```text
-Validated canonical definition + required engine capabilities
-                         |
-                         v
-                 Asterweave Build Tool
-                         |
-             +-----------+-----------+
-             v                       v
-    Single minified JS       Separate encrypted JSON
-    selected engine code     game definition
-             +-----------+-----------+
-                         |
-               Compiled gameplay foundation
+Engine release preparation --> Complete core + separate extensions
+Creator or independent caller --> Definition + explicit selections
+
+Compatible release artifacts + validated definition + selections
+                               |
+                               v
+                       Standalone Build Tool
+                               |
+                               v
+                    Prepared gameplay foundation
+                    - Complete core
+                    - Selected extensions and dependencies
+                    - Separate encrypted JSON definition
+                               |
+                               v
+                    Complete distribution (when requested)
+                    - Foundation + compatible host/interface
+                    - Applicable loader/converter + resources
 ```
 
-Game compilation shall preserve applicable gameplay semantics and produce the approved compiled gameplay foundation comprising the single minified JavaScript artifact and separate encrypted JSON game definition. Applicable loading, host and resource capabilities shall support independent gameplay without requiring the original authoring or build environment.
+Engine release preparation compiles and minifies the reusable complete core and separate extension artifacts. The standalone Build Tool validates explicit project or external selections, required dependencies, artifact compatibility and canonical definition requirements without mandatory game-specific compilation or bundling. Encryption preserves canonical semantics; the separate encrypted JSON definition uses a custom file extension. The resulting foundation does not itself supply a particular host or player interface. Complete distributions additionally supply or make available compatible host, interface, applicable host converter and loading capabilities and necessary resources. Build tooling is not required during gameplay.
 
-The separate encrypted JSON definition uses a custom file extension, as required by the Functional Requirements. The build tool identifies required core modules, optional first-party extensions and their necessary dependencies, excluding unrelated engine functionality. Encryption changes representation, not meaning. The two artifacts form a compiled gameplay foundation, not necessarily a complete player-facing distribution. Complete player-facing distributions additionally supply or make available the compatible host, interface, applicable host converter and loading capabilities and necessary resources. Build tooling is not required during gameplay.
+See [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md) and [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md). [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) explicitly supersedes mandatory physical selective core compilation and single-file artifact organization; other approved system boundaries remain applicable.
 
 ### Game Definition Loading
 
@@ -249,15 +260,16 @@ The system architecture shall distinguish engine development, game authoring, ga
 | Context | Participating capabilities | Purpose |
 | --- | --- | --- |
 | Engine development | Source code, development tooling and tests | Develop and verify Asterweave |
+| Engine release preparation | Approved compilation, minification and verification tooling | Prepare reusable release artifacts |
 | Game authoring | Creator, external editors, converter and applicable validation | Create and maintain games |
-| Game preparation | Build tool and distribution capabilities | Compile and prepare games |
+| Game preparation | Standalone Build Tool and applicable distribution capabilities | Validate and prepare games using release artifacts |
 | Playtesting | Creator or another compatible host, engine and applicable loading capabilities | Execute games during development |
 | Player gameplay | Compatible host, selected engine capabilities, game definition and required resources | Play independently of the authoring environment |
 
 ```text
 Development environment              Game authoring/preparation
 Source, tests, Node.js and npm       Creator or independent workflows
-                                     Conversion/build as applicable
+                                     Conversion/game preparation as applicable
                                                |
                                                v
                                      Applicable distribution artifacts
@@ -273,17 +285,17 @@ Compatible gameplay environment
 +------------------------------------------------------------------+
 ```
 
-The diagram separates logical development and gameplay contexts. Playtesting may occur within Creator or another host using the same authoritative engine capabilities. Uncompiled integration is also permitted; the distribution path does not require compilation for every workflow.
+The diagram separates logical development and gameplay contexts. Playtesting may occur within Creator or another host using the same authoritative engine capabilities. Source-based integration is also permitted; the distribution path does not require game preparation for every workflow.
 
 ### Portable Engine Execution Boundary
 
 The portable engine, including applicable first-party extensions, shall execute within compatible ECMAScript environments without inherent dependencies upon a particular operating system, browser, runtime product, presentation technology or platform-specific service.
 
-Development tools, Creator, conversion and compilation mechanisms shall not become mandatory gameplay dependencies when their capabilities are unnecessary for the supplied game representation or distribution.
+Development tools, Creator, the Build Tool, conversion and release compilation mechanisms shall not become mandatory gameplay dependencies when their capabilities are unnecessary for the supplied game representation or distribution.
 
 Playtesting and independent gameplay shall utilize authoritative engine functionality through applicable contracts and preserve established gameplay semantics, state ownership and validation boundaries.
 
-Compiled gameplay foundations shall remain independently usable by compatible host applications with applicable loading capabilities. Complete player-facing distributions shall provide or make available the host, interface, loading capabilities and resources necessary for their intended gameplay experience.
+Prepared gameplay foundations shall remain independently usable by compatible host applications with applicable loading capabilities. Complete player-facing distributions shall provide or make available the host, interface, loading capabilities and resources necessary for their intended gameplay experience.
 
 Platform-specific services shall remain outside the portable engine. Supporting applications may utilize applicable approved platform facilities and dependencies without compromising engine portability, offline operation or dependency restrictions.
 
@@ -302,8 +314,8 @@ The [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME
 | --- | --- |
 | Direct, uncompiled engine integration | A compatible independent host uses engine modules and canonical JSON without Creator, conversion or compilation |
 | Creator playtesting | Creator uses authoritative engine functionality through applicable contracts; gameplay state is distinct from authored definitions |
-| Compiled game integration | A compatible host uses the compiled gameplay foundation and applicable loading capabilities without the original development environment |
-| Complete player-facing distribution | Supplies or makes available the compiled engine, encrypted definition, host/interface and applicable loading capabilities/resources for independent gameplay |
+| Prepared game integration | A compatible host uses the prepared gameplay foundation and applicable loading capabilities without the original development environment |
+| Complete player-facing distribution | Supplies or makes available the precompiled engine artifacts, encrypted definition, host/interface and applicable loading capabilities/resources for independent gameplay |
 
 These examples are non-exhaustive and do not establish actual availability, verified compatibility, a particular executable format, installer, directory layout or packaging technology. A language-based definition may use the converter independently of Creator.
 
@@ -313,7 +325,7 @@ These examples are non-exhaustive and do not establish actual availability, veri
 | --- | --- |
 | Engine development | npm, test infrastructure and approved development tooling |
 | Supporting application execution | Creator functionality and applicable approved application dependencies |
-| Game preparation | Build tool, conversion and compilation mechanisms |
+| Game preparation | Build Tool, applicable conversion and release artifact consumption |
 | Gameplay execution | Selected engine capabilities, compatible host, applicable loading capabilities and resources |
 
 Dependency classification follows actual execution responsibilities rather than manifest labels. A minifier executing within Creator is a Creator runtime dependency even if absent from the engine and resulting game. No new dependency or tooling is approved by this architecture.
@@ -417,13 +429,16 @@ The system-level architecture provides sufficient foundational boundaries for su
 | [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definitions, validation, normalization and loading contracts — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion, integrated loading and diagnostics — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
 | [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public API, application integration, presentation and platform boundaries |
-| [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Build and distribution, selective compilation, encryption and packaging responsibilities |
+| [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Build and distribution, precompiled artifact selection, encryption and packaging responsibilities |
 | [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) | Creator authoring, validation, playtesting and component integration |
 
 These relationships do not activate the stories or modify native dependencies. Approval: [DOC-00099 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497930433).
 
 ## Related Documentation
 
+- [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md)
+- [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md)
+- [ADR-00018](decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md)
 - [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)

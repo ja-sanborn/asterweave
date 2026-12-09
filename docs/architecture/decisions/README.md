@@ -22,8 +22,8 @@ Follow explicit approved supersession and applicable subject-specific documentat
 
 | Decision | Status | Supersession |
 | --- | --- | --- |
-| [ADR-00001 — Modular Engine-Centered System Architecture](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) | Accepted | None |
-| [ADR-00002 — Modular Core and Extension Architecture](ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md) | Accepted | None |
+| [ADR-00001 — Modular Engine-Centered System Architecture](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) | Partially Superseded | [ADR-00018](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) (partial) |
+| [ADR-00002 — Modular Core and Extension Architecture](ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md) | Partially Superseded | [ADR-00018](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) (partial) |
 | [ADR-00003 — Event-Oriented Engine Collaboration](ADR-00003_EVENT_ORIENTED_ENGINE_COLLABORATION.md) | Accepted | None |
 | [ADR-00004 — Engine Lifecycle and Authoritative State Ownership](ADR-00004_ENGINE_LIFECYCLE_AND_AUTHORITATIVE_STATE_OWNERSHIP.md) | Accepted | None |
 | [ADR-00005 — Declarative Gameplay Model](ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md) | Accepted | None |
@@ -38,6 +38,10 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00014 — Modular Semantic Conversion Architecture](ADR-00014_MODULAR_SEMANTIC_CONVERSION_ARCHITECTURE.md) | Accepted | None |
 | [ADR-00015 — Common Public Engine Integration Boundary](ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) | Accepted | None |
 | [ADR-00016 — Host-Owned Integration and Presentation](ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md) | Accepted | None |
+| [ADR-00017 — Standalone Build Tool Architecture](ADR-00017_STANDALONE_BUILD_TOOL_ARCHITECTURE.md) | Accepted | None |
+| [ADR-00018 — Precompiled Modular Engine Distribution](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) | Accepted | Partially supersedes [ADR-00001](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) and [ADR-00002](ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md) |
+| [ADR-00019 — Proportionate Game Definition Encryption](ADR-00019_PROPORTIONATE_GAME_DEFINITION_ENCRYPTION.md) | Accepted | None |
+| [ADR-00020 — Gameplay Foundation and Complete Distribution](ADR-00020_GAMEPLAY_FOUNDATION_AND_COMPLETE_DISTRIBUTION.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).

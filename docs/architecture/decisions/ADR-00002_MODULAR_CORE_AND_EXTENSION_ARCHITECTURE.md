@@ -1,6 +1,6 @@
 # ADR-00002 — Modular Core and Extension Architecture
 
-**Status:** Accepted
+**Status:** Partially Superseded
 
 **Approval Date:** 2026-12-07
 
@@ -48,6 +48,14 @@ The accepted decision does not establish implementation, integration, verificati
 - [Decision Records](README.md)
 
 No previous accepted ADR or requirement is superseded. Unapproved alternatives are not governing decisions.
+
+## Subsequent Partial Supersession
+
+**Disposition Date:** 2026-12-08
+
+**Disposition Reference:** [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969); [Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908).
+
+The original physical selective core compilation and associated artifact expectations are superseded. The complete independently usable modular core, optional first-party extensions, explicit acyclic dependencies, controlled runtime participation, collaboration, compatibility and readiness remain effective. [ADR-00018 — Precompiled Modular Engine Distribution](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) records the replacement decision: complete minified core, separately minified selected extension artifacts and necessary dependencies, reusable release artifacts and no mandatory per-game source compilation, minification or bundling. The original substantive decision, alternatives, rationale and consequences above are preserved as historical decision information. See the [Build Tool Contract](../contracts/BUILD_TOOL_CONTRACT.md) and [Distribution Contract](../contracts/DISTRIBUTION_CONTRACT.md) for current obligations.
 
 ## Contributors
 
