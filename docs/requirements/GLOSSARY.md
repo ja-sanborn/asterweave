@@ -18,6 +18,7 @@ General software engineering concepts are addressed separately in the [Engineeri
 
 - [Alphabetical Glossary](#alphabetical-glossary)
   - [A](#a)
+  - [B](#b)
   - [C](#c)
   - [D](#d)
   - [E](#e)
@@ -48,6 +49,12 @@ Incorporation of Asterweave engine capabilities into a host application through 
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#engine-architecture), [Application integration obligations](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md).
 
+#### Artifact Integrity
+
+Applicable correctness and preservation of an identified release artifact, supported by information enabling detection of missing, corrupted or incorrectly substituted artifacts; not proof of authenticity.
+
+Reference: [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md).
+
 #### Asterweave
 
 The interactive fiction engine product, including its engine and associated first-party tools and applications.
@@ -62,9 +69,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-
 
 #### Asterweave Creator
 
-The specialized integrated development environment for interactive fiction development, supporting language-based and graphical authoring, conversion, project management, validation, playtesting, debugging, game preparation and distribution preparation. Also referred to as Creator.
+The intended specialized integrated development environment for interactive fiction development. Initial authoring uses the declarative language with interactive script testing; the approved future [Game Designer](#game-designer) creates and modifies the same authored source. Creator supports progressive project management, validation, conversion, playtesting, semantic debugging, game preparation and distribution preparation.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#asterweave-creator).
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md)
 
 #### Authored Choice
 
@@ -84,6 +91,12 @@ A game-defined result applied through supported engine behavior.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
+#### Authored Dialogue
+
+Author-defined conversations or character interactions governed by applicable gameplay conditions and choices.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md).
+
 #### Authored Feedback
 
 Game-specific response information defined by the author and made available through applicable gameplay evaluation.
@@ -96,11 +109,25 @@ A supported language construct expressing canonical semantics without requiring 
 
 Reference: [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#language-semantics-and-capability-coverage).
 
+#### Authoritative Editable Source
+
+The authored representation controlled by the author and used by Creator editing workflows; for Creator this is the declarative language source, distinct from the canonical definition consumed by the engine.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
+
 #### Authoritative Gameplay State
 
 The engine-maintained representation of the current gameplay conditions of a game instance.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+### B
+
+#### Build Outcome
+
+The reported result of a game-preparation operation, distinguishing successful, failed or canceled completion with applicable diagnostics and output information.
+
+Reference: [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md).
 
 ### C
 
@@ -148,15 +175,15 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 #### Compiled Engine Artifact
 
-The game-specific minified JavaScript file containing the required core engine modules, first-party extensions and their necessary dependencies.
+Historical terminology for the superseded game-specific single minified JavaScript artifact. The current model uses [Precompiled Engine Artifacts](#precompiled-engine-artifact) produced during [Engine Release Preparation](#engine-release-preparation).
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
+Reference: [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md)
 
 #### Compiled Game
 
-A game prepared through compilation, producing its compiled engine artifact and encrypted game definition. A compiled game does not necessarily include a host application or player-facing interface.
+Historical terminology for a game prepared through the superseded game-specific compilation model. See [Game Preparation](#game-preparation) and [Prepared Gameplay Foundation](#prepared-gameplay-foundation) for the current model.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
+Reference: [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md)
 
 #### Compiled Gameplay Foundation
 
@@ -169,6 +196,12 @@ Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/i
 An authored condition determining when a game is complete.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialogue-and-progression).
+
+#### Conditional Narrative
+
+Authored narrative content or availability governed by applicable authored conditions and gameplay state.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md).
 
 #### Connection
 
@@ -202,6 +235,12 @@ Gameplay in which canonical JSON game definitions determine game-specific outcom
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics).
 
+#### Debugger Suspension
+
+Engine-controlled pause at a supported coherent semantic boundary, distinct from game completion or instance conclusion.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
+
 #### Declarative Authoring
 
 Creation of game definitions by describing content, relationships, rules and intended behavior rather than implementing reusable engine mechanics.
@@ -219,6 +258,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 Structured canonical data representing a value or supported evaluation.
 
 Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#declarative-rules-and-expressions).
+
+#### Definition Acceptance
+
+Authoritative validation and controlled acceptance of a conforming canonical game definition for gameplay; normalization or conversion alone does not establish acceptance.
+
+Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md).
 
 #### Definition Diagnostic
 
@@ -250,6 +295,12 @@ Gameplay behavior that produces equivalent outcomes under equivalent initial con
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md#determinism-reliability-and-state-integrity), [State Architecture](../architecture/STATE_ARCHITECTURE.md#randomness-time-and-reproducibility).
 
+#### Development Project
+
+Creator's logical project containing or referencing authored source, applicable resources and development/testing/preparation configuration, distinct from gameplay state and distribution artifacts.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
+
 #### Development Runtime
 
 The execution environment designated for official product development and verification. Node.js is the approved development runtime but is not an inherent engine dependency.
@@ -276,6 +327,12 @@ Unambiguous identification of an authored gameplay element within its applicable
 
 Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#definition-objects-identities-and-relationships).
 
+#### Embedded Host Testing
+
+Creator-integrated testing using applicable first-party host capabilities; not necessarily in-process execution, and distinguished from simulation.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
+
 #### Encrypted Game Definition
 
 A distribution artifact containing an encrypted representation derived from a canonical JSON game definition. Encryption does not independently establish trust or guarantee confidentiality in every execution environment.
@@ -296,15 +353,21 @@ Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependen
 
 #### Engine Composition
 
-The selected engine capabilities, components and dependencies assembled for supported gameplay.
+The selected engine capabilities, components and necessary dependencies established for supported gameplay. Physical artifact inclusion is distinct from applicable runtime participation.
 
-Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md)
 
 #### Engine Distribution
 
 A distributed form of the engine intended for use within a compatible execution environment or application.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
+
+#### Engine Release
+
+An identified release of the core and applicable individually prepared extension artifacts, with applicable component identity, compatibility, dependency and integrity information.
+
+Reference: [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md).
 
 #### Engine Release Preparation
 
@@ -388,6 +451,12 @@ Historical terminology for game-specific engine compilation, superseded as a pre
 
 Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
 
+#### Game Completion
+
+Satisfaction of an authored completion condition, distinct from instance conclusion, resource release or host session termination.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md).
+
 #### Game Content
 
 The authored material defining a game's fictional world, narrative and experiences.
@@ -405,6 +474,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 Preparation of a supported game definition representation for consumption by the core engine, including applicable conversion, decryption, normalization and validation.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
+
+#### Game Designer
+
+The approved future graphical Creator enhancement for visual game construction/configuration by controlled changes to the same declarative source; not an initial IDE prerequisite.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
 
 #### Game Distribution
 
@@ -426,9 +501,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 
 #### Game Instance Lifecycle
 
-The establishment, operation, restart, conclusion and release of an independent game instance.
+The establishment, operation, restart, conclusion and release of an independent game instance. Readiness, authored completion, debugger suspension and continuation are distinct from instance conclusion or resource release.
 
-Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle).
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md)
 
 #### Game Preparation
 
@@ -502,6 +577,12 @@ A request to obtain applicable gameplay information without independently author
 
 Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#outcomes-events-and-diagnostics).
 
+#### Gameplay Readiness
+
+The condition in which applicable composition, initialization, validation and participating-capability prerequisites have been established for gameplay.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md).
+
 #### Gameplay Request
 
 A request for the engine to evaluate or perform applicable gameplay behavior.
@@ -540,9 +621,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
 
 #### Graphical Authoring
 
-Creation and configuration of game definitions through a graphical authoring interface.
+Creation and configuration of authored games through the approved future graphical Game Designer, which creates or modifies the authoritative declarative language source without establishing a competing authored representation.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md)
 
 ### H
 
@@ -678,6 +759,12 @@ Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#consistenc
 
 ### N
 
+#### Narrative Branching
+
+Alternative authored narrative progression determined by applicable choices, interactions and gameplay conditions.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md).
+
 #### Narrative Progression
 
 Advancement through authored narrative content according to applicable gameplay conditions.
@@ -709,6 +796,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 An author-defined gameplay or narrative goal with applicable satisfaction conditions.
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialogue-and-progression).
+
+#### Objective Satisfaction
+
+Fulfillment of applicable authored conditions determining that a game objective is met.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md).
 
 #### Official Host
 
@@ -774,9 +867,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-
 
 #### Playtesting
 
-Experiencing an authored game using authoritative engine functionality to evaluate its behavior.
+Experiencing an authored game using authoritative engine functionality to evaluate its behavior, with applicable isolated test sessions, normal execution and semantic debugging through Creator.
 
-Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#asterweave-creator).
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md)
 
 #### Portable Game Data
 
@@ -801,6 +894,12 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 A minified JavaScript artifact prepared during engine release preparation for reuse in compatible game preparations.
 
 Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
+
+#### Preparation Target
+
+The requested gameplay foundation or complete player-facing distribution, with its applicable preparation requirements.
+
+Reference: [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md).
 
 #### Prepared Gameplay Foundation
 
@@ -837,6 +936,12 @@ Reference: [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_
 Host-managed interface and presentation information distinct from authoritative gameplay state.
 
 Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md).
+
+#### Project Configuration
+
+Development-time information identifying applicable authoring, testing, engine-release/extension, host and preparation selections; distinct from authored gameplay semantics and active state.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
 
 #### Property
 
@@ -888,6 +993,12 @@ Applicable compatible initial or default gameplay conditions from which saved di
 
 Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#restoration-and-persistence-responsibilities).
 
+#### Runtime Participation
+
+Controlled involvement of engine capabilities/components in supported gameplay; physical artifact inclusion does not independently establish participation or authorize gameplay.
+
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md).
+
 ### S
 
 #### Sample Game
@@ -902,6 +1013,12 @@ Saved gameplay state represented in canonical JSON through differences from appl
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md#differential-persistence).
 
+#### Saved-Game Format Version
+
+Identification of the applicable saved-game representation contract, distinct from game revision and definition format version.
+
+Reference: [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md).
+
 #### Selective Compilation
 
 Historical terminology for game-specific selection and compilation of engine source modules. The current requirement is [Selective Extension Distribution](#selective-extension-distribution), using the complete precompiled core and selected separate extension artifacts.
@@ -910,15 +1027,27 @@ Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/i
 
 #### Selective Composition
 
-Controlled participation of applicable engine capabilities and their necessary dependencies without requiring unrelated optional functionality.
+Controlled runtime participation of applicable engine capabilities and their necessary dependencies without requiring unrelated optional functionality; distinct from physical inclusion of the complete core and selected extension artifacts.
 
-Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
+Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md)
 
 #### Selective Extension Distribution
 
-Inclusion of explicitly selected first-party extension artifacts and their necessary dependencies without requiring unrelated, unselected extensions.
+Physical inclusion of explicitly selected compatible first-party extension artifacts and their necessary direct and transitive dependencies, even where not all selected extensions are used by the game. Unrelated unselected extensions are excluded; the complete core is included.
 
-Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
+Reference: [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md)
+
+#### Semantic Breakpoint
+
+A configured development-time stopping point associated with a supported authored execution construct or coherent semantic boundary, subject to engine-controlled suspension.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
+
+#### Semantic Debugging
+
+Development-time execution observation, supported semantic breakpoint suspension, read-only inspection and controlled continuation using authoritative engine behavior.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
 
 #### Semantic Equivalence
 
@@ -934,9 +1063,9 @@ Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_
 
 #### Source Traceability
 
-Correspondence between authored source and resulting structures sufficient to identify affected authored content where practicable.
+Correspondence between authored source and resulting structures sufficient to identify affected authored content where practicable, including applicable conversion diagnostics and semantic debugging.
 
-Reference: [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md#validation-diagnostics-and-failure-integrity).
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md), [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
 
 #### State Integrity
 
@@ -976,6 +1105,12 @@ Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_
 
 ### T
 
+#### Test Session
+
+Creator-associated development-time testing of identified authored information and configuration using an isolated game instance.
+
+Reference: [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md).
+
 #### Transient Processing Information
 
 Temporary information supporting engine operations without independently establishing authoritative gameplay facts.
@@ -995,6 +1130,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-
 The product principle that equivalent gameplay interactions share underlying engine behavior regardless of the interaction method used.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
+
+#### Unsuccessful Authored Interaction
+
+A valid evaluated interaction that does not achieve its intended authored result, potentially producing authorized consequences; not inherently an engine failure.
+
+Reference: [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md).
 
 ### W
 
@@ -1017,9 +1158,12 @@ The following alternative expressions refer to the principal glossary terms. The
 | Alternative expression | Principal term |
 | --- | --- |
 | Authoring Language | [Declarative Authoring Language](#declarative-authoring-language) |
-| Authoring Script | [Declarative Authoring Language](#declarative-authoring-language) |
+| Authoring Script | [Authoritative Editable Source](#authoritative-editable-source) (declarative language source in Creator) |
+| Authored Script | [Authoritative Editable Source](#authoritative-editable-source) (declarative language source in Creator) |
+| Authored Rule | [Game Rules](#game-rules) |
 | Build Tool | [Asterweave Build Tool](#asterweave-build-tool) |
 | Choice | [Authored Choice](#authored-choice) |
+| Complete Player-Facing Distribution | [Player-Facing Distribution](#player-facing-distribution) |
 | Converter | [Language Converter](#language-converter) |
 | Creator | [Asterweave Creator](#asterweave-creator) |
 | Core | [Core Engine](#core-engine) |
@@ -1028,15 +1172,22 @@ The following alternative expressions refer to the principal glossary terms. The
 | Extension | [First-Party Extension](#first-party-extension) |
 | Game Configuration | [Game Definition](#game-definition) (when referring to authored game data) |
 | Gameplay Foundation | [Prepared Gameplay Foundation](#prepared-gameplay-foundation) |
+| Gameplay Interaction | [Interaction](#interaction) |
 | Host | [Host Application](#host-application) |
 | Integrated Language-Based Loading | [Unified Game Definition Loading](#unified-game-definition-loading) |
 | Player-Facing Interface | [Player Interface](#player-interface) |
 | Player Session | [Game Session](#game-session) |
 | Save Data | [Saved Game](#saved-game) |
+| Source Correspondence | [Source Traceability](#source-traceability) |
 | Text-Based Command | [Command](#command) |
 
 ## Related Documentation
 
+- [Creator Architecture](../architecture/CREATOR_ARCHITECTURE.md)
+- [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md)
+- [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md)
+- [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md)
+- [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md)
 - [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md)
 - [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md)
 - [DOC-00106 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908)

@@ -17,7 +17,7 @@ The [approved requirements decisions in DOC-00098](https://github.com/ja-sanborn
 - [Declarative Authoring and Conversion](#declarative-authoring-and-conversion)
 - [Asterweave Creator](#asterweave-creator)
 - [Application Integration](#application-integration)
-- [Compilation and Distribution](#compilation-and-distribution)
+- [Game Preparation and Distribution](#game-preparation-and-distribution)
 - [Scope Boundaries and Deferred Capabilities](#scope-boundaries-and-deferred-capabilities)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
@@ -138,7 +138,7 @@ The engine shall support producing a portable representation of gameplay state s
 
 The engine shall validate externally supplied saved-game data before accepting it as authoritative state and shall support restoring gameplay state from compatible, valid saved data. Restoration shall preserve applicable gameplay progress and conditions represented by the saved data. Invalid, incompatible or otherwise unacceptable saved data shall not compromise existing gameplay state. Applicable persistence and restoration outcomes shall be available through documented public contracts.
 
-Host applications shall be responsible for physical storage and retrieval of saved-game data, including any applicable file storage, cloud synchronization or saved-game slot management. Autosave scheduling, if supported, belongs to the host or applicable authored policy. These allocations do not require cloud storage, autosave or slot management. Encryption of saved gameplay state is not a mandatory requirement; encrypted compiled game definitions remain separately required.
+Host applications shall be responsible for physical storage and retrieval of saved-game data, including any applicable file storage, cloud synchronization or saved-game slot management. Autosave scheduling, if supported, belongs to the host or applicable authored policy. These allocations do not require cloud storage, autosave or slot management. Encryption of saved gameplay state is not a mandatory requirement; encrypted game definitions prepared for distribution remain separately required.
 
 **Verification expectations:** Demonstrate independent instances using the same definition, isolation of state changes, unchanged authored definitions, equivalent progress after restoration, saved-game transfer between compatible hosts, safe rejection of invalid restoration attempts and restart from applicable initial conditions.
 
@@ -241,7 +241,9 @@ First-party and independently developed host converters participate through the 
 
 Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
 
-## Compilation and Distribution
+<a name="compilation-and-distribution"></a>
+
+## Game Preparation and Distribution
 
 ### Asterweave Build Tool
 
@@ -263,7 +265,7 @@ Game preparation shall exclude unrelated, unselected optional extensions that ar
 
 Engine release compilation and minification shall preserve applicable gameplay semantics, public integration contracts, platform independence, offline operation and engine dependency restrictions. Prepared games shall not require Node.js, Creator, the Build Tool, development tools or the original source repository as inherent gameplay dependencies. Individual game preparation does not require engine recompilation, minification or bundling.
 
-Game preparation shall produce a separate encrypted JSON game definition using a custom file extension. Encryption and subsequent decryption shall preserve the semantics of the canonical definition. Asterweave shall provide applicable loading and decryption capabilities for compiled definitions; encrypted definitions remain subject to authoritative validation requirements. Loading shall preserve portable engine independence from platform-specific cryptography mechanisms. See the companion non-functional requirements for security constraints; encryption does not establish trust or guarantee confidentiality against a player controlling the local execution environment.
+Game preparation shall produce a separate encrypted JSON game definition using a custom file extension. Encryption and subsequent decryption shall preserve the semantics of the canonical definition. Asterweave shall provide applicable loading and decryption capabilities for encrypted game definitions; encrypted definitions remain subject to authoritative validation requirements. Loading shall preserve portable engine independence from platform-specific cryptography mechanisms. See the companion non-functional requirements for security constraints; encryption does not establish trust or guarantee confidentiality against a player controlling the local execution environment.
 
 The complete core and applicable separate extension artifacts and encrypted JSON definition form the prepared gameplay foundation. They do not independently provide a host or player interface.
 
@@ -295,7 +297,9 @@ The following subjects are not established as mandatory foundational capabilitie
 | Creator | Simultaneous synchronized graphical and language editing, advanced debugging (including conditional breakpoints and step-through execution), hot reload and arbitrary state modification, integrated source control, collaborative multi-user editing, graphical asset creation and editing, AI-assisted story generation. An extension marketplace and mandatory direct JSON editing within Creator are not established. |
 | Hosts and distribution | Native desktop/mobile applications, multiplayer and synchronized shared gameplay, remote engine execution and network protocols, native executable packaging, automated publishing, installers and automatic updates. Community-platform integrations are illustrative only. |
 
-Specific class structures, patterns, module inventories and dependencies, core/extension allocation beyond approved minimum capabilities, extension discovery and lifecycle, action representation and execution model, parser placement, command vocabulary, turn system, state representations and mutation mechanisms, randomness and time, data schemas and migrations, rule/expression syntax and default-effect or override mechanisms, file identification, cryptographic algorithms and key management, narrative and dialogue structures, language grammar and keywords, conversion algorithms and invocation, Creator framework and execution environment, representation switching, public API signatures, storage adapters, platform support matrices, bundler/minifier selection, capability selection and dependency resolution algorithms, build invocation, file extensions, distribution layouts and build metadata require subsequent applicable design or compatibility decisions. Digital signing is reserved for subsequent security consideration. These requirements prescribe no such implementation mechanism.
+The approved architecture and contracts govern logical responsibilities and constraints, including extension participation and lifecycle, gameplay coordination, randomness and time, state ownership, definition validation, language semantics and conversion, external Build Tool command-line invocation, encrypted game definitions using a custom file extension, distribution preparation and Creator's authoritative editable source. See the [architecture index](../architecture/README.md) and [technical contracts](../architecture/contracts/README.md).
+
+Specific class structures, patterns, module inventories and implementation dependencies, core/extension allocation beyond approved minimum capabilities, extension discovery and lifecycle mechanisms, action representation and execution mechanisms, parser placement, command vocabulary, turn system, state representations and mutation mechanisms, randomness and time mechanisms, data schemas and migrations, rule/expression syntax and default-effect or override mechanisms, file identification, cryptographic algorithms and key management, narrative and dialogue structures, language grammar and keywords, conversion algorithms and concrete invocation interfaces, Creator framework and execution environment, source editing and transformation mechanisms, public API signatures, storage adapters, platform support matrices, release compiler/minifier selection, capability selection and dependency resolution algorithms, concrete Build Tool invocation syntax, the specific custom file extension, distribution layouts and build metadata require subsequent applicable design or compatibility decisions. Digital signing is reserved for subsequent security consideration. These requirements prescribe no such implementation mechanism.
 
 The [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish related constraints and quality boundaries. Detailed subsystem design, exhaustive mechanics, complete schemas and final interfaces are outside the scope of this document.
 

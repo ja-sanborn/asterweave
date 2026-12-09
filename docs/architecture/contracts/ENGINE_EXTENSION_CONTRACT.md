@@ -53,7 +53,7 @@ Approval: [DOC-00100 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 Extensions shall reuse authoritative core and applicable extension functionality rather than establish competing implementations of shared gameplay behavior. Extensions shall respect authoritative gameplay state ownership and shall not bypass established validation, lifecycle or coordination boundaries.
 
-Extensions shall introduce and augment supported engine behavior through applicable approved contracts without requiring unnecessary modification of existing engine components. Extensions shall reuse authoritative engine behavior and shall not bypass established validation, coordination or integrity boundaries.
+Extensions shall introduce and augment supported engine behavior through applicable approved contracts without requiring unnecessary modification of existing engine components. Apply the reuse and validation, lifecycle and coordination boundaries established above; extensions shall not bypass established integrity boundaries.
 
 Augmentation, substitution and event participation shall preserve applicable behavioral contracts and authoritative engine invariants. Substitution shall occur only through explicitly supported contracts. Arbitrary replacement, monkey-patching and unauthorized modification of private implementations shall not constitute supported extension mechanisms.
 

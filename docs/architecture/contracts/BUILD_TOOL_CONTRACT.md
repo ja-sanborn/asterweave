@@ -105,7 +105,7 @@ This normative foundational contract governs the standalone Build Tool and exter
 
 **Selection integrity.** The Build Tool shall not silently repair authored definitions, enable undeclared gameplay capabilities or substitute incompatible components.
 
-**Definition preparation.** The Build Tool shall prepare the separate encrypted canonical JSON game definition using the approved custom file extension.
+Apply the requirements in [Encrypted Definition Preparation](#encrypted-definition-preparation).
 
 Individual game preparation shall select and validate compatible release artifacts without requiring recompilation or bundling of engine source.
 

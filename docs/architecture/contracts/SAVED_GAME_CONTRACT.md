@@ -51,7 +51,7 @@ Saved-game representations shall contain sufficient applicable authoritative gam
 
 Applicable mutable properties, relationships, gameplay variables and narrative progression shall be represented where necessary for gameplay restoration.
 
-Applicable gameplay-affecting random and time information shall be preserved sufficiently to reestablish the continuation behavior represented by the saved gameplay state.
+Apply the requirements in [Random and Time Continuation](#random-and-time-continuation).
 
 Saved-game representations shall include applicable first-party extension gameplay information necessary to restore supported extension behavior.
 

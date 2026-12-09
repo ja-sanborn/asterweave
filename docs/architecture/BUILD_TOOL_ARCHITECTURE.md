@@ -68,7 +68,7 @@ Prepare a host-independent gameplay foundation or a complete distribution using 
 
 ## Architectural Boundaries and Deferrals
 
-No particular runtime product, compiler, minifier, algorithm, cryptographic mechanism, schema, release automation, metadata, progress protocol, file layout or packaging implementation is established. Node.js 26.x LTS remains the approved development/verification runtime, not a mandatory gameplay environment. Creator project settings and UI are allocated to DOC-00107, not implemented here. Future verification is governed by the contracts.
+No particular runtime product, compiler, minifier, algorithm, cryptographic mechanism, schema, release automation, metadata, progress protocol, file layout or packaging implementation is established. Node.js 26.x LTS remains the approved development/verification runtime, not a mandatory gameplay environment. Creator project settings and UI responsibilities are governed by the [Creator Architecture](CREATOR_ARCHITECTURE.md) and [Creator Contract](contracts/CREATOR_CONTRACT.md); concrete implementations remain subsequent design responsibilities. Future verification is governed by the applicable contracts.
 
 ## Related Documentation
 
