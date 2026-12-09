@@ -42,6 +42,9 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00018 — Precompiled Modular Engine Distribution](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) | Accepted | Partially supersedes [ADR-00001](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) and [ADR-00002](ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md) |
 | [ADR-00019 — Proportionate Game Definition Encryption](ADR-00019_PROPORTIONATE_GAME_DEFINITION_ENCRYPTION.md) | Accepted | None |
 | [ADR-00020 — Gameplay Foundation and Complete Distribution](ADR-00020_GAMEPLAY_FOUNDATION_AND_COMPLETE_DISTRIBUTION.md) | Accepted | None |
+| [ADR-00021 — Progressive Integrated Creator Architecture](ADR-00021_PROGRESSIVE_INTEGRATED_CREATOR_ARCHITECTURE.md) | Accepted | None |
+| [ADR-00022 — Language-Centered Graphical Authoring](ADR-00022_LANGUAGE_CENTERED_GRAPHICAL_AUTHORING.md) | Accepted | None |
+| [ADR-00023 — Semantic Breakpoint Debugging and Isolated Playtesting](ADR-00023_SEMANTIC_BREAKPOINT_DEBUGGING_AND_ISOLATED_PLAYTESTING.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).

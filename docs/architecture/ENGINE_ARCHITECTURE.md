@@ -379,7 +379,7 @@ This architecture shall not prescribe a mandatory interface framework, universal
 | Internal component collaboration | Applicable engine collaborators |
 | Private implementation | Owning implementation |
 
-An interface may serve multiple categories where approved responsibilities and compatibility obligations permit. Creator playtesting uses the same applicable public contracts as independent hosts. ECMAScript exports alone do not establish supported public API status.
+An interface may serve multiple categories where approved responsibilities and compatibility obligations permit. Creator playtesting uses the same applicable public contracts as independent hosts. Applicable development-time semantic debugging participates through documented execution integration capabilities; normal gameplay does not require Creator, a debugger or a Creator-specific dependency. The engine controls safe suspension and continuation, preserves authoritative state and does not grant privileged implementation access. See [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [State Contract](contracts/STATE_CONTRACT.md#debugger-suspension-integrity). [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761). ECMAScript exports alone do not establish supported public API status.
 
 | Capability | Host | Extension | Internal collaborator |
 | --- | --- | --- | --- |
@@ -429,6 +429,9 @@ Detailed gameplay, state and public notification contracts remain deferred; no s
 Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499237847).
 
 ## Related Documentation
+
+- [Creator Architecture](CREATOR_ARCHITECTURE.md)
+- [Creator Contract](contracts/CREATOR_CONTRACT.md)
 
 - [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md)
 - [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md)

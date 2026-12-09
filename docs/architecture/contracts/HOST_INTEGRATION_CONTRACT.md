@@ -7,6 +7,7 @@ This normative foundational contract governs host-owned coordination, input inte
 - [Host Responsibilities and Platform Services](#host-responsibilities-and-platform-services)
 - [Input Interpretation](#input-interpretation)
 - [Session Lifecycle, Persistence and Recovery](#session-lifecycle-persistence-and-recovery)
+- [Development-Time Host Testing](#development-time-host-testing)
 - [Host Compatibility](#host-compatibility)
 - [Host Converter Integration and Security](#host-converter-integration-and-security)
 - [Verification Expectations](#verification-expectations)
@@ -119,6 +120,16 @@ Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 Approval: [DOC-00105 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506635032).
 
 
+## Development-Time Host Testing
+
+Applicable gameplay and host operations during debugger suspension shall respect authoritative readiness and continuation restrictions.
+
+Embedded testing shall preserve applicable host presentation, security, resource access, platform service and engine integration responsibilities.
+
+Applicable embedded first-party testing shall preserve host ownership of presentation, player input, security, resource access and platform services. Hosts shall coordinate supported test instance suspension, continuation and termination with authoritative engine readiness, prevent incompatible requests and reconcile presentation without repeating authoritative gameplay operations. Testing must not unintentionally affect production sessions, external services or persisted information. Distinguish simulated presentation from actual tested host/platform behavior. Embedded testing does not mandate in-process execution, a host inventory or a particular technology. See [Creator Architecture](../CREATOR_ARCHITECTURE.md#playtesting-and-semantic-debugging) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
+
+Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
+
 ## Host Compatibility
 
 **Capability-based compatibility.** Host integration compatibility shall be determined by satisfaction of applicable documented execution capabilities, public contracts and integration requirements rather than particular device brands, operating systems or runtime products.
@@ -154,6 +165,8 @@ Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for applicable future implementation verification objectives. These are not evidence of implementation or verification.
 
 ## Related Documentation
+
+- [Creator Contract](CREATOR_CONTRACT.md)
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Technical Contracts](README.md)

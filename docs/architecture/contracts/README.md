@@ -40,6 +40,7 @@ The authority of a technical contract is determined by its approved scope and su
 | [Presentation Contract](PRESENTATION_CONTRACT.md) | Foundational presentation and host converter obligations. |
 | [Build Tool Contract](BUILD_TOOL_CONTRACT.md) | Foundational invocation, selection, preparation, validation, diagnostic and outcome obligations. |
 | [Distribution Contract](DISTRIBUTION_CONTRACT.md) | Foundational artifact, distribution completeness, recovery and execution obligations. |
+| [Creator Contract](CREATOR_CONTRACT.md) | Foundational Creator project, authoring, diagnostics, testing and preparation integration obligations. |
 
 
 Additional contracts will be introduced through subsequent approved architectural and documentation work.

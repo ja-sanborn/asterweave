@@ -82,7 +82,7 @@ The language converter translates language-based definitions; host converters in
 | Host converter | Interpret applicable structured responses and authored presentation data | External to engine; no authoritative gameplay evaluation |
 | Host application | Player interaction, presentation, resource access, physical storage and platform services | Uses public engine contracts; does not own authoritative gameplay state |
 
-The game definition and authoring language are representations rather than executing components. Distribution capabilities describe responsibilities rather than mandate a separate application. The core's minimum world, gameplay and narrative capabilities are governed by the Functional Requirements. Creator shall support the approved language-based and graphical authoring workflows, project management, diagnostics, playtesting, debugging, game preparation and distribution preparation, without duplicating authoritative product functionality.
+The game definition and authoring language are representations rather than executing components. Distribution capabilities describe responsibilities rather than mandate a separate application. The core's minimum world, gameplay and narrative capabilities are governed by the Functional Requirements. Creator shall support the approved language-based authoring workflow, project management, diagnostics, playtesting, debugging, game preparation and distribution preparation, without duplicating authoritative product functionality. The graphical Game Designer is an approved future enhancement over the same declarative source, not a prerequisite for initial Creator authoring. See [Creator Architecture](CREATOR_ARCHITECTURE.md).
 
 ## Component Relationships and Dependencies
 
@@ -94,7 +94,7 @@ The portable engine shall remain independent of its consuming applications, auth
 
 First-party extensions shall augment authoritative engine capabilities through approved contracts without establishing competing gameplay behavior or state ownership.
 
-Creator and other supporting applications shall reuse applicable authoritative capabilities without introducing reverse dependencies upon themselves. Conversion and game preparation shall remain independently usable without Creator. Creator externally invokes the Build Tool using the common documented contracts.
+Creator and other supporting applications shall reuse applicable authoritative capabilities without introducing reverse dependencies upon themselves. Conversion and game preparation shall remain independently usable without Creator. Creator externally invokes the Build Tool using the common documented contracts. Development-time semantic debugging uses documented applicable execution integration, with authoritative engine suspension and continuation and no reverse dependency on Creator. See [Creator Contract](contracts/CREATOR_CONTRACT.md) and [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging). [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
 
 First-party and independently developed host applications shall utilize the same applicable public engine contracts and retain responsibility for presentation, player interaction and platform-specific services.
 
@@ -151,7 +151,7 @@ Authored game definitions, active gameplay state and saved-game data shall maint
 | Authored game definition | Game author | Canonical JSON |
 | Authored presentation configuration | Game author | Extensible data within canonical JSON; host-interpreted |
 | Language-based game definition | Game author | Declarative authoring language |
-| Authoring project information | Creator | To be determined |
+| Authoring project information | Creator | Distinct logical development project; physical representation to be determined |
 | Precompiled engine functionality | Engine release preparation | Complete minified core and separate minified extension artifacts |
 | Encrypted game definition | Build Tool | Separate encrypted JSON file |
 | Active gameplay state | Engine | Internal representation to be determined |
@@ -171,12 +171,12 @@ The following logical flows describe semantic relationships and acceptance bound
 ### Authoring and Conversion
 
 ```text
-Direct JSON authoring ----------------------------------+
-Language-based authoring --> Authoritative converter ---+--> Canonical
-Creator graphical authoring --> Definition production --+    game definition
+Direct JSON authoring ------------------------------------------+
+Language editor ---------> Authored script --> Converter ------+--> Canonical
+Future Game Designer ----/                                          game definition
 ```
 
-All supported authoring approaches converge on canonical game definition semantics. Direct JSON authoring requires neither Creator nor converter. Language-based authoring uses the authoritative converter independently or through Creator. Graphical authoring produces conforming definitions without competing gameplay semantics. Creator representation and transformation mechanisms remain for subsequent design; mandatory reverse conversion, simultaneous synchronized editing and lossless switching are not established by this architecture.
+All supported authoring approaches converge on canonical game definition semantics. Direct JSON authoring requires neither Creator nor converter. Language-based authoring uses the authoritative converter independently or through Creator. Within Creator the declarative script is the single authoritative editable source; the future Game Designer creates and modifies that source, using the same converter. Canonical JSON remains authoritative for gameplay. Concrete source transformation mechanisms remain deferred; sequential use of editors on the same source does not require general reverse conversion, simultaneous synchronized editing or switching between independent authoritative representations.
 
 ### Compilation and Distribution
 
@@ -435,6 +435,9 @@ The system-level architecture provides sufficient foundational boundaries for su
 These relationships do not activate the stories or modify native dependencies. Approval: [DOC-00099 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497930433).
 
 ## Related Documentation
+
+- [Creator Architecture](CREATOR_ARCHITECTURE.md)
+- [Creator Contract](contracts/CREATOR_CONTRACT.md)
 
 - [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md)
 - [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md)

@@ -8,6 +8,7 @@ This normative foundational contract governs public engine integration, structur
 - [Semantic Interaction and Information Access](#semantic-interaction-and-information-access)
 - [Presentation Information and Disclosure](#presentation-information-and-disclosure)
 - [Lifecycle Operations and Failure Semantics](#lifecycle-operations-and-failure-semantics)
+- [Development-Time Debugging](#development-time-debugging)
 - [Contract Compatibility and Verification](#contract-compatibility-and-verification)
 - [Host Independence and Presentation Data Exposure](#host-independence-and-presentation-data-exposure)
 - [Verification Expectations](#verification-expectations)
@@ -89,6 +90,18 @@ Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 Approval: [DOC-00105 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506635032).
 
 
+## Development-Time Debugging
+
+Authoritative execution shall support applicable breakpoint suspension and continuation through documented development-time integration capabilities.
+
+Asterweave shall support applicable semantic breakpoint locations associated with meaningful authored constructs and supported authoritative execution boundaries.
+
+The engine shall determine supported safe suspension and continuation boundaries, preserving authoritative gameplay semantics and state integrity.
+
+Applicable documented integration shall support normal run and debug execution, breakpoint registration or equivalent configuration, supported suspension outcomes, read-only state inspection and controlled continuation for the intended test instance. Identify supported breakpoint correspondence and distinguish unsupported locations, suspension, failure, unsafe continuation and termination. Do not infer authoritative execution from narrative text. Development-time integration shall preserve the common public boundary, encapsulation, authoritative semantics, lifecycle and portability without requiring Creator or an active debugger during ordinary gameplay. Engine-controlled safe boundaries may be at supported coherent points associated with authored constructs; no suspension at every statement or processing stage is established. See the [State Contract](STATE_CONTRACT.md#debugger-suspension-integrity), [Conversion Contract](CONVERSION_CONTRACT.md#semantic-debugging-correspondence) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
+
+Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
+
 ## Contract Compatibility and Verification
 
 **Integration documentation.** Public integration documentation shall establish applicable usage requirements, supported behavior, information semantics, compatibility requirements and failure conditions sufficiently to support independent integration.
@@ -162,6 +175,8 @@ These objectives apply to subsequent authorized implementation; they do not esta
 Approvals: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506687454); [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
 
 ## Related Documentation
+
+- [Creator Contract](CREATOR_CONTRACT.md)
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Technical Contracts](README.md)

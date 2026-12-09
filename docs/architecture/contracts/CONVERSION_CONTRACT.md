@@ -7,6 +7,7 @@ This normative foundational contract governs the authoritative first-party conve
 - [Conversion Architecture and Semantic Preservation](#conversion-architecture-and-semantic-preservation)
 - [Validation, Diagnostics and Failure Integrity](#validation-diagnostics-and-failure-integrity)
 - [Independent Conversion and Integration](#independent-conversion-and-integration)
+- [Semantic Debugging Correspondence](#semantic-debugging-correspondence)
 - [Verification Expectations](#verification-expectations)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
@@ -125,6 +126,14 @@ Approval: [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 Approval: [DOC-00104 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505782212).
 
+## Semantic Debugging Correspondence
+
+Applicable conversion and execution integration capabilities shall preserve sufficient source correspondence to associate supported breakpoint locations and suspension outcomes with the relevant authored information.
+
+Applicable conversion shall retain or make available sufficient correspondence between authored source and canonical constructs to support the documented execution integration boundary. This correspondence is development-time information, not a competing gameplay definition or mandatory runtime source dependency. Identify unavailable or unsupported correspondence accurately; do not claim every source location is executable. Concrete source maps, representation and mapping algorithms remain deferred. See [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
+
+Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
+
 ## Verification Expectations
 
 Subsequent authorized implementation verification shall address the following objectives. These are not evidence of implementation, verification, release or support.
@@ -142,6 +151,8 @@ Subsequent authorized implementation verification shall address the following ob
 Approval: [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505838675).
 
 ## Related Documentation
+
+- [Creator Contract](CREATOR_CONTRACT.md)
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Presentation Contract](PRESENTATION_CONTRACT.md)
