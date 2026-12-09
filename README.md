@@ -36,7 +36,7 @@ Asterweave's planned authoring approaches are complementary, giving authors flex
 
 - **Direct JSON authoring** — Define game content and rules directly in the engine's canonical game definition format using a preferred text editor.
 - **Declarative authoring language** — Write games in a human-readable language designed for storytellers without traditional programming experience. A first-party converter will translate authored content into JSON independently of Creator.
-- **Asterweave Creator** — A planned integrated development environment (IDE) dedicated to interactive fiction, combining language-based and graphical authoring with conversion, game preparation, and distribution preparation. Creator is also intended to offer selected player-facing interface options so authors can prepare playable experiences without developing their own host applications.
+- **Asterweave Creator** — A planned integrated development environment (IDE) dedicated to interactive fiction, initially supporting declarative language authoring and interactive script testing, with conversion, game preparation and distribution preparation delivered progressively. The approved future graphical Game Designer creates and modifies the same declarative scripts behind the scenes. Creator is also intended to offer selected player-facing interface options so authors can prepare playable experiences without developing their own host applications.
 
 The authoring tools are intended to be optional during gameplay: players will not need Creator, the Build Tool, the language converter, or the original development environment to experience a prepared game.
 
