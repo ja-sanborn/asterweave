@@ -121,7 +121,7 @@ The Game Designer shall support visual creation, inspection and modification of 
 
 The Game Designer shall support graphical visualization of applicable game-world structures, locations, relationships and associated objects.
 
-Applicable graphical authoring operations shall produce controlled changes to the authoritative declarative source in accordance with Decision 1.3.
+Applicable graphical authoring operations shall produce controlled changes to the authoritative declarative source in accordance with [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639) and the source preservation requirements in this section.
 
 The Game Designer shall utilize authoritative game definition, language, capability and validation requirements without establishing competing gameplay semantics.
 

@@ -178,7 +178,9 @@ Future Game Designer ----/                                          game definit
 
 All supported authoring approaches converge on canonical game definition semantics. Direct JSON authoring requires neither Creator nor converter. Language-based authoring uses the authoritative converter independently or through Creator. Within Creator the declarative script is the single authoritative editable source; the future Game Designer creates and modifies that source, using the same converter. Canonical JSON remains authoritative for gameplay. Concrete source transformation mechanisms remain deferred; sequential use of editors on the same source does not require general reverse conversion, simultaneous synchronized editing or switching between independent authoritative representations.
 
-### Compilation and Distribution
+<a name="compilation-and-distribution"></a>
+
+### Game Preparation and Distribution
 
 ```text
 Engine release preparation --> Complete core + separate extensions
