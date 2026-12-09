@@ -15,7 +15,7 @@ This normative foundational contract governs prepared gameplay foundations and c
 
 ## Gameplay Foundation
 
-**Complete core inclusion.** Every prepared gameplay foundation shall include the complete Asterweave core engine.
+Complete core inclusion is established by the gameplay foundation contents requirement below.
 
 **Precompiled release artifacts.** The core and applicable first-party extensions shall be available as individually prepared minified JavaScript release artifacts.
 
