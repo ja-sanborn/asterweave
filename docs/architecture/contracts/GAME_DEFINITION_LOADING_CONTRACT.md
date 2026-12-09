@@ -38,7 +38,7 @@ Applicable preservation of unfamiliar conforming authored presentation data is g
 
 **Engine independence.** The portable engine shall remain independent of original authoring or distribution representations and applicable conversion, decryption and physical resource access mechanisms.
 
-**Selective normalization.** Games and applicable distributions shall require only normalization capabilities necessary for their supported input representations.
+**Selective normalization.** Games and applicable distributions shall require only normalization capabilities necessary for their supported input representations. Encrypted definition preparation and applicable distribution recovery availability are governed by the [Build Tool Contract](BUILD_TOOL_CONTRACT.md) and [Distribution Contract](DISTRIBUTION_CONTRACT.md); the loading and canonical acceptance responsibilities here remain authoritative.
 
 **Authoritative reuse.** First-party loading capabilities shall reuse applicable authoritative conversion, decryption and validation functionality without establishing competing implementations of their semantics.
 

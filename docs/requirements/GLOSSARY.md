@@ -56,13 +56,13 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#product-scope-and-boundaries).
 
 #### Asterweave Build Tool
 
-The first-party tool for compiling games and preparing applicable distribution artifacts, independently or through Creator.
+The standalone first-party application for preparing gameplay foundations and complete player-facing distributions, independently or through external invocation by Creator.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Asterweave Creator
 
-The specialized integrated development environment for interactive fiction development, supporting language-based and graphical authoring, conversion, project management, validation, playtesting, debugging, compilation and distribution preparation. Also referred to as Creator.
+The specialized integrated development environment for interactive fiction development, supporting language-based and graphical authoring, conversion, project management, validation, playtesting, debugging, game preparation and distribution preparation. Also referred to as Creator.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring), [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#asterweave-creator).
 
@@ -90,7 +90,6 @@ Game-specific response information defined by the author and made available thro
 
 Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md).
 
-
 #### Authoring Abstraction
 
 A supported language construct expressing canonical semantics without requiring their underlying structural detail.
@@ -115,7 +114,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 The established common data representation into which supported alternative representations are normalized.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Capability Declaration
 
@@ -151,19 +150,19 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 The game-specific minified JavaScript file containing the required core engine modules, first-party extensions and their necessary dependencies.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Compiled Game
 
 A game prepared through compilation, producing its compiled engine artifact and encrypted game definition. A compiled game does not necessarily include a host application or player-facing interface.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Compiled Gameplay Foundation
 
-The compiled engine artifact and encrypted game definition that together provide the gameplay foundation for integration or a player-facing distribution.
+Historical terminology for the earlier game-specific compiled artifact model, superseded by [Prepared Gameplay Foundation](#prepared-gameplay-foundation).
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
 
 #### Completion Condition
 
@@ -281,7 +280,7 @@ Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_
 
 A distribution artifact containing an encrypted representation derived from a canonical JSON game definition. Encryption does not independently establish trust or guarantee confidentiality in every execution environment.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Engine
 
@@ -305,7 +304,13 @@ Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependen
 
 A distributed form of the engine intended for use within a compatible execution environment or application.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
+
+#### Engine Release Preparation
+
+The process of compiling, minifying and verifying reusable engine and extension artifacts for an applicable engine release.
+
+Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
 
 #### Entity
 
@@ -363,7 +368,6 @@ A host converter provided as part of the Asterweave product to support applicabl
 
 Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#application-integration).
 
-
 ### G
 
 #### Game
@@ -380,9 +384,9 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cas
 
 #### Game Compilation
 
-The process of preparing a game-specific compiled engine artifact and encrypted game definition.
+Historical terminology for game-specific engine compilation, superseded as a preparation requirement by [Engine Release Preparation](#engine-release-preparation) and [Game Preparation](#game-preparation).
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
 
 #### Game Content
 
@@ -400,13 +404,13 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 Preparation of a supported game definition representation for consumption by the core engine, including applicable conversion, decryption, normalization and validation.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Game Distribution
 
 The artifacts and applicable supporting resources through which a game is delivered for integration or play.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Game Identity
 
@@ -425,6 +429,12 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state).
 The establishment, operation, restart, conclusion and release of an independent game instance.
 
 Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#engine-lifecycle).
+
+#### Game Preparation
+
+The process of validating a game definition and selected engine composition, preparing the encrypted definition and assembling the requested output using compatible precompiled artifacts.
+
+Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
 
 #### Game Rules
 
@@ -548,13 +558,11 @@ An external integration component that interprets applicable engine responses an
 
 Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md#host-converter-responsibilities).
 
-
 #### Host Metadata
 
 Application-specific information maintained separately from authoritative gameplay state.
 
 Reference: [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md).
-
 
 #### Hybrid Interactive Experience
 
@@ -574,7 +582,7 @@ Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STAN
 
 Distribution of a game for integration or play without requiring the original authoring environment, development tools or Asterweave source repository.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Independent Integration
 
@@ -594,13 +602,11 @@ Translation of player-facing input into supported semantic gameplay requests.
 
 Reference: [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md#input-interpretation).
 
-
 #### Integration Compatibility
 
 Satisfaction of applicable execution, public contract and host integration requirements.
 
 Reference: [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md#host-compatibility).
-
 
 #### Integration Contract
 
@@ -682,7 +688,7 @@ Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialog
 
 Preparation of supported game definition representations into the common canonical form consumed by the core engine.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 ### O
 
@@ -758,13 +764,13 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cas
 
 The interface through which a player experiences a game and initiates gameplay interactions. Also referred to as a player-facing interface.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Player-Facing Distribution
 
-A game distribution providing or making available the host application, player interface, presentation and resources needed for its intended playable experience.
+A game distribution supplying or making available the prepared gameplay foundation, compatible host, player interface, applicable loading and presentation capabilities and resources necessary for its intended playable experience.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Playtesting
 
@@ -790,17 +796,29 @@ A compatibility classification identifying an environment capable of meeting pub
 
 Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md).
 
+#### Precompiled Engine Artifact
+
+A minified JavaScript artifact prepared during engine release preparation for reuse in compatible game preparations.
+
+Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
+
+#### Prepared Gameplay Foundation
+
+The complete minified core engine, selected first-party extension artifacts and necessary dependencies, together with the separate encrypted game definition, prepared for compatible integration or complete distribution.
+
+Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
+
 #### Presentation
 
 The application-managed representation of gameplay through text, graphics, audio or other media, independently of underlying engine behavior.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading), [Application integration obligations](../architecture/contracts/PRESENTATION_CONTRACT.md).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading), [Application integration obligations](../architecture/contracts/PRESENTATION_CONTRACT.md).
 
 #### Presentation Assets
 
 Resources used by an application to present a game, such as images, audio and other media.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading), [Application integration obligations](../architecture/contracts/PRESENTATION_CONTRACT.md).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading), [Application integration obligations](../architecture/contracts/PRESENTATION_CONTRACT.md).
 
 #### Presentation Configuration
 
@@ -808,20 +826,17 @@ Authored, extensible data within the canonical game definition describing applic
 
 Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration).
 
-
 #### Presentation Reconciliation
 
 Reestablishment of host presentation using applicable authoritative gameplay information.
 
 Reference: [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#presentation-information-and-disclosure).
 
-
 #### Presentation State
 
 Host-managed interface and presentation information distinct from authoritative gameplay state.
 
 Reference: [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md).
-
 
 #### Property
 
@@ -889,15 +904,21 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#gameplay-behavior-and-state), 
 
 #### Selective Compilation
 
-Compilation that includes only the core engine modules, first-party extensions and dependencies required by the game.
+Historical terminology for game-specific selection and compilation of engine source modules. The current requirement is [Selective Extension Distribution](#selective-extension-distribution), using the complete precompiled core and selected separate extension artifacts.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md).
+Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
 
 #### Selective Composition
 
-Inclusion of required engine capabilities and their necessary dependencies without requiring unrelated functionality.
+Controlled participation of applicable engine capabilities and their necessary dependencies without requiring unrelated optional functionality.
 
 Reference: [Engine Architecture](../architecture/ENGINE_ARCHITECTURE.md#dependency-and-composition-model).
+
+#### Selective Extension Distribution
+
+Inclusion of explicitly selected first-party extension artifacts and their necessary dependencies without requiring unrelated, unselected extensions.
+
+Reference: [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md), [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
 
 #### Semantic Equivalence
 
@@ -967,7 +988,7 @@ Reference: [State Architecture](../architecture/STATE_ARCHITECTURE.md#state-mode
 
 The product capability through which supported game definition representations converge on the same canonical representation while preserving equivalent gameplay semantics, including automatic use of the authoritative converter for language-based definitions without prior manual conversion.
 
-Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-compilation-distribution-and-loading).
+Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
 #### Unified Gameplay Interaction
 
@@ -1006,7 +1027,7 @@ The following alternative expressions refer to the principal glossary terms. The
 | Engine State | [Gameplay State](#gameplay-state) |
 | Extension | [First-Party Extension](#first-party-extension) |
 | Game Configuration | [Game Definition](#game-definition) (when referring to authored game data) |
-| Gameplay Foundation | [Compiled Gameplay Foundation](#compiled-gameplay-foundation) |
+| Gameplay Foundation | [Prepared Gameplay Foundation](#prepared-gameplay-foundation) |
 | Host | [Host Application](#host-application) |
 | Integrated Language-Based Loading | [Unified Game Definition Loading](#unified-game-definition-loading) |
 | Player-Facing Interface | [Player Interface](#player-interface) |
@@ -1016,6 +1037,9 @@ The following alternative expressions refer to the principal glossary terms. The
 
 ## Related Documentation
 
+- [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md)
+- [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md)
+- [DOC-00106 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908)
 - [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)

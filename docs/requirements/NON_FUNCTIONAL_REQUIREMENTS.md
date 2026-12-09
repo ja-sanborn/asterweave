@@ -28,7 +28,7 @@ The portable engine shall not directly depend on platform-specific facilities pr
 
 Source and compiled engine distributions shall preserve applicable portability requirements. Engine execution shall not inherently require the approved development runtime or tooling, and game execution shall not inherently require Creator or the original authoring environment. Applicable execution environment capabilities and integration prerequisites shall be documented. Creator, conversion tools, build tools and hosts may utilize applicable approved platform facilities without introducing prohibited dependencies into the portable engine.
 
-The governing standards permit standard ECMAScript and JSON operations and require native ECMAScript modules for engine source. Browser DOM and storage, filesystem and Node.js-specific APIs, network, graphics and multimedia, operating-system and platform-specific cryptography APIs remain outside the portable engine. The approved Node.js development and verification runtime is not an inherent gameplay dependency. A host may select Node.js without imposing that dependency on the engine or other hosts. The compiled single-file artifact remains subject to the functional compilation requirements.
+The governing standards permit standard ECMAScript and JSON operations and require native ECMAScript modules for engine source. Browser DOM and storage, filesystem and Node.js-specific APIs, network, graphics and multimedia, operating-system and platform-specific cryptography APIs remain outside the portable engine. The approved Node.js development and verification runtime is not an inherent gameplay dependency. A host may select Node.js without imposing that dependency on the engine or other hosts. Precompiled core and extension artifacts remain subject to the functional release preparation and distribution requirements.
 
 Universal compatibility with every JavaScript environment is not guaranteed. Specific supported environments and versions, Creator execution environment and platform-service integration mechanisms require subsequent applicable decisions. Automatic runtime polyfills are not established as required.
 
@@ -121,7 +121,7 @@ Object-oriented design, encapsulation and component isolation shall be preferred
 
 Engine components shall maintain cohesive responsibilities and controlled dependencies and collaborate through deliberate, documented interfaces appropriate to their responsibilities. Internal implementations should be capable of evolving without unnecessary changes to unrelated components or supported public contracts. Shared authoritative gameplay functionality shall be reused rather than independently duplicated.
 
-Engine components shall support selective composition of functionality required by individual games. Optional first-party extensions shall augment capabilities without imposing unnecessary dependencies on the core or unrelated extensions. Supporting applications and tools shall reuse applicable authoritative Asterweave functionality rather than establish competing implementations. These expectations support high cohesion, low coupling, encapsulation, composability, reusability and maintainability.
+Engine components shall support modular composition and controlled participation of applicable functionality, including selective inclusion of optional first-party extensions in prepared gameplay foundations. Optional first-party extensions shall augment capabilities without imposing unnecessary dependencies on the core or unrelated extensions. Supporting applications and tools shall reuse applicable authoritative Asterweave functionality rather than establish competing implementations. These expectations support high cohesion, low coupling, encapsulation, composability, reusability and maintainability.
 
 Asterweave shall conform to its applicable engineering and maintainability standards, including [Code Quality and Maintainability](../development/coding/CODE_QUALITY.md) and existing simplicity and avoidance of speculative capabilities guidance (KISS and YAGNI). The object-oriented preference does not mandate that every function belong to a class. Mandatory inheritance hierarchies, dependency injection frameworks, use of every design pattern and arbitrary numerical code complexity limits are not required; an entity-component-system architecture is not established. Specific class structures, composition mechanisms and pattern selections require applicable subsequent design decisions.
 
@@ -131,7 +131,7 @@ Approval: [DOC-00098 Decision 2.6](https://github.com/ja-sanborn/asterweave/issu
 
 ## Performance and Resource Efficiency
 
-The engine shall provide responsive gameplay appropriate to supported workloads and execution environments. Implementations shall avoid unnecessary computation, memory allocation and resource retention. Resource consumption shall remain proportionate to applicable game complexity and active instances. Components shall release resources when applicable lifecycle responsibilities conclude. Compiled artifacts shall minimize unnecessary functionality and dependencies through the approved selective compilation and minification capabilities.
+The engine shall provide responsive gameplay appropriate to supported workloads and execution environments. Implementations shall avoid unnecessary computation, memory allocation and resource retention. Resource consumption shall remain proportionate to applicable game complexity and active instances. Components shall release resources when applicable lifecycle responsibilities conclude. Engine release artifacts shall utilize minification. Prepared gameplay foundations shall exclude unrelated, unselected optional extensions while preserving the complete core and necessary dependencies.
 
 Optimizations shall preserve gameplay semantics, state integrity, security, portability and maintainability. Material performance optimizations shall be justified by appropriate analysis or measurement. Specific performance targets and resource budgets shall be established through applicable approved requirements when representative workloads and environments are sufficiently defined. Asterweave shall conform to its established performance and resource-management engineering standards, including [Code Quality and Maintainability](../development/coding/CODE_QUALITY.md) and applicable defensive coding standards.
 
@@ -139,13 +139,13 @@ Future evaluation should consider efficient definition loading and initializatio
 
 No numerical file-size, processing-time or world-size limit is established. Memory budgets require subsequent requirements; caching and indexing strategies require design. Object pooling is not required, parallel gameplay processing is not established, and benchmarking frameworks require subsequent evaluation. Avoid arbitrary limits on authored elements solely to simplify resource management.
 
-**Verification expectations:** Evaluate representative workloads against applicable approved responsiveness targets, resource release during lifecycle operations, exclusion of unnecessary compiled functionality, intended optimization benefits without regressions, and appropriate evidence for performance and resource claims.
+**Verification expectations:** Evaluate representative workloads against applicable approved responsiveness targets, resource release during lifecycle operations, exclusion of unrelated unselected optional extension artifacts, intended optimization benefits without regressions, and appropriate evidence for performance and resource claims.
 
 Approval: [DOC-00098 Decision 2.7](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491495738).
 
 ## Usability and Accessibility
 
-Asterweave shall support approachable game authoring for individuals without traditional programming experience. The declarative authoring language shall emphasize clarity, readability and consistency; Creator shall provide understandable and consistent workflows for supported authoring capabilities. Authoring, validation and compilation diagnostics shall provide actionable information appropriate to their intended audiences.
+Asterweave shall support approachable game authoring for individuals without traditional programming experience. The declarative authoring language shall emphasize clarity, readability and consistency; Creator shall provide understandable and consistent workflows for supported authoring capabilities. Authoring, validation and game preparation diagnostics shall provide actionable information appropriate to their intended audiences.
 
 Public engine interfaces and technical contracts shall be documented sufficiently to support independent integration. Applicable integration documentation shall communicate usage requirements, expected behavior and failure conditions.
 
@@ -156,7 +156,7 @@ Engine capabilities shall not inherently require a particular sensory modality o
 | Core engine | Presentation-independent gameplay capabilities and information. |
 | Authoring language | Readable and approachable authoring. |
 | Converter | Understandable conversion diagnostics. |
-| Build tool | Understandable compilation workflows and diagnostics. |
+| Build tool | Understandable game preparation workflows and diagnostics. |
 | Creator | Usable and accessible authoring experience. |
 | First-party player interfaces | Usable and accessible player experience. |
 | Independent hosts | Their own interface and accessibility implementations. |
@@ -164,7 +164,7 @@ Engine capabilities shall not inherently require a particular sensory modality o
 
 Specific accessibility compliance levels are reserved for subsequent interface requirements; screen-reader support, keyboard navigation and visual customization for subsequent interface design. Localization and multilingual interfaces are deferred. Mandatory accessibility certification is not established. The engine does not implement platform-specific presentation or accessibility services such as text-to-speech or screen-reader integration.
 
-**Verification expectations:** Demonstrate supported authoring without engine implementation code, meaningful authoring and compilation diagnostics, sufficient integration documentation for independent development, equivalent gameplay through different supported interaction methods, and conformance of Creator and first-party interfaces to applicable approved usability and accessibility criteria.
+**Verification expectations:** Demonstrate supported authoring without engine implementation code, meaningful authoring and game preparation diagnostics, sufficient integration documentation for independent development, equivalent gameplay through different supported interaction methods, and conformance of Creator and first-party interfaces to applicable approved usability and accessibility criteria.
 
 Approval: [DOC-00098 Decision 2.8](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491517401).
 
@@ -183,7 +183,7 @@ Applicable gameplay outcomes, state changes and failure conditions shall be obse
 | Persistence | Serialization and restoration. |
 | Authoring language | Supported semantics and conversion. |
 | Creator | Applicable authoring and development workflows. |
-| Build tool | Selective compilation and artifact correctness. |
+| Build tool | Artifact selection, dependency satisfaction, definition compatibility and artifact correctness. |
 | Distribution | Gameplay equivalence, portability and offline operation. |
 | Host integration | Public contract conformance. |
 
@@ -195,6 +195,9 @@ Approval: [DOC-00098 Decision 2.9](https://github.com/ja-sanborn/asterweave/issu
 
 ## Related Documentation
 
+- [DOC-00106 Decision 1.2.1 — Approved amendments](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969)
+- [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md)
+- [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md)
 - [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)

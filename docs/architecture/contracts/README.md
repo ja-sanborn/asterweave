@@ -38,6 +38,8 @@ The authority of a technical contract is determined by its approved scope and su
 | [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) | Foundational public integration, structured communication, lifecycle access and verification obligations. |
 | [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) | Foundational host coordination, services, security, session and persistence obligations. |
 | [Presentation Contract](PRESENTATION_CONTRACT.md) | Foundational presentation and host converter obligations. |
+| [Build Tool Contract](BUILD_TOOL_CONTRACT.md) | Foundational invocation, selection, preparation, validation, diagnostic and outcome obligations. |
+| [Distribution Contract](DISTRIBUTION_CONTRACT.md) | Foundational artifact, distribution completeness, recovery and execution obligations. |
 
 
 Additional contracts will be introduced through subsequent approved architectural and documentation work.
