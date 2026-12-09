@@ -11,6 +11,7 @@ This contract establishes approved foundational state obligations for the engine
 - [Consistency and Failure Integrity](#consistency-and-failure-integrity)
 - [Instance Lifecycle and Isolation](#instance-lifecycle-and-isolation)
 - [Randomness, Time and Reproducibility](#randomness-time-and-reproducibility)
+- [Debugger Suspension Integrity](#debugger-suspension-integrity)
 - [Verification Expectations](#verification-expectations)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
@@ -274,6 +275,16 @@ Reproducible verification of applicable gameplay behavior shall be possible unde
 
 Approval: [DOC-00102 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501218733).
 
+## Debugger Suspension Integrity
+
+State inspection and debugger observation shall not independently modify authoritative gameplay state or advance gameplay-affecting randomness or time.
+
+Breakpoint suspension and continuation shall preserve applicable authoritative state invariants, operation integrity, ordering, reentrancy and failure containment requirements.
+
+Supported suspension and continuation shall retain coherent authoritative state and established outcome semantics; interdependent incomplete changes shall not be exposed as established authoritative outcomes. Prevent incompatible and unsafe reentrant operations. Preserve instance isolation and applicable authoritative randomness and time conditions; inspection and debugger activity shall not introduce unintended gameplay effects. Applicable time-dependent behavior shall define suspension and continuation consistent with authoritative time semantics; no universal clock-freezing mechanism is prescribed. Stop or release through supported lifecycle behavior without compromising independent instances. See [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
+
+Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
+
 ## Verification Expectations
 
 Future authorized implementation verification addresses the following objectives; no test implementation or execution evidence is established.
@@ -284,6 +295,8 @@ Future authorized implementation verification addresses the following objectives
 - Decision 1.5: Demonstrate equivalent gameplay outcomes under controlled equivalent conditions; isolation of gameplay-affecting randomness and time between instances; independence from unintended host timing and presentation influences; nonmutating inspection and saved-game production; consistency of random and time-dependent consequences; correct restoration of applicable continuation conditions; and preservation of applicable semantics across first-party extensions and compiled engine distributions. No mandatory test-only APIs or specific randomness and time testing mechanisms.
 
 ## Related Documentation
+
+- [Creator Contract](CREATOR_CONTRACT.md)
 
 - [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](../STATE_ARCHITECTURE.md)

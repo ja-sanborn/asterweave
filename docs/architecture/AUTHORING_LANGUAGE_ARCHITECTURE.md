@@ -65,6 +65,8 @@ Direct JSON authoring ------------------------------------+--> Canonical data
 
 The diagram illustrates convergent workflows, not prescribed interfaces. Direct JSON bypasses language conversion. Independent conversion can serialize JSON, while integrated loading can pass canonical data without an intermediate file.
 
+Initial Creator authoring uses the declarative language only. Its approved future graphical Game Designer creates and modifies the same authoritative editable script through controlled source transformations. Graphical object, property and relationship edits preserve unaffected authored information, including applicable comments and abstractions, and use the authoritative converter. This is sequential editing of one source, not general JSON-to-language conversion or simultaneous synchronized editing. Canonical JSON remains authoritative for gameplay. See [Creator Architecture](CREATOR_ARCHITECTURE.md#language-and-graphical-authoring) and [Creator Contract](contracts/CREATOR_CONTRACT.md#language-and-graphical-authoring). [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639); [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982).
+
 ## Integrated Game Loading
 
 A compatible integration can supply a language-based game definition through unified loading. The loading capability invokes the same converter during normalization without requiring prior manual conversion. Only applicable representation recovery capabilities are required; the portable gameplay engine accepts canonical data and does not execute the authoring script. Successful conversion alone establishes neither trust nor gameplay readiness. The [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md#unified-game-definition-loading) and [Game Definition Loading Contract](contracts/GAME_DEFINITION_LOADING_CONTRACT.md#unified-loading-and-normalization) retain their authority.
@@ -75,9 +77,12 @@ Conversion does not depend on Creator, consuming applications or build tooling. 
 
 ## Architectural Boundaries and Deferrals
 
-Concrete grammar, keywords, construct inventories, parser architecture, conversion algorithms, intermediate representations, validation ordering, diagnostic schemas, version identifiers, file formats and extensions, invocation and interface signatures, runtime and packaging decisions remain subsequent design responsibilities. No mandatory reverse conversion, synchronized editing, lossless switching, arbitrary scripting, custom author-defined syntax, templates or imports is established. Creator, integration, build and distribution design remain assigned to their respective stories. Future verification expectations are documented in the two contracts; neither these expectations nor architecture approval establishes implemented capabilities.
+Concrete grammar, keywords, construct inventories, parser architecture, conversion algorithms, intermediate representations, validation ordering, diagnostic schemas, version identifiers, file formats and extensions, invocation and interface signatures, runtime and packaging decisions remain subsequent design responsibilities. No mandatory reverse conversion, synchronized editing, lossless switching, arbitrary scripting, custom author-defined syntax, templates or imports is established. Applicable Creator, integration, build and distribution boundaries are established in their respective architecture documents; detailed implementations remain deferred. Future verification expectations are documented in the two contracts; neither these expectations nor architecture approval establishes implemented capabilities.
 
 ## Related Documentation
+
+- [Creator Architecture](CREATOR_ARCHITECTURE.md)
+- [Creator Contract](contracts/CREATOR_CONTRACT.md)
 
 - [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
