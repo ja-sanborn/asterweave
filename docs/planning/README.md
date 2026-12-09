@@ -23,7 +23,9 @@ Distinguish approved development direction from tentative proposals and nonbindi
 
 ## Contents
 
-No substantive planning documents are currently present. The initial development roadmap and related planning documentation will be established through subsequent approved work.
+| Document | Responsibility |
+| --- | --- |
+| [Development Roadmap](DEVELOPMENT_ROADMAP.md) | Approved development areas, capability-level planning dependencies, recommended sequencing, milestones, deferred considerations and development backlog handoff. |
 
 ## Related Documentation
 
