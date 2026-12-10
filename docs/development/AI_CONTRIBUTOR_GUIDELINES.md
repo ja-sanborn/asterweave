@@ -29,9 +29,11 @@ These guidelines do not confer implementation, integration or closure authority.
 
 Select the applicable operating mode according to the task. Research, defect investigation and verification support the applicable mode and remain subject to existing authorization requirements. Transition when the nature of the work changes and the required authorization exists.
 
+<a name="user-story-and-epic-creation"></a>
+
 ### Theme, user story and epic creation
 
-Use lightweight collaborative drafting. Search existing issues for duplication, dependencies and applicable requirements. Clarify only material uncertainties. Focus on the objective, benefit, scope and measurable acceptance criteria; keep detailed technical design and implementation decisions out of requirements drafting. Themes remain organizational groupings and Epics remain objective-focused, with detailed acceptance criteria at story level. Follow the Theme-specific canonical content and relationship conventions in Issue Management. Follow [Issue Management](ISSUE_MANAGEMENT.md) and the applicable templates. Present the complete proposed issue for maintainer approval, then create and independently verify the issue, metadata and relationships when authorized. Avoid formal decision registers unless genuinely necessary.
+Use lightweight collaborative drafting. Search existing issues for duplication, dependencies and applicable requirements. Clarify only material uncertainties. Focus on the objective, benefit and scope, with measurable acceptance criteria for stories; keep detailed technical design and implementation decisions out of requirements drafting. Themes remain organizational groupings and Epics remain objective-focused, without separate acceptance criteria. Follow [Issue Management](ISSUE_MANAGEMENT.md) and the applicable canonical content, relationship conventions and templates. Present the complete proposed issue for maintainer approval, then create and independently verify the issue, metadata and relationships when authorized. Avoid formal decision registers unless genuinely necessary.
 
 ### Collaborative technical design
 

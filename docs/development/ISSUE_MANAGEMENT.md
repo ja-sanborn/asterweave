@@ -151,7 +151,7 @@ The five YAML forms may specify their corresponding native issue type where supp
 
 ### Theme
 
-Use the [Theme form](../../.github/ISSUE_TEMPLATE/theme.yml) for authorized organizational planning. Use a descriptive title. After creation assign the GitHub-derived THEME identifier and native Theme type, and establish authorized direct Epic memberships. Assignment is optional; no classification, priority or disposition label is required. Apply the Theme-specific lifecycle below. Do not include an implementation plan, acceptance criteria, Definition of Done or duplicate epic inventory.
+Use the [Theme form](../../.github/ISSUE_TEMPLATE/theme.yml) for authorized organizational planning. Use a descriptive title. After creation assign the GitHub-derived THEME identifier and native Theme type, and establish authorized direct Epic memberships. Assignment is optional. Do not assign a classification, priority or disposition label to a Theme. Apply the Theme-specific lifecycle below. Do not include an implementation plan, acceptance criteria, Definition of Done or duplicate epic inventory.
 
 | Heading | Required | Content |
 | --- | --- | --- |
@@ -298,7 +298,7 @@ Apply the [Theme completion and closure requirements](#theme-completion-and-clos
 
 ### Shared issue views
 
-Use the shared repository Issues view [Active work](https://github.com/ja-sanborn/asterweave/issues/views/MDQ6VmlldzM0NTQ2) with `is:issue is:open category:started`. It includes In progress and In review across classifications, priorities and workflow exceptions. Include In progress Themes as organizational context, distinct from independently executable development work. Retain existing backlog navigation; views intended to identify accepted executable work must not treat Themes as executable work or as missing accepted dispositions. Do not introduce additional saved views solely for Themes. GitHub's built-in Active tab also includes Todo. Verify the shared view's saved query and results. Report a discrepancy for maintainer resolution before changing configuration. Avoid duplicate status labels and project workflow automation.
+Use the shared repository Issues view [Active work](https://github.com/ja-sanborn/asterweave/issues/views/MDQ6VmlldzM0NTQ2) with `is:issue is:open category:started`. It includes In progress and In review across classifications, priorities and workflow exceptions. Include In progress Themes as organizational context, distinct from independently executable development work. Retain existing backlog navigation; views intended to identify accepted executable work must not treat Themes as executable work or as missing accepted dispositions. Retain the existing view configuration; do not introduce additional saved views, Projects, milestones or labels solely for Themes. GitHub's built-in Active tab also includes Todo. Verify the shared view's saved query and results. Report a discrepancy for maintainer resolution before changing configuration. Avoid duplicate status labels and project workflow automation.
 
 ## Activation and Backlog Management
 
@@ -320,7 +320,7 @@ Reassess after material changes in risk, requirements, impact, dependencies or o
 
 ## Epic Relationships, Dependencies and Sequencing
 
-Use native sub-issues as the authoritative inventory of Epics belonging to a Theme and of work contributing to an Epic's approved objective and scope. Only Epics may be direct children of a Theme; do not directly nest stories, defects, feature requests or other Themes. Standalone Epics, stories and accepted defects are permitted. Obtain approval for material additions, removals or reassignments. Preserve historical relationships and decision evidence. Common parentage implies no dependency.
+Use native sub-issues as the authoritative inventory of Epics belonging to a Theme and of work contributing to an Epic's approved objective and scope. Themes are top-level organizational issues with no parent. Only Epics may be direct children of a Theme; do not directly nest stories, defects, feature requests or other Themes. Standalone Epics, stories and accepted defects are permitted. Obtain approval for material additions, removals or reassignments. Preserve historical relationships and decision evidence. Common parentage implies no dependency.
 
 Use native **Blocked by** and **Blocking** for genuine direct issue prerequisites, including cross-epic or epic prerequisites where supported. Themes have no native dependency relationships; attach actual prerequisites to the applicable development issues. Theme membership implies neither a dependency nor execution authorization. Document meaningful rationale, external conditions and prerequisites the native relationship cannot represent. Avoid parallel inventories, transitive duplication and dependencies based solely on preferred order. Prohibit self-dependencies and cycles. Retain completed links for traceability. Verify successful prerequisite completion or an explicitly approved alternative meeting the dependent requirements. Use `blocked` only for an actual impediment to meaningful progress.
 
