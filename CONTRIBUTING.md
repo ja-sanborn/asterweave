@@ -93,7 +93,7 @@ Use the applicable [GitHub issue form](https://github.com/ja-sanborn/asterweave/
 
 - Use Bug Report for an actual or suspected defect. Describe the observed problem, applicable version or revision, expected and actual behavior, and relevant reproduction information or supporting evidence.
 - Use Feature Request for a proposed capability or improvement. Describe the need, desired outcome and expected benefit. Technical suggestions and alternative solutions are welcome but do not independently establish approved requirements.
-- Use User Story and Epic for authorized development work in accordance with the applicable issue management requirements.
+- Use Theme for authorized organizational planning and User Story and Epic for authorized development work in accordance with the applicable issue management requirements.
 
 Provide sufficient, accurate information to support evaluation. Distinguish observations from assumptions and avoid including credentials, sensitive information or unauthorized private content in submissions or supporting evidence.
 

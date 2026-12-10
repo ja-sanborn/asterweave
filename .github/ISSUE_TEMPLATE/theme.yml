@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: >-
-        Use this form for authorized maintainer planning. Community proposals belong in Feature Request. Give the theme a descriptive title and use native sub-issues to link approved epics.
+        Use this form for authorized maintainer planning. Community proposals belong in Feature Request. Give the theme a descriptive title and use native sub-issues to link approved epics. Do not duplicate their inventory or include a Theme implementation plan, acceptance criteria or Definition of Done.
   - type: textarea
     id: description
     attributes:
@@ -43,6 +43,6 @@ body:
     attributes:
       label: References
       description: >-
-        Link the planning baseline, applicable decisions and related resources.
+        Link the planning baseline, applicable decisions and related resources. If material AI collaboration occurred, append Theme in collaboration with {Agent}/{LLM}/{Version} as the final acknowledgment line of the issue description for each materially contributing AI agent. Otherwise omit the acknowledgment. Follow the AI Contributor Guidelines in docs/development/AI_CONTRIBUTOR_GUIDELINES.md.
     validations:
       required: false
