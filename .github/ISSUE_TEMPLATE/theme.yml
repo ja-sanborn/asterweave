@@ -1,0 +1,48 @@
+name: Theme
+description: Group related epics around a shared planning objective.
+type: Theme
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use this form for authorized maintainer planning. Community proposals belong in Feature Request. Give the theme a descriptive title and use native sub-issues to link approved epics.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: >-
+        Explain the context and planning area.
+    validations:
+      required: true
+  - type: textarea
+    id: objective_and_benefit
+    attributes:
+      label: Objective and Benefit
+      description: >-
+        Describe the shared objective and the benefit of grouping the epics.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: >-
+        Describe the capabilities or work areas the theme groups.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope
+      description: >-
+        Identify significant exclusions that clarify the theme boundaries.
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: >-
+        Link the planning baseline, applicable decisions and related resources.
+    validations:
+      required: false
