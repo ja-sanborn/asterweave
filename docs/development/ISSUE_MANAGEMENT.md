@@ -23,14 +23,15 @@
 19. [Definition of Done](#definition-of-done)
 20. [Story Completion, Cancellation and Reopening](#story-completion-cancellation-and-reopening)
 21. [Epic Completion and Closure](#epic-completion-and-closure)
-22. [Legacy Issue Classification](#legacy-issue-classification)
-23. [Verification and Failure Handling](#verification-and-failure-handling)
-24. [Maintenance and Evolution](#maintenance-and-evolution)
-25. [Contributors](#contributors)
+22. [Theme Completion and Closure](#theme-completion-and-closure)
+23. [Legacy Issue Classification](#legacy-issue-classification)
+24. [Verification and Failure Handling](#verification-and-failure-handling)
+25. [Maintenance and Evolution](#maintenance-and-evolution)
+26. [Contributors](#contributors)
 
 ## Purpose and Scope
 
-GitHub Issues are Asterweave's authoritative development backlog. This standard governs issue classification, identifiers, labels, sizing, canonical content, creation, lifecycle, workflow and completion for maintainers and human and AI contributors. It covers community submissions, accepted development work and permanent historical classification.
+GitHub Issues are Asterweave's authoritative development backlog. This standard governs issue classification, identifiers, labels, sizing, canonical content, creation, lifecycle, workflow and completion for maintainers and human and AI contributors. It covers organizational Themes, community submissions, accepted development work and permanent historical classification.
 
 ## Authority and Governing Principles
 
@@ -52,7 +53,7 @@ GitHub Issues are Asterweave's authoritative development backlog. This standard 
 
 Apply explicitly approved supersession. Distinguish approved requirements, implemented behavior and verified results. Raise conflicting or ambiguous authority for maintainer resolution. A timestamp or individual issue cannot silently override an applicable standard.
 
-Human and AI contributors may inspect, research, discuss and propose work without separate approval. Maintainers retain approval authority. Obtain explicit maintainer authorization for development issue creation, community disposition, defect investigation, promotion or material reclassification, activation, material changes to priorities, scope, criteria or relationships, significant requirements or architectural decisions, repository or configuration implementation, PR creation, merge, cancellation, reopening and closure.
+Human and AI contributors may inspect, research, discuss and propose work without separate approval. Maintainers retain approval authority. Obtain explicit maintainer authorization for Theme and development issue creation, community disposition, defect investigation, promotion or material reclassification, activation, material changes to priorities, scope, criteria or relationships, significant requirements or architectural decisions, repository or configuration implementation, PR creation, merge, cancellation, reopening and closure.
 
 A maintainer may authorize a defined batch, including agreed metadata and relationships. Routine execution, approved decision recording, reporting, verification and checking criteria actually verified under that authorization require no repeated approval. Surface material discoveries, risks or conflicts before exceeding scope. Acceptance, assignment, priority, disposition, status and form selection confer no implementation authority. Activation may begin design. Design approval, implementation authorization, PR creation authorization, revision-specific contribution approval, merge authorization and closure authorization are distinct decisions. Follow the applicable contribution approval, disposition and integration requirements established in the [Git and Pull Request Workflow](GIT_WORKFLOW.md).
 
@@ -64,34 +65,36 @@ Native GitHub issue types are authoritative for primary classification.
 
 | Native type | Purpose |
 | --- | --- |
+| Theme | Organizational grouping of related epics around a shared development objective |
 | Epic | Major development objective that groups related, independently verifiable child deliverables |
 | User Story | Cohesive, independently verifiable development deliverable with identifiable benefit, including technical enablers |
 | Bug Report | Actual or suspected defect. It retains this type if confirmed and accepted for development. |
 | Feature Request | Proposed capability or improvement awaiting evaluation. Acceptance may promote the original issue to a User Story or Epic. |
 
-The development hierarchy consists of epics and stories. Development area, work characteristic, priority, disposition, workflow exceptions and historical provenance are independent attributes. Do not duplicate native classifications or ordinary lifecycle statuses with labels. Use native issue state, closure reasons, statuses and authorized relationships for their respective purposes. Native sub-issue relationships are the authoritative epic child inventory. Prefer native dependency relationships for issue prerequisites where available, with explanatory or external context in the body. Avoid independent duplicate dependency or child inventories.
+The development hierarchy supports Themes, Epics and child User Stories or accepted defects. Themes are organizational planning containers, not independently executable development work. Development area, work characteristic, priority, disposition, workflow exceptions and historical provenance are independent attributes. Do not duplicate native classifications or ordinary lifecycle statuses with labels. Use native issue state, closure reasons, statuses and authorized relationships for their respective purposes. Native sub-issue relationships are the authoritative Theme and Epic child inventories. Prefer native dependency relationships for issue prerequisites where available, with explanatory or external context in the body. Avoid independent duplicate dependency or child inventories.
 
 ## Identifier and Title Conventions
 
 Use `[PREFIX-#####] Title` for assigned identifiers. A prefix contains three to five uppercase English letters A–Z. The five-digit decimal suffix is the GitHub issue number padded with leading zeroes. If an issue number exceeds 99999, stop and obtain approval for a revised convention. Never truncate, roll over, reserve numbers or maintain separate counters. Gaps are expected.
 
-Create the issue first if GitHub has yet to assign its number. Then assign the approved identifier. Use one space after the closing bracket and a concise, descriptive, nonblank English title. Use sentence case for new titles while preserving proper nouns and acronyms. Prefer actionable verbs for stories, a clear objective for epics and the defect or correction for accepted bugs. Avoid unnecessary ending punctuation and embedded status, priority, assignee or milestone information.
+Create the issue first if GitHub has yet to assign its number. Then assign the approved identifier. Use one space after the closing bracket and a concise, descriptive, nonblank English title. Use sentence case for new titles while preserving proper nouns and acronyms. Prefer actionable verbs for stories, a clear objective for epics, a descriptive development area for Themes and the defect or correction for accepted bugs. Avoid unnecessary ending punctuation and embedded status, priority, assignee or milestone information.
 
 Changes in status, priority, schedule, parent or reopening do not change an identifier. An authorized reclassification may change the prefix while preserving the GitHub number, suffix, URL, attribution and history. Reconcile active references and preserve historical comments. Each surviving issue keeps its own number through splits or combinations. Never reuse a historical identifier for another issue.
 
-Initial Bug Reports and Feature Requests use descriptive titles without custom identifiers. This applies to suspected defects reported by maintainers as well. Assign custom identifiers only to maintainer-authorized development work and eligible retired historical issues.
+Initial Bug Reports and Feature Requests use descriptive titles without custom identifiers. This applies to suspected defects reported by maintainers as well. Assign custom identifiers only to maintainer-authorized Themes, development work and eligible retired historical issues.
 
 ## Prefix Dictionary
 
 | Prefix | Principal deliverable or designation | Native type | Required corresponding label |
 | --- | --- | --- | --- |
+| THEME | Organizational grouping of related epics | Theme | None |
 | EPIC | Major development objective | Epic | None |
 | ARCH | Product architecture, technical foundations, development standards, project governance or supporting development infrastructure | User Story | `architecture` |
 | DOC | Product requirements, design, architecture decisions recorded as documentation, contracts or other authoritative documentation | User Story | `documentation` |
 | BUG | Confirmed defect accepted for development | Bug Report | None |
 | OLD | Retired pre-greenfield historical issue | None | `legacy` exclusively |
 
-Select the prefix according to the principal deliverable. For example, supporting documentation does not by itself make an architecture story a DOC story. Prefer a three-letter prefix when clear. Introduce a prefix only for a demonstrated need with an explicit maintainer decision that defines boundaries, native type mapping, and a corresponding label for any new development category. Labels may exist independently of prefixes. Retire obsolete prefixes without reusing identifiers.
+Select the prefix according to the principal deliverable or organizational designation. For example, supporting documentation does not by itself make an architecture story a DOC story. Prefer a three-letter prefix when clear. Introduce a prefix only for a demonstrated need with an explicit maintainer decision that defines boundaries, native type mapping, and a corresponding label for any new development category. Labels may exist independently of prefixes. Retire obsolete prefixes without reusing identifiers.
 
 ## Label Catalog and Assignment Rules
 
@@ -116,15 +119,17 @@ Select the prefix according to the principal deliverable. For example, supportin
 | blocked | `#D93F0B` | An unresolved impediment prevents meaningful progress. |
 | needs information | `#0052CC` | Additional information is required from a reporter or contributor. |
 
-- **Development and work characteristics** must follow the mandatory mappings in the prefix dictionary. Apply additional approved labels when the scope makes them materially relevant. Multiple labels may apply. Routine comments, testing, secure practices and investigation do not on their own qualify. Architecture and documentation each cover both the matching development category and relevant work under other categories. Do not inherit labels from a parent or dependency.
+- **Development and work characteristics** must follow the mandatory mappings in the prefix dictionary. Apply additional approved labels when the scope makes them materially relevant. Multiple labels may apply. Routine comments, testing, secure practices and investigation do not on their own qualify. Architecture and documentation each cover both the matching development category and relevant work under other categories. Do not inherit labels from a parent or dependency. Themes do not inherit development characteristic labels from constituent epics.
 - **Historical provenance** must use the exclusive `legacy` label on OLD issues.
-- **Priority** must be exactly one approved priority for an accepted story or confirmed and accepted defect. Use P2: normal unless the maintainer approves another priority. Epics may have zero or one priority. Do not prioritize unevaluated or unaccepted community submissions or retired issues. Priority changes require maintainer authorization. Priority expresses relative importance or urgency and does not replace severity, development order or dependencies.
-- **Disposition** must be mutually exclusive. Use `disposition: accepted` for approved development and retain it on completion. Replace it with `disposition: canceled` when approved development is canceled, preserving the identifier and decision history. Provide a canonical issue reference for duplicates and explain rejection or deferral. An unevaluated submission may have no disposition. A provisional acceptance for defect investigation remains distinct from a confirmed defect accepted for development.
+- **Priority** must be exactly one approved priority for an accepted story or confirmed and accepted defect. Use P2: normal unless the maintainer approves another priority. Epics may have zero or one priority. Themes have no priority label. Do not prioritize unevaluated or unaccepted community submissions or retired issues. Priority changes require maintainer authorization. Priority expresses relative importance or urgency and does not replace severity, development order or dependencies.
+- **Disposition** must be mutually exclusive where applicable. Themes are exempt from disposition labels; their native state, status and closure reason track organizational lifecycle. Use `disposition: accepted` for approved development and retain it on completion. Replace it with `disposition: canceled` when approved development is canceled, preserving the identifier and decision history. Provide a canonical issue reference for duplicates and explain rejection or deferral. An unevaluated submission may have no disposition. A provisional acceptance for defect investigation remains distinct from a confirmed defect accepted for development.
 - **Workflow exceptions** may coexist where independently applicable. Remove each when resolved. Apply `blocked` to an actual impediment to meaningful progress. An unfinished prerequisite alone does not justify it.
 
 Match the catalog's names, descriptions and colors in GitHub. Color aids recognition. Assign labels according to their approved meanings. Inspect usage across issues and pull requests before removing or replacing any label. Resolve assigned, conflicting or ambiguous labels before destructive changes.
 
 ## Epic and User Story Sizing
+
+A Theme groups related epics around a meaningful shared development objective and broad capability boundaries. It does not duplicate epic scope, requirements, implementation plans, acceptance criteria or the Definition of Done. Use native sub-issues rather than a duplicate inventory.
 
 An epic must describe a coherent major objective, meaningful benefit and defined scope. Its required child outcomes determine completion under that scope. Epics do not have separate acceptance criteria or a Definition of Done. Avoid indefinite containers for whole development areas. Closing or canceling a child issue does not by itself establish that the epic's required outcome has been met.
 
@@ -138,11 +143,23 @@ Apply the applicable working branch, development association and pull request sc
 
 ## Canonical Issue Content and Templates
 
-For material AI collaboration, append `Story in collaboration with {Agent}/{LLM}/{Version}` or `Epic in collaboration with {Agent}/{LLM}/{Version}`, as applicable, at the end of the issue description. Identify all materially contributing AI agents. Follow the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) for classification, identification and applicable communication conventions while preserving canonical issue content and native metadata.
+For material AI collaboration, append `Story in collaboration with {Agent}/{LLM}/{Version}`, `Epic in collaboration with {Agent}/{LLM}/{Version}` or `Theme in collaboration with {Agent}/{LLM}/{Version}`, as applicable, at the end of the issue description. Identify all materially contributing AI agents. Follow the [AI Contributor Guidelines](AI_CONTRIBUTOR_GUIDELINES.md) for classification, identification and applicable communication conventions while preserving canonical issue content and native metadata.
 
 Use the required descriptive title field in each form. The tables define canonical Markdown body headings and their relative order for both forms and programmatic creation. Required sections must contain meaningful content. Include applicable optional sections and omit irrelevant ones. Material supplemental sections are permitted if they preserve canonical requirements and approved scope.
 
-The four YAML forms may specify their corresponding native issue type where supported. An authorized creator must assign and verify the type if it cannot be set by the form. The forms must not prepopulate titles or assign labels, assignees, priorities, dispositions, milestones, projects or activation. The [chooser configuration](../../.github/ISSUE_TEMPLATE/config.yml) disables the ordinary blank option. GitHub may still expose it to maintainers or allow other creation paths. Add contact links only for approved, existing destinations.
+The five YAML forms may specify their corresponding native issue type where supported. An authorized creator must assign and verify the type if it cannot be set by the form. The forms must not prepopulate titles or assign labels, assignees, priorities, dispositions, milestones, projects or activation. The [chooser configuration](../../.github/ISSUE_TEMPLATE/config.yml) disables the ordinary blank option. GitHub may still expose it to maintainers or allow other creation paths. Add contact links only for approved, existing destinations.
+
+### Theme
+
+Use the [Theme form](../../.github/ISSUE_TEMPLATE/theme.yml) for authorized organizational planning. Use a descriptive title. After creation assign the GitHub-derived THEME identifier and native Theme type, and establish authorized direct Epic memberships. Assignment is optional; no classification, priority or disposition label is required. Apply the Theme-specific lifecycle below. Do not include an implementation plan, acceptance criteria, Definition of Done or duplicate epic inventory.
+
+| Heading | Required | Content |
+| --- | --- | --- |
+| Description | Yes | Context and major development area |
+| Objective and Benefit | Yes | Shared purpose and collective outcome |
+| Scope | Yes | Broad capability boundaries |
+| Out of Scope | No | Significant exclusions |
+| References | No | Applicable planning and authoritative records |
 
 ### Epic
 
@@ -211,17 +228,17 @@ Both community forms should encourage duplicate searching without a mandatory de
 
 ## Human and Programmatic Issue Creation
 
-1. Establish the benefit, scope and requirements. Inspect relevant open and closed issues for duplicates or overlaps, applicable parent epics and prerequisites.
-2. Propose the canonical body, classification, prefix where applicable, labels and relationships. Obtain explicit maintainer authorization for development issue creation and associated metadata. A defined batch may be approved together.
-3. Create through the applicable form or an equivalent programmatic body. Use clear English Markdown for authoritative development issues. Preserve canonical headings and substantive content. Incidental GitHub-generated formatting may differ. Required sections must be complete and free of unresolved placeholders.
-4. Assign the custom identifier after GitHub assigns the number, when applicable. Complete the approved native type, labels, priority, disposition and authorized relationships.
+1. Establish the benefit, scope and requirements. Inspect relevant open and closed issues for duplicates or overlaps, applicable Theme or Epic parent relationships and prerequisites.
+2. Propose the canonical body, classification, prefix where applicable, labels and relationships. Obtain explicit maintainer authorization for Theme or development issue creation and associated metadata. A defined batch may be approved together.
+3. Create through the applicable form or an equivalent programmatic body. Use clear English Markdown for authoritative Themes and development issues. Preserve canonical headings and substantive content. Incidental GitHub-generated formatting may differ. Required sections must be complete and free of unresolved placeholders.
+4. Assign the custom identifier after GitHub assigns the number, when applicable. Complete the approved native type, applicable labels, priority and disposition where required, and authorized relationships.
 5. Independently retrieve, verify and report the result. Report actual identifiers, links and limitations.
 
 Issue form validation checks presence. The creator must still ensure the submission is substantive. Community submissions remain descriptive and unprioritized pending evaluation, with applicable native types. Creation does not authorize activation or implementation.
 
 ## Issue Intake and Triage
 
-Use the approved type and creation path. Approved major objectives enter as Epics and cohesive development deliverables as User Stories. Actual or suspected defects enter as Bug Reports and proposed capabilities or improvements as Feature Requests, regardless of reporter. Maintainer-directed approved work needs no redundant community triage.
+Use the approved type and creation path. Authorized organizational groupings enter as Themes. Approved major objectives enter as Epics and cohesive development deliverables as User Stories. Actual or suspected defects enter as Bug Reports and proposed capabilities or improvements as Feature Requests, regardless of reporter. Maintainer-directed approved work needs no redundant community triage.
 
 For unevaluated submissions, consider classification, information sufficiency, duplicates among open and closed issues, project alignment, benefit and impact, feasibility, material constraints and dependencies, sensitive information and proposed disposition. A maintainer or authorized contributor may triage. The maintainer approves final disposition. Record material findings and rationale, preserve attribution and link the canonical issue for duplicates. A submission may remain without a disposition until evaluated. Assign priority only to eligible work and obtain separate activation authorization.
 
@@ -260,19 +277,34 @@ Native status records workflow stage, issue state records whether an issue is op
 | Done | Closed after verified successful completion and explicit authorization. |
 | Not planned | Closed without successful development completion. |
 
-New issues enter Backlog. Authorized activation or resumption moves an issue to In progress. Authorized suspension returns it to Backlog. Successful authorized closure moves In progress to Done and retains accepted disposition. Apply the approved closure reason and status for authorized non-completion closure. Authorized reopening returns a closed issue to Open / Backlog. Issues may skip stages where appropriate. Independently verify automatically applied status and closure metadata. Follow [closure and reopening rules](#story-completion-cancellation-and-reopening).
+Except for the Theme-specific lifecycle below, new issues enter Backlog. Authorized activation or resumption moves an issue to In progress. Authorized suspension returns it to Backlog. Successful authorized closure moves In progress to Done and retains accepted disposition. Apply the approved closure reason and status for authorized non-completion closure. Authorized reopening returns a closed issue to Open / Backlog. Issues may skip stages where appropriate. Independently verify automatically applied status and closure metadata. Follow [closure and reopening rules](#story-completion-cancellation-and-reopening).
 
 The `blocked`, `decision required` and `needs information` labels are independent exceptions. Routine interruptions, blockers or pending decisions do not move active issues to Backlog. Active epics remain In progress during child delivery and intervals between stories, subject to explicit suspension or closure.
 
 GitHub also exposes Todo for queued work, In review for active review and Duplicate as a native closure outcome. GitHub can change an issue's native status automatically, including through assignment or pull request linking. A native status or automatic transition conveys no maintainer authorization. Apply the approved [closure and reopening rules](#story-completion-cancellation-and-reopening) and report any mismatch with native behavior.
 
-Use the shared repository Issues view [Active work](https://github.com/ja-sanborn/asterweave/issues/views/MDQ6VmlldzM0NTQ2) with `is:issue is:open category:started`. It includes In progress and In review across classifications, priorities and workflow exceptions. GitHub's built-in Active tab also includes Todo. Verify the shared view's saved query and results. Report a discrepancy for maintainer resolution before changing configuration. Avoid duplicate status labels and project workflow automation.
+### Theme lifecycle
+
+Theme status represents aggregate organizational progress, not independent execution authority.
+
+| Native status | Theme meaning |
+| --- | --- |
+| Backlog | Open, approved planning area whose constituent development has not begun, or explicitly authorized suspension. |
+| In progress | Open, constituent development has begun and collective objectives remain incomplete, including ordinary intervals between epics. |
+| Done | Closed as Completed after verified collective achievement and explicit maintainer closure authorization. |
+| Not planned | Closed without successful completion after explicit maintainer authorization. |
+
+Apply the [Theme completion and closure requirements](#theme-completion-and-closure). Do not automatically cascade lifecycle changes to constituent epics.
+
+### Shared issue views
+
+Use the shared repository Issues view [Active work](https://github.com/ja-sanborn/asterweave/issues/views/MDQ6VmlldzM0NTQ2) with `is:issue is:open category:started`. It includes In progress and In review across classifications, priorities and workflow exceptions. Include In progress Themes as organizational context, distinct from independently executable development work. Retain existing backlog navigation; views intended to identify accepted executable work must not treat Themes as executable work or as missing accepted dispositions. Do not introduce additional saved views solely for Themes. GitHub's built-in Active tab also includes Todo. Verify the shared view's saved query and results. Report a discrepancy for maintainer resolution before changing configuration. Avoid duplicate status labels and project workflow automation.
 
 ## Activation and Backlog Management
 
-Accepted Epics, User Stories and confirmed and accepted Bug Reports constitute accepted development work. Investigation-only Bug Reports and unevaluated or deferred submissions remain outside that development backlog. Keep GitHub Issues as the authoritative backlog.
+Accepted Epics, User Stories and confirmed and accepted Bug Reports constitute accepted development work. Themes provide organizational context and are not independently executable accepted development work. Investigation-only Bug Reports and unevaluated or deferred submissions remain outside that development backlog. Keep GitHub Issues as the authoritative backlog.
 
-Before development activation, verify open and accepted state, classification, identifier and metadata, sufficient objective and scope, applicable criteria, satisfied prerequisites, approved sequence, relevant predecessor decisions and handoffs, material blockers or conflicts and the applicable open, appropriately active parent. For investigation activation, verify investigation authorization and relevant prerequisites without treating it as corrective development acceptance. Obtain explicit activation authorization, set In progress, and activate the parent if required and authorized. Independently verify the issue and applicable parent in the shared Active work view before beginning authorized work. Record material exceptions, decisions or order changes. Routine activation may be evidenced by native metadata.
+Before development activation, verify open and accepted state, classification, identifier and metadata, sufficient objective and scope, applicable criteria, satisfied prerequisites, approved sequence, relevant predecessor decisions and handoffs, material blockers or conflicts and the applicable open, appropriately active Epic parent. For an Epic with a Theme parent, verify the approved membership and open Theme; the aggregate Theme status is not an independent activation prerequisite. For investigation activation, verify investigation authorization and relevant prerequisites without treating it as corrective development acceptance. Obtain explicit activation authorization, set In progress, and activate the Epic parent if required and authorized. Within authorized constituent Epic activation, reconcile the applicable Theme to In progress as an ancillary tracking operation, without a separate Theme activation gate or activation of sibling epics. Independently verify the issue, applicable Epic parent and applicable Theme tracking status and membership in the shared Active work view before beginning authorized work. Record material exceptions, decisions or order changes. Routine activation may be evidenced by native metadata.
 
 Prefer focused sequential work, especially during foundation development. Authorized independent parallel work, urgent defect interruptions and investigations alongside development are permitted. Evaluate alternatives when active work is blocked. Assignment is optional and identifies coordination or performance responsibility. No fixed work-in-progress limit, sprint target or mandatory assignment applies.
 
@@ -280,7 +312,7 @@ For authorized suspension, return to Backlog and record the reason, completed an
 
 ## Prioritization
 
-Use the approved priority meanings and eligibility in the [label catalog](#label-catalog-and-assignment-rules). P2 is the default for eligible work requiring a priority. Investigation-only defects, unaccepted submissions and retired issues receive no priority. Do not inherit priority from a parent or prerequisite.
+Use the approved priority meanings and eligibility in the [label catalog](#label-catalog-and-assignment-rules). P2 is the default for eligible work requiring a priority. Themes, investigation-only defects, unaccepted submissions and retired issues receive no priority. Do not inherit priority from a parent or prerequisite.
 
 Evaluate impact, urgency, consequences of delay, project alignment, enabled work, security, reliability, integrity and development risk, workarounds and applicable commitments. Use qualitative judgment. Priority describes importance or urgency. Dependencies establish prerequisites, sequence records execution order, severity describes defect impact, status records workflow stage and authorization controls what may proceed. Escalate conflicts and trade-offs to the maintainer. Higher-priority dependent work cannot override prerequisites.
 
@@ -288,15 +320,15 @@ Reassess after material changes in risk, requirements, impact, dependencies or o
 
 ## Epic Relationships, Dependencies and Sequencing
 
-Use native sub-issues as the authoritative inventory of work contributing to an epic's approved objective and scope. Standalone stories and accepted defects are permitted. Obtain approval for material additions, removals or reassignments. Preserve historical relationships and decision evidence. Common parentage implies no dependency.
+Use native sub-issues as the authoritative inventory of Epics belonging to a Theme and of work contributing to an Epic's approved objective and scope. Only Epics may be direct children of a Theme; do not directly nest stories, defects, feature requests or other Themes. Standalone Epics, stories and accepted defects are permitted. Obtain approval for material additions, removals or reassignments. Preserve historical relationships and decision evidence. Common parentage implies no dependency.
 
-Use native **Blocked by** and **Blocking** for genuine direct issue prerequisites, including cross-epic or epic prerequisites where supported. Document meaningful rationale, external conditions and prerequisites the native relationship cannot represent. Avoid parallel inventories, transitive duplication and dependencies based solely on preferred order. Prohibit self-dependencies and cycles. Retain completed links for traceability. Verify successful prerequisite completion or an explicitly approved alternative meeting the dependent requirements. Use `blocked` only for an actual impediment to meaningful progress.
+Use native **Blocked by** and **Blocking** for genuine direct issue prerequisites, including cross-epic or epic prerequisites where supported. Themes have no native dependency relationships; attach actual prerequisites to the applicable development issues. Theme membership implies neither a dependency nor execution authorization. Document meaningful rationale, external conditions and prerequisites the native relationship cannot represent. Avoid parallel inventories, transitive duplication and dependencies based solely on preferred order. Prohibit self-dependencies and cycles. Retain completed links for traceability. Verify successful prerequisite completion or an explicitly approved alternative meeting the dependent requirements. Use `blocked` only for an actual impediment to meaningful progress.
 
 Record significant approved sequence and revisions in applicable issue comments. Keep relative priority, prerequisites and chosen execution order distinct. Obtain approval for material dependency changes. Verify endpoints, direction, completeness, consistency with the approved order and absence of unintended edges or cycles. Reconcile written prerequisites only after separately verifying the corresponding native links. Retain written information for unresolved links and report the limitation.
 
 ## Milestones and Projects
 
-Native issues, epics, relationships, statuses, views, priorities, approved sequencing and acceptance criteria meet current foundation planning needs. Defer new milestones, assignments, Projects, custom planning fields, iterations and planning automation. Preserve existing configuration and Projects availability.
+Native issues, Themes, epics, relationships, statuses, views, priorities, approved sequencing and acceptance criteria meet current foundation planning needs. Defer new milestones, assignments, Projects, custom planning fields, iterations and planning automation. Preserve existing configuration and Projects availability.
 
 Milestones may group work around a release, time-bound commitment or delivery checkpoint across epics. Projects may supplement cross-repository planning, multi-contributor coordination, roadmap visualization or complex views. Reconsider adoption when a demonstrable need arises, assess effects on this standard and obtain explicit approval. GitHub Issues govern the backlog, requirements, decisions and evidence. Milestone or Project progress does not establish acceptance, Definition of Done conformity or epic closure.
 
@@ -340,7 +372,7 @@ Editorial corrections and ordinary choices within approved constraints may proce
 
 ## Definition of Done
 
-Apply all applicable obligations to accepted User Stories and confirmed and accepted Bug Reports. Story acceptance criteria, applicable authoritative standards and this Definition of Done all apply without duplicating them in issue bodies or templates. Epics follow [epic closure requirements](#epic-completion-and-closure). Investigation-only reports and unevaluated submissions follow intake, investigation and disposition rules. Retired OLD issues are exempt.
+Apply all applicable obligations to accepted User Stories and confirmed and accepted Bug Reports. Story acceptance criteria, applicable authoritative standards and this Definition of Done all apply without duplicating them in issue bodies or templates. Epics follow [epic closure requirements](#epic-completion-and-closure). Themes follow [Theme closure requirements](#theme-completion-and-closure), not this Definition of Done. Investigation-only reports and unevaluated submissions follow intake, investigation and disposition rules. Retired OLD issues are exempt.
 
 1. **Authorization and scope.** Work stays within explicit authorization. Material requirements, decisions, amendments and exceptions are approved and recorded.
 2. **Deliverable completion.** Complete every approved deliverable. Obtain approval and reconcile any change to requirements or deferral.
@@ -410,6 +442,18 @@ Independently retrieve native child relationships, verify child outcomes and dis
 Record achieved objectives and scope, verified child outcomes, approved non-completion dispositions, satisfied dependencies, limitations and their impact, and readiness. Reference child evidence. After explicit authorization, close as Completed, retain accepted disposition and independently verify Done.
 
 Apply the story rules for cancellation, suspension and reopening and assess effects on the objective and child work. Evaluate continuation, cancellation or reassignment of children during epic cancellation, active children during suspension, and required child outcomes when scope changes. Reassess prior epic completion when the epic or a child reopens. Obtain applicable authorization before changing related issues.
+
+## Theme Completion and Closure
+
+Themes use these three closure requirements, without separate acceptance criteria or a Definition of Done.
+
+1. All required constituent epics are successfully completed, or explicitly approved alternative dispositions leave no required Theme objective unsatisfied.
+2. Verified collective outcomes achieve the approved Theme objective and scope, with no material outstanding work.
+3. Completion evidence is recorded and the maintainer explicitly authorizes Theme closure.
+
+Independently retrieve native direct Epic membership and verify actual constituent outcomes, approved dispositions and collective objective achievement. Use native direct-child completion indicators for progress tracking; closed-child percentages are not effort estimates or verified objective achievement, including when constituent epics are canceled. Reuse constituent evidence rather than duplicate verification records or maintain weighted estimates or separate progress checklists. After explicit successful closure authorization, close as Completed and independently verify Closed / Completed / Done. Themes remain exempt from disposition labels.
+
+Require explicit authorization for Theme cancellation, suspension and reopening. Record the rationale, affected objectives and membership, active and outstanding constituent work, historical evidence and approved dispositions as applicable. Close canceled Themes as Not planned and independently verify the resulting state, reason and status. Authorized suspension returns a Theme to Backlog after reconciling active constituent work; ordinary intervals between epics are not suspension. Authorized reopening returns it to Open / Backlog or the applicable verified aggregate status under authorized resumption. Reassess prior Theme completion when a constituent Epic reopens; do not automatically reopen the Theme. No Theme transition automatically activates, suspends, cancels, reopens or closes constituent Epics. Obtain applicable separate authorization before changing them.
 
 ## Legacy Issue Classification
 

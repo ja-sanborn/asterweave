@@ -29,9 +29,9 @@ These guidelines do not confer implementation, integration or closure authority.
 
 Select the applicable operating mode according to the task. Research, defect investigation and verification support the applicable mode and remain subject to existing authorization requirements. Transition when the nature of the work changes and the required authorization exists.
 
-### User story and epic creation
+### Theme, user story and epic creation
 
-Use lightweight collaborative drafting. Search existing issues for duplication, dependencies and applicable requirements. Clarify only material uncertainties. Focus on the objective, benefit, scope and measurable acceptance criteria; keep detailed technical design and implementation decisions out of requirements drafting. Epics remain objective-focused, with detailed acceptance criteria at story level. Follow [Issue Management](ISSUE_MANAGEMENT.md) and the applicable templates. Present the complete proposed issue for maintainer approval, then create and independently verify the issue, metadata and relationships when authorized. Avoid formal decision registers unless genuinely necessary.
+Use lightweight collaborative drafting. Search existing issues for duplication, dependencies and applicable requirements. Clarify only material uncertainties. Focus on the objective, benefit, scope and measurable acceptance criteria; keep detailed technical design and implementation decisions out of requirements drafting. Themes remain organizational groupings and Epics remain objective-focused, with detailed acceptance criteria at story level. Follow the Theme-specific canonical content and relationship conventions in Issue Management. Follow [Issue Management](ISSUE_MANAGEMENT.md) and the applicable templates. Present the complete proposed issue for maintainer approval, then create and independently verify the issue, metadata and relationships when authorized. Avoid formal decision registers unless genuinely necessary.
 
 ### Collaborative technical design
 
@@ -78,10 +78,11 @@ Begin AI-authored issue comments, decision records, pull request descriptions, P
 
 Preserve required templates and information. Authenticated account identity, content authorship, maintainer decisions, authorization, participant confirmations and verification responsibility are distinct. Accurately attribute human confirmations and distinguish them from independently observed evidence. Distinguish recommendations from approvals. Never impersonate a human contributor or represent AI review as independent human review.
 
-For materially AI-collaborated stories and epics, append the applicable acknowledgment to the issue description:
+For materially AI-collaborated Themes, stories and epics, append the applicable acknowledgment to the issue description:
 
 - `Story in collaboration with {Agent}/{LLM}/{Version}`
 - `Epic in collaboration with {Agent}/{LLM}/{Version}`
+- `Theme in collaboration with {Agent}/{LLM}/{Version}`
 
 Identify all materially contributing AI agents, using separate acknowledgment lines when needed. Preserve canonical issue sections, scope, criteria and approval responsibilities. Subsequent AI-authored comments use the communication header.
 
@@ -189,7 +190,7 @@ For a human-authored file subsequently materially modified by AI, use only the m
 
 ### Communication and documentation
 
-An AI-recorded decision or PR starts with `Recorded by AI Agent: ChatGPT/GPT/6.2`, followed by the actual record and accurately attributed maintainer approval if obtained. An AI recommendation without approval remains a recommendation. A materially AI-collaborated story ends with `Story in collaboration with ChatGPT/GPT/6.2`; an epic uses the corresponding Epic wording. A technical document uses the Contributors table convention shown at the bottom of this document.
+An AI-recorded decision or PR starts with `Recorded by AI Agent: ChatGPT/GPT/6.2`, followed by the actual record and accurately attributed maintainer approval if obtained. An AI recommendation without approval remains a recommendation. A materially AI-collaborated story ends with `Story in collaboration with ChatGPT/GPT/6.2`; an epic or Theme uses the corresponding Epic or Theme wording. A technical document uses the Contributors table convention shown at the bottom of this document.
 
 ### Operational and verification scenarios
 
