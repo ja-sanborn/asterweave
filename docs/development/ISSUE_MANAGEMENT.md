@@ -91,10 +91,13 @@ Initial Bug Reports and Feature Requests use descriptive titles without custom i
 | EPIC | Major development objective | Epic | None |
 | ARCH | Product architecture, technical foundations, development standards, project governance or supporting development infrastructure | User Story | `architecture` |
 | DOC | Product requirements, design, architecture decisions recorded as documentation, contracts or other authoritative documentation | User Story | `documentation` |
+| PLAN | Defining and organizing development stories for an Epic | User Story | `Planning` |
 | BUG | Confirmed defect accepted for development | Bug Report | None |
 | OLD | Retired pre-greenfield historical issue | None | `legacy` exclusively |
 
 Select the prefix according to the principal deliverable or organizational designation. For example, supporting documentation does not by itself make an architecture story a DOC story. Prefer a three-letter prefix when clear. Introduce a prefix only for a demonstrated need with an explicit maintainer decision that defines boundaries, native type mapping, and a corresponding label for any new development category. Labels may exist independently of prefixes. Retire obsolete prefixes without reusing identifiers.
+
+Use PLAN for new User Stories whose principal deliverable is a set of development stories for an Epic. Apply this convention prospectively. Preserve historical identifiers and classifications. Completing a planning story does not complete its parent Epic or authorize the creation, activation or implementation of downstream stories.
 
 ## Label Catalog and Assignment Rules
 
@@ -102,6 +105,7 @@ Select the prefix according to the principal deliverable or organizational desig
 | --- | --- | --- |
 | architecture | `#5319E7` | Product architecture, technical foundations, governance, and development standards. |
 | documentation | `#0075CA` | Substantive documentation, requirements, contracts, and guidance deliverables. |
+| Planning | `#5319E7` | Planning work to define and organize development stories for an epic. |
 | testing | `#1D76DB` | Dedicated testing, verification, and quality assurance deliverables. |
 | security | `#B60205` | Public security requirements, policies, hardening, and verification. |
 | research | `#7057FF` | Substantive investigation, comparative analysis, or feasibility assessment. |
