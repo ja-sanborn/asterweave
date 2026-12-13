@@ -91,7 +91,8 @@ Initial Bug Reports and Feature Requests use descriptive titles without custom i
 | EPIC | Major development objective | Epic | None |
 | ARCH | Product architecture, technical foundations, development standards, project governance or supporting development infrastructure | User Story | `architecture` |
 | DOC | Product requirements, design, architecture decisions recorded as documentation, contracts or other authoritative documentation | User Story | `documentation` |
-| PLAN | Defining and organizing development stories for an Epic | User Story | `Planning` |
+| PLAN | Defining and organizing development stories for an Epic | User Story | `planning` |
+| DEV | Implementation of application functionality through code | User Story | `development` |
 | BUG | Confirmed defect accepted for development | Bug Report | None |
 | OLD | Retired pre-greenfield historical issue | None | `legacy` exclusively |
 
@@ -99,13 +100,16 @@ Select the prefix according to the principal deliverable or organizational desig
 
 Use PLAN for new User Stories whose principal deliverable is a set of development stories for an Epic. Apply this convention prospectively. Preserve historical identifiers and classifications. Completing a planning story does not complete its parent Epic or authorize the creation, activation or implementation of downstream stories.
 
+Use DEV for new User Stories whose principal deliverable is the implementation of application functionality through code. Include applicable supporting tests, documentation and technical design within the approved story scope and obtain any required separate design or implementation authorization. Apply this convention prospectively and preserve historical identifiers and classifications. Confirmed defects accepted for development continue to use BUG. Select ARCH or DOC when architecture, infrastructure, governance or documentation is the principal deliverable.
+
 ## Label Catalog and Assignment Rules
 
 | Name | Color | Description |
 | --- | --- | --- |
 | architecture | `#5319E7` | Product architecture, technical foundations, governance, and development standards. |
 | documentation | `#0075CA` | Substantive documentation, requirements, contracts, and guidance deliverables. |
-| Planning | `#5319E7` | Planning work to define and organize development stories for an epic. |
+| planning | `#5319E7` | Planning work to define and organize development stories for an epic. |
+| development | `#12BFB8` | Story to develop application functionality. |
 | testing | `#1D76DB` | Dedicated testing, verification, and quality assurance deliverables. |
 | security | `#B60205` | Public security requirements, policies, hardening, and verification. |
 | research | `#7057FF` | Substantive investigation, comparative analysis, or feasibility assessment. |
