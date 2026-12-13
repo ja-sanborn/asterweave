@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: >-
-        Use this form for authorized maintainer work, including technical enablers. Community proposals belong in Feature Request. Selecting a form does not grant acceptance or implementation authority. Give the issue a descriptive, action-oriented title.
+        Use this form for authorized maintainer work, including technical enablers. Community proposals belong in Feature Request. Selecting a form does not grant acceptance or implementation authority. Give the issue a descriptive, action-oriented title. Select the approved prefix and corresponding label according to the principal deliverable: ARCH (architecture), DOC (documentation), PLAN (planning), or DEV (development of application functionality through code). Assign the GitHub-derived identifier and applicable labels after authorized creation. See docs/development/ISSUE_MANAGEMENT.md.
   - type: textarea
     id: user_story
     attributes:
