@@ -137,7 +137,7 @@ Participate constructively in applicable contribution review. Resolve ordinary f
 
 Follow the applicable acceptance criteria, authoritative standards and [Definition of Done](docs/development/ISSUE_MANAGEMENT.md#definition-of-done). Apply the authoritative [Testing Standards](docs/development/TESTING_STANDARDS.md) and [Testing Standards — Test Resources, Execution and Accountability](docs/development/TESTING_STANDARDS_RESOURCES_AND_EXECUTION.md) to applicable verification design, execution, evidence, review and maintenance responsibilities.
 
-Contributors are responsible for completing approved deliverables, performing applicable verification, maintaining affected documentation and instructions, preserving licensing and attribution requirements, and protecting project and repository integrity.
+Contributors are responsible for completing approved deliverables, performing applicable verification, maintaining affected documentation and instructions, preserving licensing and attribution requirements, and protecting project and repository integrity. Follow [Automated Verification](docs/development/infrastructure/AUTOMATED_VERIFICATION.md) for applicable development-branch, prospective-integration and post-integration testing and security analysis. Assess actual revision-specific results, correct authorized failures and obtain fresh evidence; automated success does not replace review or approval.
 
 Record significant progress, approved decisions, material discoveries, verification evidence and limitations in the applicable development issue. Distinguish proposed, approved, implemented and verified work. Do not represent unperformed or unsuccessful verification as successful.
 

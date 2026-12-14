@@ -124,7 +124,8 @@ jobs:
       - name: Assess production coverage applicability
         id: coverage_scope
         run: |
-          if [[ -n "$(git ls-files -- ':(glob)src/**/*.js')" ]]; then
+          production_sources="$(git ls-files -- ':(glob)src/**/*.js')"
+          if [[ -n "$production_sources" ]]; then
             echo 'applicable=true' >> "$GITHUB_OUTPUT"
             echo 'Production JavaScript is present.'
           else

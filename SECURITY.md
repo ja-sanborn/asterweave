@@ -204,7 +204,7 @@ Use sanitized, synthetic or minimally scoped information where practical. Publis
 
 Follow the repository's [.gitignore](.gitignore) exclusions. Ignore rules are preventative repository hygiene measures and do not constitute a security boundary. They do not remove previously tracked information or prevent disclosure through other channels.
 
-Automated security safeguards supplement, but do not replace, contributor review and responsible information handling.
+Automated security safeguards supplement, but do not replace, contributor review and responsible information handling. Follow [Automated Verification](docs/development/infrastructure/AUTOMATED_VERIFICATION.md) for CodeQL execution, findings assessment, remediation, fresh analysis and authorized disposition. Report sensitive vulnerability details privately. Do not independently dismiss alerts, suppress analysis or accept security risks to obtain favorable verification results.
 
 ### AI-Assisted Development
 

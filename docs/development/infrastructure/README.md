@@ -21,6 +21,7 @@ These documents form part of the existing governing standards; the folder and it
 | [Testing Facilities](TESTING_FACILITIES.md) | Testing Technology; Test Organization, Discovery and Selection; Execution Isolation and Test Resources; Coverage, Diagnostics and Execution Evidence |
 | [Commands and Quality Checks](COMMANDS_AND_QUALITY_CHECKS.md) | Canonical Development and Verification Commands; Infrastructure Smoke Tests; Coding, Formatting and Quality Verification |
 | [Dependency Maintenance](DEPENDENCY_MAINTENANCE.md) | Dependency Maintenance and Dependabot |
+| [Automated Verification](AUTOMATED_VERIFICATION.md) | Remote development, integration and security verification; evidence, enforcement and maintenance |
 
 ## Related Documentation
 
