@@ -255,7 +255,7 @@ Preserve applicable approved security configuration, information protection, con
 
 Maintain applicable secret scanning, repository push protection, private vulnerability reporting, security alert monitoring and existing dependency security configuration.
 
-Preserve the approved CodeQL deferral.
+Obtain explicit maintainer approval before establishing or modifying CodeQL configuration, required code scanning or other repository security automation.
 
 Do not introduce required code scanning, advanced CodeQL setup or unrelated security automation through ordinary Git workflow configuration.
 

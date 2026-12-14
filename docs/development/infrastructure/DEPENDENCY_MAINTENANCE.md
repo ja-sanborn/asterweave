@@ -110,9 +110,9 @@ Do not introduce unapproved dependencies, deliberately vulnerable packages or mi
 
 ### Workflow Dependency Maintenance
 
-Preserve the approved temporary workflow dependency selection, security and full-commit-SHA pinning requirements during ARCH-00068 verification.
+Apply approved workflow dependency selection, security and full-commit-SHA pinning requirements where applicable.
 
-ARCH-00069 was canceled and its continuous integration changes reverted. Decision 85.01 excludes that work from the required foundation outcomes; do not reinstate it under ARCH-00085.
+Obtain applicable maintainer approval before introducing permanent workflow dependencies or modifying workflow dependency maintenance requirements.
 
 Evaluate actual workflow dependencies, update behavior, compatibility and applicable execution security before adopting workflow dependency maintenance configuration.
 

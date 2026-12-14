@@ -4,7 +4,7 @@ This established entry point and the linked authoritative subject pages together
 
 ## Purpose and Scope
 
-This document establishes the approved operational development and testing infrastructure for Asterweave. It applies to human and AI contributors and maintainers. It does not establish product architecture, an engine runtime dependency or permanent continuous integration. The approved development record is [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68).
+This document establishes the approved operational development and testing infrastructure for Asterweave. It applies to human and AI contributors and maintainers. It does not establish product architecture or an engine runtime dependency.
 
 ## Contents
 
@@ -277,7 +277,7 @@ Obtain explicit approval before adoption or material modification of automated e
 
 Do not introduce arbitrary project-size thresholds or mandatory adoption schedules without demonstrated requirements.
 
-Maintain the selected infrastructure, documentation, configuration and tests together. Assess current release maintenance and justified tool changes, obtain applicable approval and verify actual resulting behavior. Preserve separate responsibilities for AI-specific contribution policies and product implementation. Canceled continuous integration work is not a required foundation outcome. Maintain actual design authorization, bootstrap procedures, verification outcomes and dispositions in the applicable issue. Apply the [Documentation Standards](DOCUMENTATION_STANDARDS.md) to all affected resources.
+Maintain the selected infrastructure, documentation, configuration and tests together. Assess current release maintenance and justified tool changes, obtain applicable approval and verify actual resulting behavior. Preserve separate responsibilities for AI-specific contribution policies and product implementation. Maintain actual design authorization, bootstrap procedures, verification outcomes and dispositions in the applicable issue. Apply the [Documentation Standards](DOCUMENTATION_STANDARDS.md) to all affected resources.
 
 ## Related Documentation
 
