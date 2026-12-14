@@ -399,7 +399,7 @@ Use automated verification evidence together with other required documentation, 
 
 Do not introduce mandatory workflow triggers, job names, runner platforms, execution commands, quality gates or automated reporting infrastructure through these Testing Standards.
 
-Establish any future automated enforcement responsibilities only through separately approved workflow and infrastructure decisions. Canceled continuous integration work is not a required foundation outcome.
+Establish automated verification and enforcement responsibilities through separately approved workflow and infrastructure requirements.
 
 ### Product and Target Environment Verification
 
