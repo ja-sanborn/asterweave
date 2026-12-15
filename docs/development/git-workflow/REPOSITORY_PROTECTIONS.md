@@ -224,7 +224,7 @@ Do not introduce repository-wide mandatory sign-off, additional contributor cert
 
 Do not introduce unapproved commit-message restrictions, branch-name enforcement, development dependencies, Git hooks or additional workflow automation.
 
-Do not introduce required automated checks whose applicable execution and evidence capabilities have not been established.
+Do not introduce required automated checks whose applicable execution and evidence capabilities have not been established. Maintain the approved non-bypassable automated verification and native CodeQL requirements in main-integrity as established by [Automated Verification](../infrastructure/AUTOMATED_VERIFICATION.md). Preserve the existing main-integration review pathway and historical branch protections; independently verify actual configuration and applicable check behavior.
 
 Maintain the approved separation between automated verification, contribution review, maintainer approval and integration authorization.
 

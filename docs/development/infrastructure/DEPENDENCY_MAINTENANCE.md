@@ -116,6 +116,8 @@ Obtain applicable maintainer approval before introducing permanent workflow depe
 
 Evaluate actual workflow dependencies, update behavior, compatibility and applicable execution security before adopting workflow dependency maintenance configuration.
 
+Maintain the `github-actions` ecosystem in the repository-root Dependabot configuration with weekly version-update checks and an open version-update pull-request limit of one. Apply the existing bounded automated proposal authorization to this ecosystem. Review full-SHA references, release identities, security, compatibility and actual verification before accepting any proposed update. Follow [Automated Verification](AUTOMATED_VERIFICATION.md) for workflow dependencies and runtime provisioning.
+
 Do not introduce permanent workflow implementation, elevated credentials or additional security privileges solely to support future dependency-update proposals.
 
 ### Maintenance Safeguards
@@ -140,7 +142,7 @@ Permit deliberately authorized native update checks where required to establish 
 
 Do not infer successful maintenance processing solely from configuration presence or absence of update pull requests.
 
-The [.github/dependabot.yml](../../../.github/dependabot.yml) configuration establishes npm monitoring only. Verify actual default-branch recognition and applicable maintenance-job processing, not solely file presence or absence of proposals. See [GitHub Dependabot configuration](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference). The bounded native proposal authorization is established in the [Git and Pull Request Workflow](../GIT_WORKFLOW.md).
+The [.github/dependabot.yml](../../../.github/dependabot.yml) configuration establishes npm and GitHub Actions monitoring. Verify actual default-branch recognition and applicable maintenance-job processing, not solely file presence or absence of proposals. See [GitHub Dependabot configuration](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference). The bounded native proposal authorization is established in the [Git and Pull Request Workflow](../GIT_WORKFLOW.md).
 
 ## Related Documentation
 

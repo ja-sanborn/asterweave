@@ -50,7 +50,7 @@ Follow [.gitignore](.gitignore); never commit credentials, private game content,
 
 Apply the [Language and Runtime Standards](docs/development/LANGUAGE_RUNTIME_STANDARDS.md). Use standard ECMAScript, native ES modules and finalized features supported by applicable targets. Preserve engine platform independence, key-boundary validation and zero third-party engine runtime dependencies. Obtain explicit approval for permitted application or development dependencies.
 
-Use [Development and Testing Infrastructure](docs/development/infrastructure/ENVIRONMENT_AND_RUNTIME.md#development-environment) for approved Node.js and npm readiness, controlled dependency preparation and execution. Arrange an authorized compatible environment when local execution is unsuitable. Do not claim compatibility without appropriate evidence.
+Use [Development and Testing Infrastructure](docs/development/infrastructure/ENVIRONMENT_AND_RUNTIME.md#development-environment) for approved Node.js and npm readiness, controlled dependency preparation and execution. Arrange an authorized compatible environment when local execution is unsuitable. Do not claim compatibility without appropriate evidence. Follow [Automated Verification](docs/development/infrastructure/AUTOMATED_VERIFICATION.md): retrieve actual push-triggered verification results, investigate failures, correct authorized defects and verify subsequent revisions. For DEV stories verify current branch before PR creation, prospective integration before merge and actual main after integration.
 
 ## Coding Standards
 

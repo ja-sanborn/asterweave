@@ -22,6 +22,7 @@ This document establishes the approved operational development and testing infra
 - [Infrastructure Smoke Tests](infrastructure/COMMANDS_AND_QUALITY_CHECKS.md#infrastructure-smoke-tests)
 - [Coding, Formatting and Quality Verification](infrastructure/COMMANDS_AND_QUALITY_CHECKS.md#coding-formatting-and-quality-verification)
 - [Dependency Maintenance and Dependabot](infrastructure/DEPENDENCY_MAINTENANCE.md#dependency-maintenance-and-dependabot)
+- [Automated Verification](infrastructure/AUTOMATED_VERIFICATION.md)
 - [Troubleshooting and Verification Limitations](#troubleshooting-and-verification-limitations)
 - [Maintenance and Evolution](#maintenance-and-evolution)
 - [Related Documentation](#related-documentation)
@@ -248,6 +249,10 @@ Obtain applicable authorization under the [Git and Pull Request Workflow](GIT_WO
 - <a name="workflow-dependency-maintenance"></a>[Workflow Dependency Maintenance](infrastructure/DEPENDENCY_MAINTENANCE.md#workflow-dependency-maintenance)
 - <a name="maintenance-safeguards"></a>[Maintenance Safeguards](infrastructure/DEPENDENCY_MAINTENANCE.md#maintenance-safeguards)
 - <a name="configuration-and-operational-verification"></a>[Configuration and Operational Verification](infrastructure/DEPENDENCY_MAINTENANCE.md#configuration-and-operational-verification)
+
+## Automated Verification
+
+[Read the authoritative automated verification requirements](infrastructure/AUTOMATED_VERIFICATION.md).
 
 ## Troubleshooting and Verification Limitations
 

@@ -1,9 +1,16 @@
-# Maintain approved project dependency versions.
+# Modified by AI Agent: ChatGPT/GPT/6.2
+# Maintain approved project and workflow dependency versions.
 # The initial project dependency inventory is empty.
 version: 2
 
 updates:
   - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
