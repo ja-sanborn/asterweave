@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   verification:
-    name: ${{ github.event_name == 'pull_request' && 'Integration Verification Demonstration' || github.ref == 'refs/heads/main' && 'Integrated Verification' || 'Development Verification' }}
+    name: ${{ github.event_name == 'pull_request' && 'Integration Verification' || github.ref == 'refs/heads/main' && 'Integrated Verification' || 'Development Verification' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
