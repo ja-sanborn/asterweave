@@ -72,12 +72,11 @@ Approval: [DOC-00098 Decision 1.2](https://github.com/ja-sanborn/asterweave/issu
 
 ### Minimum Core Gameplay Actions
 
-The core shall provide the following 21 minimum semantic gameplay actions without optional extensions. These are capability requirements, not mandatory command keywords or 21 necessarily distinct implementation mechanisms; implementations may share authoritative behavior where appropriate.
+The core shall provide the following minimum semantic gameplay actions without optional extensions. These are capability requirements, not mandatory command keywords or necessarily distinct implementation mechanisms; implementations may share authoritative behavior where appropriate. Look combines the previously approved Observe and Examine information-access responsibilities without reducing required expressive coverage. A separate deeper examination action is not established by the initial increment. See [DEV-00200 Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909).
 
 | Area | Action | Semantic capability |
 | --- | --- | --- |
-| Exploration and observation | Observe | Obtain information about current surroundings. |
-| Exploration and observation | Examine | Obtain information about a specific entity. |
+| Exploration and observation | Look | Obtain information about current surroundings or a specific entity. |
 | Exploration and observation | Move | Traverse an available connection. |
 | Exploration and observation | Inspect contents | Discover accessible contained entities. |
 | Possession and manipulation | Acquire | Transfer an accessible object into possession. |

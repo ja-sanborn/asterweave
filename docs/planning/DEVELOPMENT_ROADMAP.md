@@ -346,7 +346,7 @@ Resolve applicable material design dependencies before implementing the affected
 | Engine organization | Concrete modules, classes, composition, extension discovery and collaboration mechanisms. |
 | Gameplay | Action representation, rule evaluation, command vocabulary, parser placement and execution semantics. |
 | State and persistence | Internal representations, mutation, randomness and time mechanisms, differential encoding and saved-game schemas. |
-| Game definitions | Concrete schemas, identifiers, expressions, versioning, compatibility and migration mechanisms. |
+| Game definitions | Additional gameplay schemas, expressions, further compatibility and migration mechanisms. The foundational structure, identifiers, capability declarations and format compatibility are established by the [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md) under [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). |
 | Authoring language | Grammar, keywords, parsing, conversion algorithms, invocation and diagnostics. |
 | Public integration | API signatures, request and response structures, host converter interfaces and storage adapters. |
 | Release preparation | Compiler and minifier evaluation, artifact metadata and compatibility verification. |

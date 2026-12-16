@@ -49,6 +49,10 @@ Gameplay actions that primarily obtain information shall be distinguished from a
 
 Gameplay coordination shall produce authoritative outcomes that accurately represent evaluated behavior and applicable consequences independently of host presentation.
 
+**Initial Look and Move semantics.** Look shall constitute one semantic action supporting inspection of surroundings and specific entities. Look shall provide applicable descriptions and semantic information according to supported visibility, accessibility, eligibility and information disclosure requirements, without modifying authoritative gameplay state. Move shall constitute one semantic action supporting navigation through available connections and authorized player-location changes. Neither capability shall inherently require the other. Separate Observe and Examine semantic actions shall not be introduced within the initial gameplay increment. Additional capabilities and semantic actions, including deeper examination, shall be introduced through subsequent approved development work. Capability identifiers and semantic actions shall remain independent of host-specific command syntax and presentation technologies. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#capability-declarations) governs canonical capability identifiers and declaration semantics.
+
+Approval: [DEV-00200 Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909); [DEV-00206](https://github.com/ja-sanborn/asterweave/issues/206).
+
 Approval: [DOC-00101 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500021637).
 
 ## Rules, Conditions and Consequences

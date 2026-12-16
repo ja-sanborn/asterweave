@@ -58,7 +58,7 @@ First-party extensions shall be capable of augmenting supported world concepts, 
 
 Authored definitions and mutable world information shall remain distinct, with applicable state ownership, representation and persistence responsibilities governed by [State Architecture](STATE_ARCHITECTURE.md).
 
-The architecture shall not prescribe a fixed entity hierarchy, inheritance model, entity-component system, graph representation, physical data structure or concrete JSON schema.
+The architecture shall not prescribe a fixed entity hierarchy, inheritance model, entity-component system, generalized graph framework or physical data structure. The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#foundational-canonical-structure) establishes the approved foundational canonical structure.
 
 The approved foundational concepts are world, location, connection, player, character, object, container, possession, properties and relationships. These are semantic concepts rather than necessarily distinct classes or data structures. A chest may participate in object and container capabilities; whether its contents are visible or accessible depends on applicable authored conditions and supported semantics. See [world semantics and entity references](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#world-semantics-and-entity-references).
 
@@ -80,7 +80,7 @@ Gameplay action responsibilities shall remain distinct from instance creation, r
 
 The architecture shall not prescribe a universal gameplay controller, fixed action registry, command pattern, concrete execution pipeline, transaction mechanism, action representation or implementation algorithm.
 
-The [approved foundational semantic actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics) are Observe, Examine, Move, Inspect contents, Acquire, Release, Place, Retrieve, Inspect possessions, Give, Open, Close, Lock, Unlock, Activate, Deactivate, Use, Read, Communicate, Select and Wait. These are not mandatory command keywords or distinct implementation mechanisms. See [action evaluation and coordination](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination).
+The [approved foundational semantic actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics) are Look, Move, Inspect contents, Acquire, Release, Place, Retrieve, Inspect possessions, Give, Open, Close, Lock, Unlock, Activate, Deactivate, Use, Read, Communicate, Select and Wait. These are not mandatory command keywords or distinct implementation mechanisms. Look combines the previously specified surroundings observation and specific entity inspection responsibilities. The initial executable increment establishes independently declarable Look and Move capabilities; deeper examination and other actions remain subsequent approved work. See [DEV-00200 Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909) and the applicable [action contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination). See [action evaluation and coordination](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination).
 
 Approval: [DOC-00101 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500021637).
 
