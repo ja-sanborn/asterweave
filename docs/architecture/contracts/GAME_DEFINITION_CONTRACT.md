@@ -36,7 +36,11 @@ This normative foundational contract governs canonical game definition data, int
 
 **Extensibility.** The canonical definition model shall accommodate supported core and first-party extension capabilities without introducing competing authoritative gameplay models.
 
-**Supplementary representations.** The engine may establish derived indexes, caches and other supplementary structures without replacing or modifying the authoritative authored definition. Concrete schemas, internal optimization structures and normalization algorithms remain subsequent design responsibilities.
+**Supplementary representations.** The engine may establish derived indexes, caches and other supplementary structures without replacing or modifying the authoritative authored definition. Concrete structures for the foundational increment are established below. Internal optimization structures, additional gameplay schemas and normalization algorithms remain subsequent design responsibilities.
+
+**Foundational operations.** Provide reusable nonmutating capabilities for accessing authored definition objects, locating objects by identity, determining role membership, selecting objects by role and resolving explicit authored references. Establish predictable handling of unsuccessful or ambiguous lookups; do not silently select a target, substitute a target or create an object. Derived lookup structures shall not return inconsistent authored information. Directly constructed in-memory definitions shall not require serialization, parsing or transformation. No particular class, factory, function signature, algorithm or internal module organization is prescribed.
+
+Approval: [DEV-00200 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7750646101); [Decision 5.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755235421).
 
 Approval: [DOC-00103 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504488299).
 
@@ -70,7 +74,64 @@ Approval: [DOC-00103 Decision 1.1](https://github.com/ja-sanborn/asterweave/issu
 
 **Derived lookup structures.** The engine may construct supplementary indexes and lookup structures consistent with the approved direct canonical object model.
 
-**Implementation deferral.** Concrete identifier syntax, identity scopes, namespace conventions, JSON property names, object structures, class models, physical organization, reference representations and lookup algorithms shall remain subsequent detailed design responsibilities.
+### Foundational canonical structure
+
+The following fields establish the initial canonical definition contract, not an exhaustive schema for all future gameplay capabilities.
+
+| Game field | Type | Presence |
+| --- | --- | --- |
+| `gameId` | String | Required |
+| `gameVersion` | String | Required |
+| `formatVersion` | Object | Required |
+| `formatVersion.major` | Non-negative integer | Required |
+| `formatVersion.minor` | Non-negative integer | Optional |
+| `metadata` | Object | Optional |
+| `metadata.title` | String | Optional |
+| `metadata.authors` | Array of strings | Optional |
+| `requiredCapabilities` | Array of strings | Required |
+| `presentation` | Object | Optional |
+| `objects` | Array | Required |
+
+| Authored object field | Type | Presence |
+| --- | --- | --- |
+| `id` | String | Required |
+| `roles` | Array of strings | Required |
+| `name` | String | Optional |
+| `properties` | Object | Optional |
+| `roleConfig` | Object | Optional |
+| `initialConditions` | Object | Optional |
+| `presentation` | Object | Optional |
+| `presentation.shortDescription` | String | Optional |
+| `presentation.longDescription` | String | Optional |
+
+Maintain a unified array of independently identifiable authored gameplay objects. Represent each independently identifiable authored gameplay element once. Permit supplementary identity and role indexes without replacing the canonical collection. Keep embedded values that do not require independent identity within their applicable authored objects. Do not require a spatial hierarchy, primary gameplay role or generalized graph framework.
+
+Each authored object shall support common authored information independently of its gameplay roles. Gameplay role participation shall be explicitly declared through the role array. Applicable role-specific configuration shall be organized by role within the optional role configuration object. Roles shall not require empty or placeholder configuration when no additional information is necessary. Role-specific configuration shall not implicitly establish participation in an undeclared role. Common authored information shall not be duplicated across role configurations.
+
+The initial canonical role identifiers are `world`, `location`, `connection`, `player`, `character`, `object` and `container`. Role declarations describe supported gameplay semantics, not inheritance, JavaScript classes, runtime components or physical module organization. The object role shall not be a mandatory base role. Objects may explicitly declare multiple compatible roles, including object and container. No individual role shall be universally mandatory; non-spatial experiences shall not require spatial roles. Possession shall be treated as a relationship rather than a gameplay role. Properties and relationships remain distinct authored concepts. Recognition of a role shall not independently establish availability of associated runtime behavior. Authoritative validation shall distinguish supported authored semantics from unsupported gameplay requirements; unknown roles or unavailable required capabilities shall not be silently accepted for gameplay. Additional roles and role-specific semantics require their responsible approved development work without introducing a competing definition model.
+
+Canonical definition objects shall distinguish definition-only authored properties from authored initial mutable property values. Authored initial conditions shall be represented separately from definition-only properties. Both categories shall support applicable JSON-compatible values, subject to supported gameplay semantics and validation. Supported engine semantics shall determine which properties are valid, mutable and subject to applicable constraints. Property placement alone shall not authorize mutation. The same gameplay fact shall not be independently defined in both categories as competing authoritative information. Neither category shall require placeholder information when unnecessary. Gameplay shall not modify either category within the authored definition.
+
+Approval: [DEV-00200 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749404079); [Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749448775); [Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749486686); [Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749545782); [Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7750534830); [Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7754794977); [Decision 6.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755253411).
+
+### Identity and reference conventions
+
+Each independently identifiable authored object shall have a required author-defined string identifier unique across the entire canonical game definition, regardless of gameplay role. Identifiers shall start with an ASCII letter and contain only ASCII letters, digits, hyphens and underscores. Identity comparisons shall use exact, case-sensitive string equality without implicit normalization or type coercion. Object identifiers shall remain unchanged during gameplay. Automatic generation, global uniqueness across games and nested identity namespaces are not required.
+
+Foundational authored object references shall use the target object's canonical string identifier. Only fields defined by supported gameplay semantics as reference-bearing shall be interpreted as object references. Foundational references resolve within the same canonical game definition through exact case-sensitive identifier comparison. Relationship definitions determine permitted cardinality, target roles and other compatibility constraints. References shall not duplicate authoritative definition objects or depend on JavaScript object pointers, presentation names or array positions.
+
+| Relationship field | Target role | Cardinality |
+| --- | --- | --- |
+| `roleConfig.location.worldId` | world | Optional, one |
+| `roleConfig.connection.fromLocationId` | location | Required for connections, one |
+| `roleConfig.connection.toLocationId` | location | Required for connections, one |
+| `initialConditions.locationId` | location | Where applicable, one |
+
+Fixed role-specific relationships shall reside within the applicable role configuration. Authored initial mutable relationships shall reside within initial conditions. World membership shall be optional and shall not require spatial organization in unrelated gameplay experiences. Each connection shall identify its origin and destination locations. Foundational connections shall be directional; reverse traversal shall not be implicitly established. Applicable entities shall support authored initial placement independently of subsequent runtime location changes. Each relationship fact shall have one authoritative authored representation; inverse associations and lookup indexes may be derived. Possession, containment, inventory and advanced traversal semantics remain deferred to their responsible development work.
+
+Approval: [DEV-00200 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7751969864); [Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7752083215); [Decision 2.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7752295225).
+
+**Implementation deferral.** Additional gameplay schemas, class models, physical organization and lookup algorithms remain subsequent detailed design or implementation responsibilities.
 
 Approval: [DOC-00103 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504580862).
 
@@ -144,7 +205,13 @@ Approval: [DOC-00103 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 
 **Responsibility separation.** Game definitions shall explicitly identify gameplay requirements; runtime composition shall determine applicable participation under engine contracts, and the Build Tool shall validate explicitly selected precompiled artifacts and necessary dependencies against those requirements.
 
-**Implementation deferral.** Concrete capability identifiers, declaration schemas, authoring assistance mechanisms, dependency-resolution algorithms, module mappings, compatibility expressions and compilation mechanisms shall remain subsequent detailed design responsibilities.
+**Initial core capability declaration.** The required `requiredCapabilities` array shall contain semantic string identifiers, each declared once, independently of declaration order. Identifiers shall start with an ASCII lowercase letter, contain only ASCII lowercase letters, digits and hyphens, and use exact string equality. Capability identifiers shall not contain version information. Games shall not be required to declare unrelated capabilities or internal engine dependencies. Foundational engine services do not require separate authored gameplay capability declarations. Capability compatibility shall be governed by the approved definition compatibility requirements and functionality supported by the engine.
+
+The initial independently declarable gameplay capabilities are `look` (Look) and `move` (Move), as governed by the [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination). Neither capability inherently requires the other. Additional capabilities shall be introduced through subsequent approved development work. Core capabilities, roles, individual authored objects and internal components do not require independent versioning.
+
+Approval: [DEV-00200 Decision 4.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755112018); [Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909).
+
+**Implementation deferral.** Extension declaration details, additional capability identifiers, authoring assistance mechanisms, dependency-resolution algorithms, module mappings, additional compatibility expressions and compilation mechanisms remain subsequent detailed design responsibilities.
 
 Approval: [DOC-00103 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504712939).
 
@@ -186,7 +253,7 @@ Approval: [DOC-00103 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 **Trust boundaries.** Parsing, conversion, compilation, encryption, decryption, prior validation or first-party origin shall not independently establish trust.
 
-**Implementation deferral.** Concrete schemas, validation algorithms, component interfaces, validation ordering, diagnostic representations, resource limits and validation optimization mechanisms shall remain subsequent detailed design responsibilities.
+**Implementation deferral.** Additional gameplay schemas, validation algorithms, component interfaces, validation ordering, diagnostic representations, resource limits and validation optimization mechanisms remain subsequent detailed design responsibilities.
 
 Approval: [DOC-00103 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504737591).
 
@@ -224,7 +291,15 @@ Approval: [DOC-00103 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 **Historical compatibility exclusions.** Indefinite backward compatibility, multiple-version maintenance, automated migration and compatibility with historical engine implementations shall not be required by this foundational architecture.
 
-**Implementation deferral.** Concrete version numbering conventions, identifier representations, revision fingerprints, compatibility expressions, supported version ranges, deprecation policies and migration mechanisms shall remain subsequent detailed design responsibilities.
+**Foundational identification.** Each canonical game definition shall contain a required author-defined `gameId` conforming to the object identifier syntax and exact comparison conventions above, in an independent game identity namespace. The game identifier shall remain stable across authored revisions of the same game and independent of titles, authors, constituent object identifiers, physical storage and runtime instances. Authors shall be responsible for avoiding conflicting game identities within their applicable distribution and usage contexts. Each definition shall contain a required author-defined `gameVersion` identifying its authored revision or release. It shall be a non-empty, non-whitespace string. Authors may establish their own version numbering conventions without requiring Semantic Versioning or sequential numbering. Authors shall assign distinct revision identifiers when publishing distinct revisions of the same game. Game identity and revision comparisons shall use exact, case-sensitive string equality without implicit normalization or type coercion. Matching identifiers shall not independently establish definition, gameplay or saved-game compatibility.
+
+**Descriptive metadata.** Descriptive game metadata shall reside within the optional metadata object; title and author names shall not establish canonical identity. Descriptive metadata shall not independently establish gameplay behavior or compatibility. Authored presentation information shall remain separate from descriptive metadata. Metadata shall not require empty objects or placeholder values. Additional descriptive metadata conventions may be introduced through subsequent approved design work.
+
+**Definition format versioning.** Definition format release identifiers shall conform to Semantic Versioning. Major definition format releases may introduce breaking changes; minor releases may introduce backward-compatible definition changes and additions; patch releases shall not change the canonical definition contract. The required `formatVersion` declaration establishes the required major version and optionally the minimum minor version; an omitted minor is interpreted as zero. No patch version is supported within this compatibility declaration. A supported definition format shall match the declared major version and meet or exceed the minimum minor version. Format compatibility shall not depend upon patch version numbers. A higher major may remain compatible, but compatibility is neither guaranteed nor automatically inferred; explicitly established and verified cross-major support requires subsequent approved work. Format compatibility does not independently establish support for all required gameplay capabilities.
+
+Approval: [DEV-00200 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7754794977); [Decision 3.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7754824325); [Decision 3.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755046857).
+
+**Implementation deferral.** Global identity registries, automatic identifier generation, revision fingerprints, historical major-version support, extension compatibility expressions, deprecation policies, migration and saved-game compatibility determination remain subsequent detailed design responsibilities. Broader first-party release versioning governance is separate from this contract elaboration.
 
 Approval: [DOC-00103 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504760945).
 
@@ -235,6 +310,10 @@ Approval: [DOC-00103 Decision 1.6](https://github.com/ja-sanborn/asterweave/issu
 **No silent recovery.** Loading and validation shall not silently repair invalid authored information, substitute incompatible functionality or alter authored gameplay semantics.
 
 **State integrity.** Loading, normalization and validation failures shall not establish unintended partial authoritative gameplay state or compromise existing valid game instances.
+
+**Ownership protection.** Once accepted for gameplay, a definition shall be protected against unintended modification through externally retained or returned references, including nested objects and arrays. Mutable gameplay state shall not share mutable references in a manner that permits gameplay changes to modify authored definitions. No mandatory copying, freezing, proxying or other specific reference-protection mechanism shall be prescribed. Any protected canonical representation shall preserve the approved definition structure and semantics.
+
+Approval: [DEV-00200 Decision 5.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755235421).
 
 **Input trust.** Externally supplied game definition information shall remain subject to applicable trust-boundary validation regardless of its representation, origin or previous processing.
 
@@ -256,6 +335,10 @@ Approval: [DOC-00103 Decision 1.8](https://github.com/ja-sanborn/asterweave/issu
 
 **Representation preservation.** Applicable authoring, conversion, normalization, compilation and loading capabilities shall preserve authored presentation data without silently discarding unfamiliar conforming presentation parameters.
 
+**Foundational presentation fields.** Support optional presentation objects at both the game and individual definition-object levels. Establish shortDescription and longDescription as the initial recognized object-level presentation fields. Object names remain independent of presentation configuration and canonical identity. Permit either description or both to be omitted without requiring placeholder content or imposing arbitrary length limits. Permit and preserve additional conforming JSON-compatible presentation parameters without requiring engine interpretation. Preserve the distinction between recognized authored descriptions and unfamiliar presentation parameters for applicable validation. Retain authoritative engine responsibility for description selection and information disclosure. Defer graphical, auditory, multimedia and host-specific presentation semantics, resource handling and rendering. Presentation configuration shall not independently authorize state changes or bypass gameplay validation. Preserve authored presentation information independently of mutable gameplay state.
+
+Approval: [DEV-00200 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7750534830).
+
 **Validation separation.** Canonical definition validation shall enforce applicable presentation data structure, type, integrity and resource-safety requirements independently of host-specific presentation semantics.
 
 **Gameplay validation integrity.** Extensible presentation data shall not permit unsupported gameplay constructs, undeclared gameplay capabilities or invalid gameplay configuration to bypass authoritative engine validation.
@@ -269,7 +352,8 @@ Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 Subsequent authorized implementation verification shall address the following objectives. These are not evidence of implementation, verification, release or support.
 
-- Demonstrate direct canonical JSON-compatible object representation.
+- Demonstrate direct canonical JSON-compatible object representation using representative in-memory definitions and automated tests for the approved fields, identity, role membership, role selection, reference resolution and predictable unsuccessful or ambiguous lookups.
+- Verify nonmutating foundational operations, consistent derived information, accepted-definition reference protection and mutable state isolation within their respective responsible implementation increments.
 - Preserve authored definitions independently of mutable gameplay state.
 - Demonstrate independent definition object identities and valid relationships.
 - Demonstrate composable declarative expressions and supported effects.
