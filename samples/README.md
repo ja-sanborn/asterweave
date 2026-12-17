@@ -27,7 +27,33 @@ Preserve applicable licensing and attribution requirements. Do not commit privat
 
 ## Contents
 
-No samples or demonstration games are currently present. Sample resources and their internal organization will be introduced through subsequent approved work.
+### Foundational game definitions
+
+- [Spatial definition](spatialDefinition.js): a world, two locations, a directional connection, player, character and an object with container participation.
+- [Non-spatial definition](nonSpatialDefinition.js): a character and an independent Look declaration, with no spatial organization.
+
+These in-memory definitions demonstrate the [canonical game definition contract](../docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md#foundational-canonical-structure) and [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). They are illustrative data, not playable games or evidence of supported format versions, capability execution or authoritative validation.
+
+```js
+import { createSpatialDefinition } from './spatialDefinition.js';
+import { findObjectById, resolveReference } from '../src/gameDefinition.js';
+
+const definition = createSpatialDefinition();
+const connection = findObjectById(definition, 'Enter');
+const destination = resolveReference(
+    definition,
+    connection.roleConfig.connection.toLocationId,
+    'location'
+);
+```
+
+The root declares game identity and revision separately from format compatibility and required capabilities. The optional minor format version denotes a minimum and defaults semantically to zero; the model does not calculate compatibility or insert defaults. The examples use illustrative version declarations, not an established supported format release. Object identifiers are case-sensitive ASCII identifiers unique within one definition; the game identifier has an independent namespace. Look and Move use independent unversioned identifiers (`look` and `move`); declaration does not activate behavior.
+
+Authored objects appear once in a unified array. Explicit roles (`world`, `location`, `connection`, `player`, `character`, `object`, `container`) are not inheritance or runtime components. Name and presentation are independent of identity. Properties and initial conditions are distinct; fixed role configuration holds relationships such as a location's optional world and a directional connection's endpoints. Applicable initial location is authored in initial conditions, not changed by gameplay. Presentation is preserved without interpretation. Unneeded fields and roles can be omitted.
+
+The internal model functions return original canonical objects, not a translated model. Collection results are new arrays in authored order; selecting a role uses explicit membership only. Identity lookup and reference resolution return `undefined` when no unique compatible target exists because it is absent or has the wrong expected role; duplicate matching identifiers throw `RangeError` even when an expected role is supplied. Malformed operation arguments or required inspected shapes throw `TypeError`. Reference callers supply identifiers from known reference-bearing fields and the applicable target role. Arbitrary data strings are not interpreted as references.
+
+No index is cached, so deliberate authoring-time changes are reflected by subsequent queries. The operations do not mutate data, but references are not protected against caller mutation. Do not treat returned objects as accepted or mutable gameplay state. Comprehensive structural and semantic validation, compatibility, acceptance and ownership protection belong to DEV-00202; authoritative mutable state belongs to DEV-00203. Loading, composition, lifecycle, actions and host rendering remain outside this increment. See [automated verification](../tests/gameDefinition.test.js).
 
 ## Related Documentation
 
