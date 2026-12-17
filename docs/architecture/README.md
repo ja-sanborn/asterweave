@@ -38,6 +38,7 @@ Directory placement does not establish precedence between architectural document
 | [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md) | Approved standalone game preparation, release artifact consumption and build lifecycle. |
 | [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md) | Approved gameplay foundation, complete distribution, resource, recovery and compatibility boundaries. |
 | [Creator Architecture](CREATOR_ARCHITECTURE.md) | Approved progressive IDE, authoring, validation, testing and external preparation architecture. |
+| [Core Composition and Collaboration Contract](contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) | Approved bounded internal capability composition and collaboration. |
 | [Technical Contracts](contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](decisions/README.md) | Enduring architectural and technical decision records. |
 

@@ -45,6 +45,8 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00021 — Progressive Integrated Creator Architecture](ADR-00021_PROGRESSIVE_INTEGRATED_CREATOR_ARCHITECTURE.md) | Accepted | None |
 | [ADR-00022 — Language-Centered Graphical Authoring](ADR-00022_LANGUAGE_CENTERED_GRAPHICAL_AUTHORING.md) | Accepted | None |
 | [ADR-00023 — Semantic Breakpoint Debugging and Isolated Playtesting](ADR-00023_SEMANTIC_BREAKPOINT_DEBUGGING_AND_ISOLATED_PLAYTESTING.md) | Accepted | None |
+| [ADR-00024 — Explicit Core Capability Composition](ADR-00024_EXPLICIT_CORE_CAPABILITY_COMPOSITION.md) | Accepted | None |
+| [ADR-00025 — Scoped Synchronous Core Collaboration](ADR-00025_SCOPED_SYNCHRONOUS_CORE_COLLABORATION.md) | Accepted | None |
 
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
