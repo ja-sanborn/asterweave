@@ -43,6 +43,7 @@ Do not commit generated test reports or local verification artifacts. Protect co
 
 | Area | Responsibility |
 | --- | --- |
+| [Foundational Game Definition](gameDefinition.test.js) | DEV-00200 canonical representation, identity, explicit roles, relationships, nonmutation and reference definitions. |
 | [Infrastructure Tests](infrastructure/README.md) | Maintained verification of approved development configuration. |
 
 Use the canonical full-suite and applicable focused execution procedures in [Development and Testing Infrastructure](../docs/development/DEVELOPMENT_INFRASTRUCTURE.md). The infrastructure tests do not establish implemented engine behavior.

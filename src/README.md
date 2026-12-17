@@ -27,7 +27,7 @@ Do not introduce unapproved architectural structures, technologies or dependenci
 
 ## Contents
 
-No product source implementation is currently present. Internal source organization will be established through subsequent approved architectural and development work.
+[gameDefinition.js](gameDefinition.js) provides internal, portable operations for the foundational canonical game object model. Pass directly constructed JSON-compatible definitions to `getObjects`, `findObjectById`, `hasRole`, `selectObjectsByRole` and `resolveReference`. See the [reference definitions and usage boundaries](../samples/README.md#foundational-game-definitions). These exports are internal implementation interfaces, not a supported public engine API.
 
 ## Related Documentation
 
