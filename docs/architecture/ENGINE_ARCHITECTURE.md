@@ -110,6 +110,8 @@ Approval: [DOC-00100 Decision 1.2](https://github.com/ja-sanborn/asterweave/issu
 
 ## Dependency and Composition Model
 
+The [Core Composition and Collaboration Contract](contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) elaborates the internal DEV-00201 composition, readiness, collaboration and ownership mechanisms without replacing the foundational obligations below.
+
 Asterweave shall adopt an explicit dependency-based composition model in which engine components depend only upon capabilities necessary to fulfill their approved responsibilities.
 
 Component dependencies shall be deliberate, identifiable, reviewable and consistent with applicable architectural boundaries. Mandatory component dependencies shall not form circular relationships.

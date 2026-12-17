@@ -27,6 +27,7 @@ The authority of a technical contract is determined by its approved scope and su
 
 | Contract | Responsibility |
 | --- | --- |
+| [Core Composition and Collaboration Contract](CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) | Normative internal capability composition, notification and resource ownership. |
 | [Engine Extension Contract](ENGINE_EXTENSION_CONTRACT.md) | Foundational first-party extension participation, collaboration, lifecycle and integrity obligations. |
 | [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md) | Foundational authoritative gameplay interaction, rule evaluation, outcomes, event, determinism and lifecycle obligations. |
 | [State Contract](STATE_CONTRACT.md) | Foundational state ownership, access, mutation, consistency, isolation and reproducibility obligations. |

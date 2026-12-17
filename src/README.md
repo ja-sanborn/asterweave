@@ -29,6 +29,8 @@ Do not introduce unapproved architectural structures, technologies or dependenci
 
 [gameDefinition.js](gameDefinition.js) provides internal, portable operations for the foundational canonical game object model. Pass directly constructed JSON-compatible definitions to `getObjects`, `findObjectById`, `hasRole`, `selectObjectsByRole` and `resolveReference`. See the [reference definitions and usage boundaries](../samples/README.md#foundational-game-definitions). These exports are internal implementation interfaces, not a supported public engine API.
 
+[coreComposition.js](coreComposition.js) provides explicit internal plan validation, dependency-first initialization and composition-owned resource release. [notificationScope.js](notificationScope.js) provides purpose-specific synchronous Observer interfaces. Both are internal interfaces governed by the [Core Composition and Collaboration Contract](../docs/architecture/contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md), not a supported public engine API.
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)

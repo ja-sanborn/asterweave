@@ -39,6 +39,7 @@ This catalog describes governing responsibilities; it is not a universal require
 | [Asterweave Build Tool Architecture](docs/architecture/BUILD_TOOL_ARCHITECTURE.md) | Approved standalone game preparation, release artifact consumption and build lifecycle. |
 | [Asterweave Distribution Architecture](docs/architecture/DISTRIBUTION_ARCHITECTURE.md) | Approved gameplay foundation, complete distribution, resource, recovery and compatibility boundaries. |
 | [Asterweave Creator Architecture](docs/architecture/CREATOR_ARCHITECTURE.md) | Approved progressive IDE, authoring, validation, testing and external preparation architecture. |
+| [Core Composition and Collaboration Contract](docs/architecture/contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) | Normative internal capability composition, notification and resource ownership. |
 | [Gameplay Interaction Contract](docs/architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md) | Normative foundational gameplay behavior and collaboration obligations. |
 | [State Contract](docs/architecture/contracts/STATE_CONTRACT.md) | Normative state ownership, access, mutation, integrity, lifecycle and reproducibility obligations. |
 | [Saved-Game Contract](docs/architecture/contracts/SAVED_GAME_CONTRACT.md) | Normative differential persistence, compatibility, validation and restoration obligations. |

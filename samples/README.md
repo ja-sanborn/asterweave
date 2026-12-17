@@ -55,6 +55,10 @@ The internal model functions return original canonical objects, not a translated
 
 No index is cached, so deliberate authoring-time changes are reflected by subsequent queries. The operations do not mutate data, but references are not protected against caller mutation. Do not treat returned objects as accepted or mutable gameplay state. Comprehensive structural and semantic validation, compatibility, acceptance and ownership protection belong to DEV-00202; authoritative mutable state belongs to DEV-00203. Loading, composition, lifecycle, actions and host rendering remain outside this increment. See [automated verification](../tests/gameDefinition.test.js).
 
+### Internal reference composition
+
+[coreComposition.js](coreComposition.js) supplies an illustrative composition using a read-only canonical reference query, explicit dependency closure and two independent notification recipients. Call `createReferenceComposition()`, request an object identity through `composition.interfaces.decision.request('Gate')`, inspect the separate decision/delivery and observer outcomes, then call `composition.release()`. Sample identities are not authored capability declarations, Look/Move functionality or a playable game.
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)
