@@ -193,23 +193,37 @@ test('Reference execution uses a read-only model query and distinct decision and
     assert.deepEqual(second.release(), []);
 });
 
-test('Fresh module evaluations in opposite import orders have independent equivalent compositions', async () => {
-    const firstComposition = await import('../src/coreComposition.js?first');
-    const firstNotification = await import('../src/notificationScope.js?first');
-    const secondNotification = await import('../src/notificationScope.js?second');
-    const secondComposition = await import('../src/coreComposition.js?second');
-    for (const [composer, notifier] of [
-        [firstComposition, firstNotification], [secondComposition, secondNotification],
-    ]) {
-        const plan = composer.planComposition([provider('channel', [], (_, own) => {
-            const channel = notifier.createNotificationScope();
-            own(channel.owner.release, channel.owner.canRelease);
-            return channel.publisher;
-        })], ['channel']);
-        const composition = plan.initialize();
-        assert.deepEqual(composition.interfaces.channel.publish({}), {
-            delivered: 0, failed: 0, diagnostics: [],
+test('A case-sensitive identity and conflicting shared dependency revision reject without initialization', () => {
+    const never = () => assert.fail('Invalid composition constructed');
+    assert.throws(() => planComposition([provider('Core', [], never)], ['core']),
+        rejects('unsupported-capability', 'core'));
+    const conflicting = {
+        ...provider('z', [], never),
+        dependencies: [{ id: 'base', revision: 'r2' }],
+    };
+    assert.throws(() => planComposition([provider('a', ['base'], never),
+        conflicting, provider('base', [], never)], ['z', 'a']),
+        rejects('incompatible-dependency', 'base'));
+});
+
+test('Failed release preflight does not relinquish resources or invalidate a ready composition', () => {
+    let released = 0;
+    let fail = true;
+    const plan = planComposition([provider('component', [], (_, own) => {
+        own(() => { released += 1; }, () => {
+            if (fail) {
+                throw new Error('private guard failure');
+            }
+            return true;
         });
-        composition.release();
-    }
+        return { query: () => true };
+    })], ['component']);
+    const scope = plan.initialize();
+    assert.throws(() => scope.release(), rejects('release-blocked', 'component'));
+    assert.equal(scope.ready, true);
+    assert.equal(scope.interfaces.component.query(), true);
+    assert.equal(released, 0);
+    fail = false;
+    assert.deepEqual(scope.release(), []);
+    assert.equal(released, 1);
 });

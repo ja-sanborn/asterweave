@@ -45,6 +45,7 @@ Do not commit generated test reports or local verification artifacts. Protect co
 | --- | --- |
 | [Foundational Game Definition](gameDefinition.test.js) | DEV-00200 canonical representation, identity, explicit roles, relationships, nonmutation and reference definitions. |
 | [Core Composition](coreComposition.test.js) | DEV-00201 plans, dependency resolution, initialization, ownership, release and reference execution. |
+| [Notification Import Order](notificationImportOrder.test.js) | DEV-00201 reversed native module evaluation in a separately isolated test process. |
 | [Notification Scope](notificationScope.test.js) | DEV-00201 scoped delivery, ordering, payload protection, duplication, reentrancy and failure containment. |
 | [Infrastructure Tests](infrastructure/README.md) | Maintained verification of approved development configuration. |
 
