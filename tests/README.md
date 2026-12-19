@@ -44,6 +44,7 @@ Do not commit generated test reports or local verification artifacts. Protect co
 | Area | Responsibility |
 | --- | --- |
 | [Foundational Game Definition](gameDefinition.test.js) | DEV-00200 canonical representation, identity, explicit roles, relationships, nonmutation and reference definitions. |
+| [Canonical Definition Acceptance](gameDefinitionValidation.test.js) | DEV-00202 authoritative semantic, capability, compatibility, data integrity, diagnostics and resource-boundary verification. |
 | [Core Composition](coreComposition.test.js) | DEV-00201 plans, dependency resolution, initialization, ownership, release and reference execution. |
 | [Notification Import Order](notificationImportOrder.test.js) | DEV-00201 reversed native module evaluation in a separately isolated test process. |
 | [Notification Scope](notificationScope.test.js) | DEV-00201 scoped delivery, ordering, payload protection, duplication, reentrancy and failure containment. |

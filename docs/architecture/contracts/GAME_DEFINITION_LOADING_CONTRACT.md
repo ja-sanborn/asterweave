@@ -84,7 +84,11 @@ Approval: [DOC-00103 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 **Encryption limitations.** Successful decryption shall not establish authoritative definition validity or trust, and encrypted game definitions shall not imply guaranteed confidentiality, tamper prevention or protection against reverse engineering.
 
-**Implementation deferral.** Concrete diagnostic schemas, error codes, severity classifications, exception mechanisms, diagnostic collection strategies, source-location representations, resource limits and recovery algorithms shall remain subsequent detailed design responsibilities.
+**Implementation deferral.** Concrete diagnostic schemas, error codes, severity classifications, exception mechanisms, diagnostic collection strategies, source-location representations, representation-recovery resource limits and recovery algorithms shall remain subsequent detailed design responsibilities.
+
+**Canonical resource limits.** Apply the fixed initial acceptance safeguards defined by the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) regardless of source representation. Distinguish canonical acceptance resource failures from representation-specific resource failures. These limits do not replace parsing, conversion, decryption, physical acquisition or host security safeguards. Direct object validation is not a hostile-code sandbox.
+
+Approval: [DEV-00202 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877733).
 
 Apply the [definition acceptance and integrity obligations](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) also to loading and normalization. The engine remains responsible for authoritative acceptance; a successful normalization outcome is not game-instance readiness. Physical resource acquisition and applicable host or tool security remain outside portable engine responsibility.
 

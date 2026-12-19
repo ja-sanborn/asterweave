@@ -31,6 +31,8 @@ Do not introduce unapproved architectural structures, technologies or dependenci
 
 [coreComposition.js](coreComposition.js) provides explicit internal plan validation, dependency-first initialization and composition-owned resource release. [notificationScope.js](notificationScope.js) provides purpose-specific synchronous Observer interfaces. Both are internal interfaces governed by the [Core Composition and Collaboration Contract](../docs/architecture/contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md), not a supported public engine API.
 
+[gameDefinitionValidation.js](gameDefinitionValidation.js) provides internal authoritative canonical acceptance via `acceptGameDefinition(input, descriptors)`. A successful result contains a protected canonical definition and a validated composition plan, not a ready game instance. Rejections provide a structured diagnostic with category, path and reason; diagnostics avoid echoing arbitrary authored values. The trusted catalog is supplied independently of authored data. Without suitable actual providers, definitions requiring Look or Move are rejected. Test-only providers are not gameplay implementations. [definitionData.js](definitionData.js) supplies bounded canonical snapshots and defensive data checks. See [approved validation and integrity requirements](../docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md#authoritative-validation). These are not public engine APIs.
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)
