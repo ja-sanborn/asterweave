@@ -32,7 +32,7 @@ Preserve applicable licensing and attribution requirements. Do not commit privat
 - [Spatial definition](spatialDefinition.js): a world, two locations, a directional connection, player, character and an object with container participation.
 - [Non-spatial definition](nonSpatialDefinition.js): a character and an independent Look declaration, with no spatial organization.
 
-These in-memory definitions demonstrate the [canonical game definition contract](../docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md#foundational-canonical-structure) and [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). They are illustrative data, not playable games or evidence of supported format versions, capability execution or authoritative validation.
+These in-memory definitions demonstrate the [canonical game definition contract](../docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md#foundational-canonical-structure) and [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). They are illustrative data, not playable games or evidence of actual capability execution. DEV-00202 uses them to verify canonical acceptance with test-only providers; they require compatible actual providers before acceptance in gameplay.
 
 ```js
 import { createSpatialDefinition } from './spatialDefinition.js';

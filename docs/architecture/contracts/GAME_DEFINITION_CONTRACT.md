@@ -114,6 +114,10 @@ Canonical definition objects shall distinguish definition-only authored properti
 
 Approval: [DEV-00200 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749404079); [Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749448775); [Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749486686); [Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7749545782); [Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7750534830); [Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7754794977); [Decision 6.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755253411).
 
+**Initial validation subset.** Require at least one recognized role and no duplicate roles. Accept each of the seven roles individually and the combination of object and container, independently of declaration order. Defer other combinations until their semantics are approved. Restrict role configuration to explicitly declared roles and supported fields. The optional definition-only property `properties.material` accepts a string without establishing material-related gameplay mechanics. Reject unknown gameplay fields while preserving conforming extensible presentation data. The initial validity contract does not require any universal role or spatial hierarchy.
+
+Approval: [DEV-00202 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877036).
+
 ### Identity and reference conventions
 
 Each independently identifiable authored object shall have a required author-defined string identifier unique across the entire canonical game definition, regardless of gameplay role. Identifiers shall start with an ASCII letter and contain only ASCII letters, digits, hyphens and underscores. Identity comparisons shall use exact, case-sensitive string equality without implicit normalization or type coercion. Object identifiers shall remain unchanged during gameplay. Automatic generation, global uniqueness across games and nested identity namespaces are not required.
@@ -125,11 +129,15 @@ Foundational authored object references shall use the target object's canonical 
 | `roleConfig.location.worldId` | world | Optional, one |
 | `roleConfig.connection.fromLocationId` | location | Required for connections, one |
 | `roleConfig.connection.toLocationId` | location | Required for connections, one |
-| `initialConditions.locationId` | location | Where applicable, one |
+| `initialConditions.locationId` | location | Optional, one, for player, character, object or container roles |
 
 Fixed role-specific relationships shall reside within the applicable role configuration. Authored initial mutable relationships shall reside within initial conditions. World membership shall be optional and shall not require spatial organization in unrelated gameplay experiences. Each connection shall identify its origin and destination locations. Foundational connections shall be directional; reverse traversal shall not be implicitly established. Applicable entities shall support authored initial placement independently of subsequent runtime location changes. Each relationship fact shall have one authoritative authored representation; inverse associations and lookup indexes may be derived. Possession, containment, inventory and advanced traversal semantics remain deferred to their responsible development work.
 
 Approval: [DEV-00200 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7751969864); [Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7752083215); [Decision 2.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7752295225).
+
+Initial placement is optional for player, character, object and container roles only. When supplied, it shall reference a location. Configuration for connection roles requires both endpoint fields; location world membership remains optional. Restrict initial conditions to supported mutable initial information, without introducing possession or containment mechanics.
+
+Approval: [DEV-00202 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877036).
 
 **Implementation deferral.** Additional gameplay schemas, class models, physical organization and lookup algorithms remain subsequent detailed design or implementation responsibilities.
 
@@ -211,6 +219,10 @@ The initial independently declarable gameplay capabilities are `look` (Look) and
 
 Approval: [DEV-00200 Decision 4.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755112018); [Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909).
 
+**Initial declaration consistency.** A directional connection requires an explicit `move` declaration. World and location roles, initial entity placement, names, descriptions and container role alone do not inherently require either action. Neither action independently requires the other. Declaration alone imposes no additional player-count, starting-location or action-eligibility requirements; these belong to the responsible gameplay increments.
+
+Approval: [DEV-00202 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877426).
+
 **Implementation deferral.** Extension declaration details, additional capability identifiers, authoring assistance mechanisms, dependency-resolution algorithms, module mappings, additional compatibility expressions and compilation mechanisms remain subsequent detailed design responsibilities.
 
 Approval: [DOC-00103 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504712939).
@@ -253,7 +265,11 @@ Approval: [DOC-00103 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 **Trust boundaries.** Parsing, conversion, compilation, encryption, decryption, prior validation or first-party origin shall not independently establish trust.
 
-**Implementation deferral.** Additional gameplay schemas, validation algorithms, component interfaces, validation ordering, diagnostic representations, resource limits and validation optimization mechanisms remain subsequent detailed design responsibilities.
+**Initial capability resolution.** Coordinate acceptance with the approved [composition planning boundary](CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) using trusted internal provider descriptors. Reuse `planComposition()` rather than duplicate dependency validation. Reject unavailable, unsupported or incompatible requirements. Acceptance does not initialize providers, establish authoritative state or imply instance readiness. Test-only providers verify positive and negative composition outcomes before DEV-00206; they do not establish actual gameplay availability.
+
+Approval: [DEV-00202 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877426).
+
+**Implementation deferral.** Additional gameplay schemas, validation algorithms, component interfaces, validation ordering, diagnostic representations, additional resource limits and validation optimization mechanisms remain subsequent detailed design responsibilities.
 
 Approval: [DOC-00103 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504737591).
 
@@ -299,6 +315,10 @@ Approval: [DOC-00103 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 Approval: [DEV-00200 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7754794977); [Decision 3.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7754824325); [Decision 3.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755046857).
 
+**Initial format support.** Establish canonical definition format 1.0 as the initial acceptance target, applying the approved major and minimum-minor compatibility rules. This design does not independently establish verified compatibility.
+
+Approval: [DEV-00202 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877426).
+
 **Implementation deferral.** Global identity registries, automatic identifier generation, revision fingerprints, historical major-version support, extension compatibility expressions, deprecation policies, migration and saved-game compatibility determination remain subsequent detailed design responsibilities. Broader first-party release versioning governance is separate from this contract elaboration.
 
 Approval: [DOC-00103 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504760945).
@@ -320,6 +340,20 @@ Approval: [DEV-00200 Decision 5.1](https://github.com/ja-sanborn/asterweave/issu
 **Safe interpretation.** Loading and interpretation shall preserve the approved prohibition against arbitrary authored executable code and conform to applicable defensive coding requirements.
 
 **Resource protection.** Applicable loading and validation capabilities shall address excessive or otherwise unsupported processing and resource demands through proportionate safeguards.
+
+**Initial defensive data boundary.** Accept canonical data without mutating or freezing externally supplied objects. Protect all accepted nested information against modification through retained and returned references. Reject executable and noncanonical values, including functions, symbols, BigInt, undefined, non-finite numbers, accessor properties, sparse arrays, cycles, unsupported object types and noncanonical properties. Do not invoke authored accessors or interpret authored executable content. Direct JavaScript object acceptance is not a sandbox for hostile executable JavaScript; reflection on proxies may invoke traps. Host isolation of hostile code remains outside this boundary.
+
+**Initial resource safeguards.** Apply fixed engine-owned bounds to the entire definition, including presentation. Count the root as container depth one, each data value and each object property key toward the entry limit (array elements count as values), and all string data and object keys in UTF-16 code units.
+
+| Resource | Maximum |
+| --- | --- |
+| Nested container depth | 64 |
+| Total data values and property keys | 100,000 |
+| Aggregate string data including keys | 8,000,000 UTF-16 code units |
+
+These limits are defensive acceptance requirements, not performance guarantees. Verify boundaries empirically. Defer configuration of limits. Resource rejection shall be distinguishable from semantic validation, capability, compatibility and operational failure. Recoverable failures shall preserve previously accepted definitions and permit subsequent valid acceptance attempts.
+
+Approval: [DEV-00202 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877733).
 
 Shared failure classification, diagnostics, recovery and information protection are governed by the [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md#failures-and-diagnostics). Applicable acceptance checks do not depend on the original representation. The approved [System Architecture](../SYSTEM_ARCHITECTURE.md#security-and-trust-boundaries) governs the security responsibility boundary.
 
