@@ -84,6 +84,36 @@ const occupants = state.inspection.getLocationOccupants('Garden');
 
 The representative result is `committed`, with `Visitor` in the derived Garden membership. This structural change is not a Move action or a playable game. The original accepted definition retains the authored Hall placement. Independently initialized states remain isolated. Supply mutation and integrity-owner capabilities only to intended engine collaborators; immutable inspection results cannot change authoritative state. An unsafe state permits diagnostic status, not normal gameplay inspection or mutation. See [internal interfaces](../src/README.md), [State Contract](../docs/architecture/contracts/STATE_CONTRACT.md) and [verification](../tests/gameplayState.test.js).
 
+### Internal game instance lifecycle
+
+Reuse an actual accepted in-memory definition (such as the minimal example above without required capabilities) with the internal lifecycle controller:
+
+```js
+import { createGameInstance } from '../src/gameInstance.js';
+
+const created = createGameInstance(accepted);
+if (created.status === 'succeeded') {
+    const instance = created.instance;
+    const initialized = instance.initialize();
+    if (initialized.status === 'succeeded') {
+        const gameplay = instance.getGameplay();
+        gameplay.mutation.relocateEntities([{ entityId: 'Visitor', locationId: 'Garden' }]);
+        const restarted = instance.restart();
+        if (restarted.status === 'succeeded') {
+            const fresh = instance.getGameplay();
+            // Visitor is back in Hall; gameplay is now obsolete.
+            // Obtain fresh interfaces rather than reusing the preceding ones.
+            fresh.inspection.getEntityLocation('Visitor');
+            instance.conclude();
+        }
+    }
+    const released = instance.release();
+    // Inspect released.status and applicable diagnostics before claiming cleanup.
+}
+```
+
+The logical instance is initially not ready. Initialization creates independent runtime state and composition; restart retires the preceding execution, resets placement and establishes new guarded gameplay methods. Conclusion ends active participation; release is independent and terminal. Failed instances cannot resume gameplay; resource-release preflight may reject nondestructively. These are internal structural operations, not a playable game or a public engine API. See [lifecycle semantics](../docs/architecture/contracts/STATE_CONTRACT.md#initial-core-instance-lifecycle), [internal interfaces](../src/README.md) and [verification](../tests/gameInstance.test.js).
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)
