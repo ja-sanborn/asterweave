@@ -212,6 +212,37 @@ Approval: [DOC-00102 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 The initial state capability shall establish independently usable state from the authoritative acceptance boundary, with no readiness or restart orchestration. Structural mutation validity remains distinct from downstream semantic eligibility, interaction notification and public API responsibilities. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
 
+### Initial Core Instance Lifecycle
+
+For the initial core increment, creation and initialization are separate steps of establishing an independent instance. Creation requires an authentic successful definition acceptance result and binds its protected definition and compatible composition plan to a logical instance; no mutable gameplay state or runtime composition is acquired until explicit initialization. Establish independently owned authoritative state before initializing the runtime composition. Readiness requires successful initialization of applicable collaborators, state and integrity.
+
+| Operation | Created | Ready | Concluded | Failed | Released |
+| --- | --- | --- | --- | --- | --- |
+| Initialize | Allowed | Rejected | Rejected | Rejected | Rejected |
+| Gameplay participation | Rejected | Allowed | Rejected | Rejected | Rejected |
+| Restart | Rejected | Allowed | Allowed | Rejected | Rejected |
+| Conclude | Rejected | Allowed | No-op | Rejected | Rejected |
+| Release | Allowed | Allowed | Allowed | Allowed | No-op |
+
+These are logical conditions, not required enum values or a formal state-machine framework. Reject conflicting or reentrant lifecycle requests; suspend gameplay during transitions. Restart keeps logical instance identity, retires the preceding execution, then initializes fresh authored state and runtime collaborators. Conclusion retires gameplay-only resources, retaining the accepted definition, plan and logical identity required for restart or release. Release is terminal; no prior conclusion is required.
+
+| Failure | Required outcome |
+| --- | --- |
+| Invalid or conflicting request | Reject without changing the established condition. |
+| Nondestructive resource-release preflight rejection | Reject and preserve the preceding condition; never reinstate unsafe gameplay. |
+| Initialization failure or destructive restart failure | Contain and clean up applicable resources; fail closed. |
+| Unestablished authoritative integrity | Prohibit gameplay; mark failed. |
+| Conclusion cleanup failure | Continue applicable cleanup; mark failed and report diagnostics. |
+| Release cleanup failure | End participation; remain terminally released; report failure, not successful cleanup. |
+
+Failed instances permit release, not initialization, restart, conclusion or gameplay. No automatic repair or universal rollback is promised. Distinguish successful operations, rejection and failure via protected structured outcomes.
+
+Reuse existing state and composition interfaces. Share protected accepted definitions, immutable composition plans and compatible stateless functionality; scope initialized compositions, state, collaborators, derived information and subscriptions to each execution. Use established composition ownership registration, release guards and reverse-order cleanup. Guard lifecycle-managed gameplay participation by readiness, integrity, operation conditions and execution identity. Retired execution interfaces cannot revive on restart; detached immutable observations remain historical data only. Relinquish unnecessary instance-owned resources and references; never release legitimately shared borrowed resources or interfere with unrelated instances.
+
+Current authoritative mutable gameplay information remains entity placement. No post-game inspection, shared initialized composition manager, generic dependency injection, object pooling, public API signatures, completion evaluation, persistence, extension participation or host lifecycle is established by this increment.
+
+Approval: [DEV-00204 Decisions 1–4](https://github.com/ja-sanborn/asterweave/issues/204) and [ADR-00028](../decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md).
+
 ## Randomness, Time and Reproducibility
 
 | Concern | Responsibility |
