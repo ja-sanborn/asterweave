@@ -306,6 +306,8 @@ test('synchronous participation and lifecycle callbacks cannot reenter transitio
         scope.subscriber.subscribe('observer', 0, () => {
             observed.push(instance.conclude());
             observed.push(instance.restart());
+            assert.throws(() => instance.getGameplay().inspection.getPlacements(),
+                /gameplay-in-progress/);
             assert.equal(instance.getStatus().busy, true);
         });
         return { publish: () => scope.publisher.publish({ occurrence: 'example' }) };

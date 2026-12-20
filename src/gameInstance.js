@@ -183,6 +183,15 @@ export function createGameInstance(accepted) {
     }
 
     /**
+     * Select a named root without capturing an existing runtime interface.
+     * @param {string} id - Explicit root capability identifier.
+     * @returns {Function} Selector for the currently owned composition.
+     */
+    function rootSelector(id) {
+        return current => current.composition.interfaces[id];
+    }
+
+    /**
      * Obtain the current execution's narrow gameplay interfaces.
      * Provider methods remain subject to their trusted behavioral contracts.
      * @returns {object} Execution-bound inspection, mutation and root methods.
@@ -193,8 +202,7 @@ export function createGameInstance(accepted) {
         requireCurrent(identity);
         const capabilities = Object.freeze(Object.fromEntries(
             Object.entries(execution.composition.interfaces).map(([id, methods]) => [
-                id, guardMethods(identity, Object.keys(methods),
-                    current => current.composition.interfaces[id]),
+                id, guardMethods(identity, Object.keys(methods), rootSelector(id)),
             ])
         ));
         return Object.freeze({
