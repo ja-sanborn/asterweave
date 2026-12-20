@@ -35,6 +35,7 @@ The accepted decision does not establish implementation, integration, verificati
 
 ## Related Decisions and Documentation
 
+- [Initial entity-centric placement elaboration](ADR-00026_ENTITY_CENTRIC_AUTHORITATIVE_STATE_OWNERSHIP.md) — subsequent elaboration; no supersession.
 - [DOC-00100 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499010640); [DOC-00100 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499073202) — principal approvals.
 - [DOC-00100 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499129017) — related architectural boundaries.
 - [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499237847) — approved allocation and consolidation.

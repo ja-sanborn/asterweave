@@ -36,6 +36,10 @@ External representations of gameplay information, including saved-game data and 
 
 Approval: [DOC-00102 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501077680).
 
+### Initial placement scope
+
+For DEV-00203, each independent state shall own applicable entity placement keyed by canonical identity. Initialize supported player, character, object and container placement from validated `initialConditions.locationId`, preserving permitted absence and the protected definition. Location membership and entity presence shall derive from that same authority. Do not require spatial participation for unrelated definitions, change definition-only properties, or introduce possession, containment, additional scalar properties or generalized editing. Approval: [DEV-00203 Decision 1](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879371256); [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025).
+
 ## Inspection, Access and Mutation
 
 | Interaction | Purpose | Authoritative mutation permitted? |
@@ -85,6 +89,8 @@ State access for verification, diagnostics or integration shall preserve applica
 
 Approval: [DOC-00102 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501113245).
 
+For this increment, separate inspection and mutation capabilities shall be explicitly supplied and purpose-specific. Structured inspection results shall be immutable and detached, including nested references. Mutations shall enforce canonical identity, supported roles, destination references, value and relationship constraints. The underlying mutable representation shall remain private. Notifications shall not confer access authority. Approval: [DEV-00203 Decision 2](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879405496).
+
 ## Consistency and Failure Integrity
 
 Illustrative outcome distinctions:
@@ -132,6 +138,10 @@ When authoritative state integrity cannot be established following a failure, th
 State-management failures affecting one game instance shall not compromise the authoritative state integrity of independent game instances.
 
 Approval: [DOC-00102 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501151525).
+
+### Initial commitment and integrity boundary
+
+Validate and prepare interdependent placement changes privately before committing a coherent outcome. Reject conflicting or reentrant mutation during preparation and commitment. Do not invoke integrations or notification subscribers within this boundary; any subsequent applicable notification failure shall not invalidate a coherent committed outcome. Recoverable rejection shall preserve validity. If integrity cannot be established, mark the affected state unsafe and reject subsequent normal inspection and authoritative mutation; permit controlled diagnostic status without exposing untrustworthy gameplay facts. Independent states shall remain unaffected. Do not automatically reset or reconstruct state. Approval: [DEV-00203 Decision 3](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879432595); [DEV-00203 Decision 4](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879443165).
 
 ## Instance Lifecycle and Isolation
 
@@ -199,6 +209,8 @@ Invalid, repeated or failed lifecycle requests shall be handled according to doc
 Applicable lifecycle outcomes and readiness information shall be available through documented contracts without exposing uncontrolled access to internal state.
 
 Approval: [DOC-00102 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501183832).
+
+The initial state capability shall establish independently usable state from the authoritative acceptance boundary, with no readiness or restart orchestration. Structural mutation validity remains distinct from downstream semantic eligibility, interaction notification and public API responsibilities. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
 
 ## Randomness, Time and Reproducibility
 
@@ -293,6 +305,8 @@ Future authorized implementation verification addresses the following objectives
 - Decision 1.3: Demonstrate preservation of applicable invariants during single-component and cross-component operations; protection against unintended partial authoritative changes; correct handling of intentionally unsuccessful authored interactions and explicitly supported partial outcomes; accurate outcomes and notifications following successful or failed state changes; continued usability after recoverable failures and prevention of unsafe continuation after unrecoverable integrity failures; and failure containment across independent instances and participating extensions. These are behavioral objectives, not prescribed testing implementations.
 - Decision 1.4: Demonstrate multiple independent instances operating from the same authored definition; isolation of mutable gameplay state, extension state and instance-specific event participation; valid initial state and rejection of invalid readiness conditions; correct restart without obsolete gameplay information or duplicate subscriptions; distinction between authored completion, conclusion and release; resource cleanup without interference with unrelated instances; and containment of initialization, restart and lifecycle failures. No mandatory testing mechanisms, garbage-collection timing or numerical memory limits are established.
 - Decision 1.5: Demonstrate equivalent gameplay outcomes under controlled equivalent conditions; isolation of gameplay-affecting randomness and time between instances; independence from unintended host timing and presentation influences; nonmutating inspection and saved-game production; consistency of random and time-dependent consequences; correct restoration of applicable continuation conditions; and preservation of applicable semantics across first-party extensions and compiled engine distributions. No mandatory test-only APIs or specific randomness and time testing mechanisms.
+
+For DEV-00203, verification shall demonstrate initialization (including permitted absent placement), derived membership, definition preservation, immutable inspection results, controlled mutation and rejection, coordinated multi-entity placement commitment and rejection after a valid proposed change, recoverable and unsafe-continuation outcomes, and independent state isolation. Verify independently of lifecycle, gameplay actions, loaders, hosts and extensions. A coordinated placement verification is not a group-movement gameplay action. Approval: [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025).
 
 ## Related Documentation
 

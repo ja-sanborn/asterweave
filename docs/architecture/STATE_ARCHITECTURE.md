@@ -50,6 +50,12 @@ Host-managed information shall remain outside authoritative gameplay state unles
 
 Approval: [DOC-00102 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501077680).
 
+### Initial authoritative placement
+
+DEV-00203 establishes entity-centric authoritative placement keyed by canonical entity identity. Applicable player, character, object and container placement derives from accepted `initialConditions.locationId`; permitted absence stays absent. Player location and location membership are obtained from the same instance-owned facts, with presence derived. No general state store or mandatory spatial hierarchy follows. Authored properties (including material), possession, containment and other gameplay properties remain outside this increment.
+
+Approval: [DEV-00203 Decision 1](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879371256); [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025). See [ADR-00026](decisions/ADR-00026_ENTITY_CENTRIC_AUTHORITATIVE_STATE_OWNERSHIP.md).
+
 ## State Inspection, Access and Mutation
 
 Inspection, evaluation, mutation and notifications have different semantic purposes. An authored examine action may reveal a clue and update progression, whereas pure inspection does not. Components expose supported behavior and information rather than uncontrolled mutable access. Authorization concerns permitted engine behavior and authored rules, not authentication or role-based access control. Encapsulation does not guarantee isolation from hostile executable code sharing the execution environment.
@@ -67,6 +73,8 @@ State access and mutation boundaries shall apply consistently to core components
 State protection shall prevent unintended or unauthorized changes through supported interfaces without requiring a universal access service, centralized mutation controller or particular state protection mechanism.
 
 Approval: [DOC-00102 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501113245).
+
+For the initial state capability, expose separate purpose-specific inspection and mutation interfaces via explicit dependencies. Keep mutable placement private; structured inspection results are immutable and detached, including nested information. The state owner checks structural validity rather than authored action eligibility. A notification does not grant either capability. Approval: [DEV-00203 Decision 2](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879405496).
 
 ## Consistency and Failure Integrity
 
@@ -87,6 +95,8 @@ Failure containment shall preserve applicable authoritative state integrity, gam
 Consistency and failure-integrity guarantees shall remain independent of any particular transaction, rollback, state-copying or concurrency implementation.
 
 Approval: [DOC-00102 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501151525).
+
+The initial implementation privately validates and prepares interdependent placement changes before commitment. Reject interfering or reentrant mutation during preparation and commitment; invoke no external integration or notification subscribers within that boundary. Affected-state preparation is sufficient; no general transaction manager or complete state copying is required. Distinguish normal recoverable rejection from loss of established integrity. The affected owner rejects normal gameplay inspection and mutation when integrity cannot be established, retaining controlled diagnostic status; other states remain unaffected. Subsequent notification failure does not invalidate committed state. See [ADR-00027](decisions/ADR-00027_PREPARED_STATE_COMMITMENT_AND_FAILURE_INTEGRITY.md). Approval: [DEV-00203 Decision 3](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879432595); [DEV-00203 Decision 4](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879443165).
 
 ## Instance Lifecycle and Isolation
 
@@ -125,6 +135,8 @@ State lifecycle operations shall preserve applicable ownership, encapsulation, c
 Instance lifecycle and isolation guarantees shall remain independent of particular engine object structures, resource-sharing mechanisms or lifecycle state-machine implementations.
 
 Approval: [DOC-00102 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501183832).
+
+The initial authoritative state capability initializes from accepted definitions independently of readiness, restart, conclusion and release. DEV-00204 coordinates lifecycle; DEV-00205 evaluates semantic requests and consequences; DEV-00206 provides concrete observation, traversal and disclosure. State operations enforce structural invariants, not gameplay eligibility. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
 
 ## Randomness, Time and Reproducibility
 

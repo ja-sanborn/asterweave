@@ -47,7 +47,8 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00023 — Semantic Breakpoint Debugging and Isolated Playtesting](ADR-00023_SEMANTIC_BREAKPOINT_DEBUGGING_AND_ISOLATED_PLAYTESTING.md) | Accepted | None |
 | [ADR-00024 — Explicit Core Capability Composition](ADR-00024_EXPLICIT_CORE_CAPABILITY_COMPOSITION.md) | Accepted | None |
 | [ADR-00025 — Scoped Synchronous Core Collaboration](ADR-00025_SCOPED_SYNCHRONOUS_CORE_COLLABORATION.md) | Accepted | None |
-
+| [ADR-00026 — Entity-Centric Authoritative State Ownership](ADR-00026_ENTITY_CENTRIC_AUTHORITATIVE_STATE_OWNERSHIP.md) | Accepted | None |
+| [ADR-00027 — Prepared State Commitment and Failure Integrity](ADR-00027_PREPARED_STATE_COMMITMENT_AND_FAILURE_INTEGRITY.md) | Accepted | None |
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
 
