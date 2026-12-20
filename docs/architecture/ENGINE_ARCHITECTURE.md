@@ -338,6 +338,8 @@ An exclusive possession transfer must not leave the object simultaneously in the
 
 Approval: [DOC-00100 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499073202).
 
+DEV-00203 establishes independently initialized instance-owned placement, controlled inspection and mutation, coherent commitment and local integrity-status enforcement under the [State Architecture](STATE_ARCHITECTURE.md) and [State Contract](contracts/STATE_CONTRACT.md). Composition supplies applicable dependencies; DEV-00204 owns readiness and lifecycle, DEV-00205 coordinates eligible semantic requests and consequences, and DEV-00206 establishes observation and navigation. Structural state validity does not determine authored gameplay eligibility. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
+
 ## Interface and Integrity Boundaries
 
 The [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md) elaborates the common integration boundary, including applicable authored presentation data exposure and lifecycle access. Host converters are external consumers, not engine extensions; the portable engine is independent of their identities, implementations and presentation semantics. See the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md), [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).

@@ -32,6 +32,7 @@ This decision does not establish implementation, integration, verification, rele
 
 ## Related Decisions and Documentation
 
+- [Initial prepared commitment and local failure-integrity elaboration](ADR-00027_PREPARED_STATE_COMMITMENT_AND_FAILURE_INTEGRITY.md) — subsequent elaboration; no supersession.
 - [State Architecture](../STATE_ARCHITECTURE.md)
 - [State Contract](../contracts/STATE_CONTRACT.md)
 - [Saved-Game Contract](../contracts/SAVED_GAME_CONTRACT.md)
