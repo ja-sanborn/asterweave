@@ -274,7 +274,7 @@ Separate physical dispatchers or engine objects per instance are not required. I
 | Repeated lifecycle request | Apply documented lifecycle semantics |
 | Resource-release failure | Contain and communicate as applicable |
 
-The [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) specifies extension participation obligations. Detailed restart, restoration and release mechanisms remain deferred.
+The [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) specifies extension participation obligations. The initial core creation, readiness, restart, conclusion, release and failure conditions are established in [ADR-00028](decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md) and the [State Contract](contracts/STATE_CONTRACT.md#initial-core-instance-lifecycle). Restoration, extension lifecycle integration and concrete public API integration remain deferred.
 
 Approval: [DOC-00100 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499010640).
 
