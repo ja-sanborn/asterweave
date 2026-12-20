@@ -59,6 +59,31 @@ No index is cached, so deliberate authoring-time changes are reflected by subseq
 
 [coreComposition.js](coreComposition.js) supplies an illustrative composition using a read-only canonical reference query, explicit dependency closure and two independent notification recipients. Call `createReferenceComposition()`, request an object identity through `composition.interfaces.decision.request('Gate')`, inspect the separate decision/delivery and observer outcomes, then call `composition.release()`. Sample identities are not authored capability declarations, Look/Move functionality or a playable game.
 
+### Internal authoritative placement
+
+Use a minimal accepted in-memory definition and the internal state interfaces without creating a ready instance or providing a gameplay action implementation:
+
+```js
+import { acceptGameDefinition } from '../src/gameDefinitionValidation.js';
+import { createGameplayState } from '../src/gameplayState.js';
+
+const accepted = acceptGameDefinition({
+    gameId: 'Example', gameVersion: 'draft', formatVersion: { major: 1 },
+    requiredCapabilities: [], objects: [
+        { id: 'Hall', roles: ['location'] },
+        { id: 'Garden', roles: ['location'] },
+        { id: 'Visitor', roles: ['player'], initialConditions: { locationId: 'Hall' } },
+    ],
+});
+const state = createGameplayState(accepted);
+const result = state.mutation.relocateEntities([
+    { entityId: 'Visitor', locationId: 'Garden' },
+]);
+const occupants = state.inspection.getLocationOccupants('Garden');
+```
+
+The representative result is `committed`, with `Visitor` in the derived Garden membership. This structural change is not a Move action or a playable game. The original accepted definition retains the authored Hall placement. Independently initialized states remain isolated. Supply mutation and integrity-owner capabilities only to intended engine collaborators; immutable inspection results cannot change authoritative state. An unsafe state permits diagnostic status, not normal gameplay inspection or mutation. See [internal interfaces](../src/README.md), [State Contract](../docs/architecture/contracts/STATE_CONTRACT.md) and [verification](../tests/gameplayState.test.js).
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)

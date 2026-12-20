@@ -45,6 +45,7 @@ Do not commit generated test reports or local verification artifacts. Protect co
 | --- | --- |
 | [Foundational Game Definition](gameDefinition.test.js) | DEV-00200 canonical representation, identity, explicit roles, relationships, nonmutation and reference definitions. |
 | [Canonical Definition Acceptance](gameDefinitionValidation.test.js) | DEV-00202 authoritative semantic, capability, compatibility, data integrity, diagnostics and resource-boundary verification. |
+| [Authoritative Gameplay State](gameplayState.test.js) | DEV-00203 authentic acceptance, placement and absence, detached inspection, mutation constraints, atomicity, controlled integrity failure, isolation and notification separation. Trusted synthetic proxy probes exercise preparation failure and reentrancy without production test hooks; they do not establish hostile-JS isolation. |
 | [Core Composition](coreComposition.test.js) | DEV-00201 plans, dependency resolution, initialization, ownership, release and reference execution. |
 | [Notification Import Order](notificationImportOrder.test.js) | DEV-00201 reversed native module evaluation in a separately isolated test process. |
 | [Notification Scope](notificationScope.test.js) | DEV-00201 scoped delivery, ordering, payload protection, duplication, reentrancy and failure containment. |
