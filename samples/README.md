@@ -114,6 +114,43 @@ if (created.status === 'succeeded') {
 
 The logical instance is initially not ready. Initialization creates independent runtime state and composition; restart retires the preceding execution, resets placement and establishes new guarded gameplay methods. Conclusion ends active participation; release is independent and terminal. Failed instances cannot resume gameplay; resource-release preflight may reject nondestructively. These are internal structural operations, not a playable game or a public engine API. See [lifecycle semantics](../docs/architecture/contracts/STATE_CONTRACT.md#initial-core-instance-lifecycle), [internal interfaces](../src/README.md) and [verification](../tests/gameInstance.test.js).
 
+## Internal semantic interaction processing
+
+Representative usage (trusted internal verification behavior, not an authored capability):
+
+```js
+import { acceptGameDefinition } from '../src/gameDefinitionValidation.js';
+import { createGameInstance } from '../src/gameInstance.js';
+import { createInteractionProcessor } from '../src/gameplayInteraction.js';
+
+const accepted = acceptGameDefinition({
+    gameId: 'Example', gameVersion: 'draft', formatVersion: { major: 1 },
+    requiredCapabilities: [],
+    objects: [{ id: 'Token', roles: ['object'], name: 'Token' }],
+});
+if (accepted.accepted) {
+    const creation = createGameInstance(accepted);
+    if (creation.status === 'succeeded') {
+        const instance = creation.instance;
+        if (instance.initialize().status === 'succeeded') {
+            const query = createInteractionProcessor(instance, {
+                identity: 'fixture-query', kind: 'query',
+                validate: (inputs, context) => Object.keys(inputs).length === 1 &&
+                    context.resolve(inputs.id, 'object') !== undefined,
+                evaluate: (inputs, context) => ({
+                    classification: 'successful',
+                    information: { name: context.resolve(inputs.id).name },
+                }),
+            });
+            query({ identity: 'fixture-query', inputs: { id: 'Token' } });
+        }
+        instance.release();
+    }
+}
+```
+
+The query demonstrates real common processing with no spatial roles or authored capability declarations. It returns a protected successful outcome with zero placement changes and the explicitly permitted name. It cannot publish a gameplay occurrence. See the [executable verification fixtures](../tests/gameplayInteraction.test.js) for declared synthetic collaborators, atomic changes, unsuccessful outcomes, notification failure, reentrancy and isolation. The example identity is not a production gameplay action. Production Look/Move and public integration remain separate increments.
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)
