@@ -243,6 +243,10 @@ Current authoritative mutable gameplay information remains entity placement. No 
 
 Approval: [DEV-00204 Decisions 1–4](https://github.com/ja-sanborn/asterweave/issues/204) and [ADR-00028](../decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md).
 
+### Initial interaction participation and consequence boundary
+
+DEV-00205 extends controlled current-execution participation across the complete synchronous interaction, including notification delivery. Scoped authorized internal access expires on operation completion; reject conflicting lifecycle and independent gameplay requests while active. Prevent unsafe continuation at the existing state owner and lifecycle condition; clearing the operation guard never clears failed integrity. Preserve independent instances. Coordinate authorized placement changes through the existing atomic state-owner boundary, preserving prior coherent state on recoverable rejection. No new mutable fact, transaction framework or rollback capability is introduced. See the [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing). Approval: [DEV-00205 Decisions 2 and 5](https://github.com/ja-sanborn/asterweave/issues/205).
+
 ## Randomness, Time and Reproducibility
 
 | Concern | Responsibility |
