@@ -13,6 +13,7 @@
 - [Determinism and Ordering](#determinism-and-ordering)
 - [Gameplay Lifecycle](#gameplay-lifecycle)
 - [Architectural Boundaries](#architectural-boundaries)
+- [Initial semantic interaction foundation](#initial-semantic-interaction-foundation)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
 
@@ -167,6 +168,10 @@ The architecture shall not prescribe a particular random-number algorithm, seed 
 The engine interprets validated authored definitions, owns authoritative gameplay state and cooperates with hosts and applicable first-party extensions within approved boundaries. The host presents results and provides applicable platform services; the author defines game-specific behavior. The [State Architecture](STATE_ARCHITECTURE.md) governs state responsibilities; the [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and its contracts govern canonical definitions and applicable rule/expression representations; the [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) governs language responsibilities; and the [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) and its contracts govern public integration and host notification responsibilities. Concrete mechanics, language syntax, schemas, interfaces and algorithms remain subsequent detailed design work.
 
 Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
+
+## Initial semantic interaction foundation
+
+Use delegated coordination of explicitly identified requests, purpose-specific validation, domain eligibility and authorized consequences under the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing). A whole-interaction lifecycle guard permits authorized internal read-only evaluation and coherent state-owner commitment; established outcomes precede applicable notification delivery. Verification participants demonstrate reuse without new canonical gameplay capabilities, production Look/Move or mandatory spatial semantics. Approval: [DEV-00205 Decisions 1–7](https://github.com/ja-sanborn/asterweave/issues/205).
 
 ## Related Documentation
 

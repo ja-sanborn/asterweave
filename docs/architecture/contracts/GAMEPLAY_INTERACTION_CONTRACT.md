@@ -12,6 +12,7 @@
 - [Failure Handling and State Integrity](#failure-handling-and-state-integrity)
 - [Determinism and Ordering](#determinism-and-ordering)
 - [Lifecycle Participation](#lifecycle-participation)
+- [Initial common interaction processing](#initial-common-interaction-processing)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
 
@@ -166,6 +167,40 @@ Concluded or released game instances shall cease applicable active gameplay part
 See [Gameplay Architecture — Gameplay Lifecycle](../GAMEPLAY_ARCHITECTURE.md#gameplay-lifecycle) and [Engine Architecture](../ENGINE_ARCHITECTURE.md) for governing responsibility boundaries.
 
 Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
+
+## Initial common interaction processing
+
+The DEV-00205 increment establishes independently usable semantic processing using actual accepted definitions, composition, state and lifecycle. Trusted internal verification participants demonstrate spatial and nonspatial behavior; they do not establish production actions, authored condition/effect schemas or public APIs. Actual Look and Move remain DEV-00206 and public integration DEV-00207.
+
+### Request and participation
+
+Identify semantic actions and queries explicitly with purpose-specific inputs, references, roles and required capabilities. Use exact canonical identifiers, current accepted definitions and relevant composition participation; neither an authored declaration nor an initialized dependency independently authorizes unrelated behavior. Foundational queries require no unrelated gameplay declaration, but remain subject to explicit authorization and disclosure. Reject malformed, unsupported, unavailable and lifecycle-ineligible requests without unintended consequences.
+
+Guard the entire synchronous interaction through notification delivery, rejecting competing same-instance operations and stale execution/operation interfaces. Authorized narrow internal collaboration may participate within the guard. Release operation access upon completion and preserve failed integrity conditions. Independent instances remain independent.
+
+### Delegated eligibility and consequences
+
+Common processing coordinates explicit domain responsibilities; domain semantics and eligibility remain with responsible participants. Evaluate current conditions using read-only protected information, without mutation or competing authority. No universal dispatcher, policy framework or domain-specific hierarchy is required.
+
+Prepare applicable circumstance-specific consequences before committing them through the established state owner. Initial mutable facts remain entity placement; use its atomic multi-entity batch and reject conflicting proposed changes. Successful and valid unsuccessful or unavailable interactions may establish only explicitly supported consequences associated with their respective circumstances. Pure queries, invalid or unsupported requests, capability admission or lifecycle rejection and pre-commit engine failure do not authorize mutations. Preserve coherent state, or prevent unsafe continuation where integrity cannot be established.
+
+### Outcomes and notifications
+
+| Semantic classification | Meaning |
+| --- | --- |
+| Successful | Supported behavior established |
+| Unsuccessful | Valid attempt did not accomplish its intended objective |
+| Unavailable | Supported behavior unavailable under applicable conditions |
+| Invalid | Invalid inputs or references |
+| Unsupported | Semantic behavior unrecognized or unimplemented |
+| Rejected | Lifecycle or operation participation prohibits processing |
+| Engine failure | Internal processing or integrity failure prevents normal completion |
+
+Communicate actual committed consequences, applicable semantic information, authored feedback and protected diagnostics separately; do not synthesize authored feedback. Return detached protected information, not authoritative references or executable capabilities. Preserve disclosure even in diagnostics, including protection against revealing ineligible entity existence. Distinguish recoverable failures from failed integrity. Concrete public representation is deferred.
+
+Publish applicable established occurrences after authoritative establishment, outside private state preparation and commitment but inside interaction participation. Pure information queries, invalid/unsupported requests, capability or lifecycle rejection and unestablished occurrences do not generate gameplay notifications. A supported unsuccessful or unavailable interaction may establish an occurrence without mutation. Reuse scoped synchronous notification delivery of detached immutable permitted data, in explicit local order, with separate delivery diagnostics and no automatic retry or mutation authority. A notification failure does not invalidate an established coherent outcome. Retire execution-owned scopes and prevent cross-instance interference.
+
+Approval: [Decision 1](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969768877); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969800393); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969831601); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969862935); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969896496); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969937898); [Decision 7](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969979060). See [ADR-00029](../decisions/ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md) and [ADR-00030](../decisions/ADR-00030_COHERENT_INTERACTION_OUTCOMES.md).
 
 ## Related Documentation
 
