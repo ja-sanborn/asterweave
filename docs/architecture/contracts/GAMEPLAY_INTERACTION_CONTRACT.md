@@ -205,7 +205,7 @@ Approval: [Decision 1](https://github.com/ja-sanborn/asterweave/issues/205#issue
 
 ## Initial world observation and navigation
 
-DEV-00206 establishes the approved bounded exploration design using the existing canonical data, composition, authoritative placement, lifecycle and common semantic interaction processing. Production Look and Move are independently declarable; no host input syntax, public signature, rule engine or new mutable fact is specified. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored fields and [conditional player requirements](GAME_DEFINITION_CONTRACT.md#capability-declarations). Actual providers and verification remain the responsibility of DEV-00206.
+DEV-00206 establishes the approved bounded exploration design using the existing canonical data, composition, authoritative placement, lifecycle and common semantic interaction processing. Production Look and Move are independently declarable; no host input syntax, public signature, rule engine or new mutable fact is specified. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored fields and [conditional player requirements](GAME_DEFINITION_CONTRACT.md#capability-declarations). DEV-00206 supplies actual providers and contract-derived verification; see the [internal interfaces](../../../src/README.md#initial-world-observation-and-navigation) and [exploration verification](../../../tests/spatialExploration.test.js).
 
 ### Player, presence and disclosure
 

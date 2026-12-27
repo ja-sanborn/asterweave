@@ -132,7 +132,7 @@ The DEV-00206 design extends the previously approved validation subset with the 
 
 Use common properties once for an allowed object/container combination. Reject incompatible role/field combinations, unknown gameplay fields and invalid types; do not coerce values. The existing required directional endpoints remain required independently of optional fields. The defaults do not independently establish presence, disclosure, traversal, action participation or authority; visibility and traversability apply to Move without requiring Look. Authored feedback is literal content applicable only to its supported circumstance, not an instruction or condition. Evaluation, disclosure and outcomes are governed by the [initial exploration interaction contract](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation). No additional mutable state, generalized expressions or new roles are established.
 
-Approval: DEV-00206 [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358) and [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979). These provisions establish approved design, not verified acceptance behavior.
+Approval: DEV-00206 [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358) and [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979). The authoritative acceptance implementation enforces these requirements; see the [exploration verification suite](../../../tests/spatialExploration.test.js).
 
 ### Identity and reference conventions
 
