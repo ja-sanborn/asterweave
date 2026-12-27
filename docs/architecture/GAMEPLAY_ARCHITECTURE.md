@@ -14,6 +14,7 @@
 - [Gameplay Lifecycle](#gameplay-lifecycle)
 - [Architectural Boundaries](#architectural-boundaries)
 - [Initial semantic interaction foundation](#initial-semantic-interaction-foundation)
+- [Initial spatial exploration](#initial-spatial-exploration)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
 
@@ -172,6 +173,12 @@ Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 ## Initial semantic interaction foundation
 
 Use delegated coordination of explicitly identified requests, purpose-specific validation, domain eligibility and authorized consequences under the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing). A whole-interaction lifecycle guard permits authorized internal read-only evaluation and coherent state-owner commitment; established outcomes precede applicable notification delivery. Verification participants demonstrate reuse without new canonical gameplay capabilities, production Look/Move or mandatory spatial semantics. Approval: [DEV-00205 Decisions 1–7](https://github.com/ja-sanborn/asterweave/issues/205).
+
+## Initial spatial exploration
+
+DEV-00206 elaborates reusable Look and Move domain responsibilities over accepted canonical definitions, authoritative placement and the existing common interaction participation and commitment boundaries. Identify the acting player from validated authored identity, evaluate disclosure and eligibility using current state plus bounded immutable authored configuration, and provide context-specific protected observation or explicit directional traversal outcomes. Look is read-only; Move establishes actual authorized placement changes when needed and notifies only established traversal. Neither action requires the other, and unrelated nonspatial experiences remain valid. The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored configuration, and the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) governs domain semantics; no new authoritative model, mutable fact or host-specific processing. Broader exploration extends these responsibilities without duplicating initial actions; deeper examination remains subsequent approved design.
+
+Approval: [DEV-00206 Decisions 1–7](https://github.com/ja-sanborn/asterweave/issues/206); [ADR-00031](decisions/ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md). Design approval does not establish implementation or verification.
 
 ## Related Documentation
 

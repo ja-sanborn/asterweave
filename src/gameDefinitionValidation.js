@@ -150,17 +150,36 @@ function validateObject(object, path) {
     path + '.roles', 'Unsupported role combination.');
     optionalString(object, 'name', path);
     if (Object.hasOwn(object, 'properties')) {
-        record(object.properties, path + '.properties', ['material']);
+        const entity = declared.some(role => ['character', 'object', 'container'].includes(role));
+        const fields = ['material', ...(entity || declared.includes('connection') ? ['visible'] : []),
+            ...(entity ? ['accessible'] : [])];
+        record(object.properties, path + '.properties', fields);
+        for (const key of ['visible', 'accessible']) {
+            if (Object.hasOwn(object.properties, key)) {
+                requireValid(typeof object.properties[key] === 'boolean', path + '.properties.' + key,
+                    'Expected a Boolean.');
+            }
+        }
         optionalString(object.properties, 'material', path + '.properties');
     }
     const config = Object.hasOwn(object, 'roleConfig') ? object.roleConfig : {};
     record(config, path + '.roleConfig', declared);
     for (const role of declared) {
         if (role === 'connection' || Object.hasOwn(config, role)) {
-            const fields = role === 'connection' ? ['fromLocationId', 'toLocationId'] :
+            const fields = role === 'connection' ? ['fromLocationId', 'toLocationId', 'traversable',
+                'successFeedback', 'unavailableFeedback'] :
                 role === 'location' ? ['worldId'] : [];
             record(Object.hasOwn(config, role) ? config[role] : undefined,
-                path + '.roleConfig.' + role, fields, role === 'connection' ? fields : []);
+                path + '.roleConfig.' + role, fields,
+                role === 'connection' ? ['fromLocationId', 'toLocationId'] : []);
+            if (role === 'connection') {
+                if (Object.hasOwn(config.connection, 'traversable')) {
+                    requireValid(typeof config.connection.traversable === 'boolean',
+                        path + '.roleConfig.connection.traversable', 'Expected a Boolean.');
+                }
+                optionalString(config.connection, 'successFeedback', path + '.roleConfig.connection');
+                optionalString(config.connection, 'unavailableFeedback', path + '.roleConfig.connection');
+            }
         }
     }
     if (Object.hasOwn(object, 'initialConditions')) {
@@ -197,6 +216,12 @@ function validateRelationships(definition) {
         validateObject(object, path);
         requireValid(!index.has(object.id), path + '.id', 'Duplicate object identity.');
         index.set(object.id, object);
+    }
+    if (definition.requiredCapabilities.some(id => id === 'look' || id === 'move')) {
+        const players = definition.objects.filter(object => hasRole(object, 'player'));
+        requireValid(players.length === 1, '$.objects', 'Exploration requires exactly one player.');
+        requireValid(Object.hasOwn(players[0].initialConditions ?? {}, 'locationId'),
+            '$.objects', 'Exploration requires an initial player location.');
     }
     for (const [position, object] of definition.objects.entries()) {
         const path = '$.objects[' + position + ']';

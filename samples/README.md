@@ -30,9 +30,9 @@ Preserve applicable licensing and attribution requirements. Do not commit privat
 ### Foundational game definitions
 
 - [Spatial definition](spatialDefinition.js): a world, two locations, a directional connection, player, character and an object with container participation.
-- [Non-spatial definition](nonSpatialDefinition.js): a character and an independent Look declaration, with no spatial organization.
+- [Non-spatial definition](nonSpatialDefinition.js): a character with no spatial organization or spatial capability declaration.
 
-These in-memory definitions demonstrate the [canonical game definition contract](../docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md#foundational-canonical-structure) and [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). They are illustrative data, not playable games or evidence of actual capability execution. DEV-00202 uses them to verify canonical acceptance with test-only providers; they require compatible actual providers before acceptance in gameplay.
+These predecessor in-memory definitions demonstrate the [canonical game definition contract](../docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md#foundational-canonical-structure) and [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). They are illustrative data, not playable games or evidence of actual capability execution. DEV-00202 uses them to verify canonical acceptance with test-only providers; they require compatible actual providers before acceptance in gameplay.
 
 ```js
 import { createSpatialDefinition } from './spatialDefinition.js';
@@ -149,7 +149,35 @@ if (accepted.accepted) {
 }
 ```
 
-The query demonstrates real common processing with no spatial roles or authored capability declarations. It returns a protected successful outcome with zero placement changes and the explicitly permitted name. It cannot publish a gameplay occurrence. See the [executable verification fixtures](../tests/gameplayInteraction.test.js) for declared synthetic collaborators, atomic changes, unsuccessful outcomes, notification failure, reentrancy and isolation. The example identity is not a production gameplay action. Production Look/Move and public integration remain separate increments.
+The query demonstrates real common processing with no spatial roles or authored capability declarations. It returns a protected successful outcome with zero placement changes and the explicitly permitted name. It cannot publish a gameplay occurrence. See the [executable verification fixtures](../tests/gameplayInteraction.test.js) for declared synthetic collaborators, atomic changes, unsuccessful outcomes, notification failure, reentrancy and isolation. The example identity is not a production gameplay action. Production Look and Move use the same processing boundary; public integration remains separate.
+
+## Initial exploration example
+
+[explorationDefinition.js](explorationDefinition.js) constructs a fresh in-memory authored world with visible, inaccessible and hidden entities, independent directional connections, a traversal restriction, a self-connection and cross-world traversal. The no-capability nonspatial example remains valid without a player or location. A definition declaring either exploration action requires exactly one placed player.
+
+```js
+import { createExplorationDefinition } from './samples/explorationDefinition.js';
+import { acceptGameDefinition } from './src/gameDefinitionValidation.js';
+import { createGameInstance } from './src/gameInstance.js';
+import { createExplorationDescriptors, createLookProcessor, createMoveProcessor }
+    from './src/spatialExploration.js';
+
+const accepted = acceptGameDefinition(createExplorationDefinition(), createExplorationDescriptors());
+const { instance } = createGameInstance(accepted);
+instance.initialize();
+const look = createLookProcessor(instance);
+const move = createMoveProcessor(instance);
+look({ identity: 'look', inputs: {} });
+look({ identity: 'look', inputs: { targetId: 'Lantern' } });
+move({ identity: 'move', inputs: { connectionId: 'Gate' } });
+move({ identity: 'move', inputs: { connectionId: 'Door' } });
+look({ identity: 'look', inputs: {} });
+instance.restart();
+createLookProcessor(instance)({ identity: 'look', inputs: {} });
+instance.release();
+```
+
+Surroundings Look discloses Study, Lantern, a limited Cabinet acknowledgment and visible outgoing connections without destination references. Specific Lantern inspection includes brass material; Cabinet inspection is Unavailable. Gate Move is Unavailable with authored feedback; Door Move succeeds and establishes Garden placement. The subsequent Look observes Garden and restart restores Study. See the [executable verification](../tests/spatialExploration.test.js) and [exploration contract](../docs/architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation). These internal requests do not establish public API signatures, JSON loading or command parsing.
 
 ## Related Documentation
 
