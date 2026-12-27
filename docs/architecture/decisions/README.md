@@ -52,6 +52,7 @@ Follow explicit approved supersession and applicable subject-specific documentat
 | [ADR-00028 — Controlled Game Instance Lifecycle](ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md) | Accepted | None |
 | [ADR-00029 — Delegated Interaction Participation](ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md) | Accepted | None |
 | [ADR-00030 — Coherent Interaction Outcomes](ADR-00030_COHERENT_INTERACTION_OUTCOMES.md) | Accepted | None |
+| [ADR-00031 — Bounded Authoritative Spatial Exploration](ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md) | Accepted | None |
 
 Maintain the catalog in ascending identifier order in accordance with the [Documentation Standards](../../development/DOCUMENTATION_STANDARDS.md).
 

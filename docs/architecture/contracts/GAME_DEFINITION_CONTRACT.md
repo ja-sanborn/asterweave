@@ -118,6 +118,22 @@ Approval: [DEV-00200 Decision 1.1](https://github.com/ja-sanborn/asterweave/issu
 
 Approval: [DEV-00202 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877036).
 
+### Initial exploration configuration
+
+The DEV-00206 design extends the previously approved validation subset with the following optional definition-only fields. All are immutable authored information, not initial mutable facts or executable conditions.
+
+| Field | Type | Applicable roles | Default when absent |
+| --- | --- | --- | --- |
+| `properties.visible` | Boolean | character, object, container, connection | true |
+| `properties.accessible` | Boolean | character, object, container | true |
+| `roleConfig.connection.traversable` | Boolean | connection | true |
+| `roleConfig.connection.successFeedback` | String | connection | Omitted |
+| `roleConfig.connection.unavailableFeedback` | String | connection | Omitted |
+
+Use common properties once for an allowed object/container combination. Reject incompatible role/field combinations, unknown gameplay fields and invalid types; do not coerce values. The existing required directional endpoints remain required independently of optional fields. The defaults do not independently establish presence, disclosure, traversal, action participation or authority; visibility and traversability apply to Move without requiring Look. Authored feedback is literal content applicable only to its supported circumstance, not an instruction or condition. Evaluation, disclosure and outcomes are governed by the [initial exploration interaction contract](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation). No additional mutable state, generalized expressions or new roles are established.
+
+Approval: DEV-00206 [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358) and [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979). These provisions establish approved design, not verified acceptance behavior.
+
 ### Identity and reference conventions
 
 Each independently identifiable authored object shall have a required author-defined string identifier unique across the entire canonical game definition, regardless of gameplay role. Identifiers shall start with an ASCII letter and contain only ASCII letters, digits, hyphens and underscores. Identity comparisons shall use exact, case-sensitive string equality without implicit normalization or type coercion. Object identifiers shall remain unchanged during gameplay. Automatic generation, global uniqueness across games and nested identity namespaces are not required.
@@ -135,7 +151,7 @@ Fixed role-specific relationships shall reside within the applicable role config
 
 Approval: [DEV-00200 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7751969864); [Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7752083215); [Decision 2.3](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7752295225).
 
-Initial placement is optional for player, character, object and container roles only. When supplied, it shall reference a location. Configuration for connection roles requires both endpoint fields; location world membership remains optional. Restrict initial conditions to supported mutable initial information, without introducing possession or containment mechanics.
+Initial placement is supported for player, character, object and container roles only. When supplied, it shall reference a location. The conditional placed-player requirement for declared initial exploration is governed by [capability declarations](#capability-declarations); otherwise placement remains optional. Configuration for connection roles requires both endpoint fields; location world membership remains optional. Restrict initial conditions to supported mutable initial information, without introducing possession or containment mechanics.
 
 Approval: [DEV-00202 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877036).
 
@@ -219,9 +235,9 @@ The initial independently declarable gameplay capabilities are `look` (Look) and
 
 Approval: [DEV-00200 Decision 4.1](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755112018); [Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909).
 
-**Initial declaration consistency.** A directional connection requires an explicit `move` declaration. World and location roles, initial entity placement, names, descriptions and container role alone do not inherently require either action. Neither action independently requires the other. Declaration alone imposes no additional player-count, starting-location or action-eligibility requirements; these belong to the responsible gameplay increments.
+**Initial declaration consistency.** A directional connection requires an explicit `move` declaration. World and location roles, initial entity placement, names, descriptions, container role and common entity eligibility properties alone do not inherently require either action. Neither action independently requires the other. For the DEV-00206 bounded spatial capabilities, a definition declaring `look` or `move` shall contain exactly one object declaring the player role, with valid `initialConditions.locationId` referencing a location. Resolve that player from the accepted definition; ongoing placement belongs to authoritative state. No additional world, connection or unrelated entity role is required merely to support observation. Definitions declaring neither capability retain existing nonspatial validity. Player switching and multiple-player participation remain deferred. This resolves the DEV-00202 player-count and starting-location deferral.
 
-Approval: [DEV-00202 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877426).
+Approval: [DEV-00202 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877426); DEV-00206 [Decision 1](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128493331) and [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358).
 
 **Implementation deferral.** Extension declaration details, additional capability identifiers, authoring assistance mechanisms, dependency-resolution algorithms, module mappings, additional compatibility expressions and compilation mechanisms remain subsequent detailed design responsibilities.
 
@@ -265,7 +281,7 @@ Approval: [DOC-00103 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 **Trust boundaries.** Parsing, conversion, compilation, encryption, decryption, prior validation or first-party origin shall not independently establish trust.
 
-**Initial capability resolution.** Coordinate acceptance with the approved [composition planning boundary](CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) using trusted internal provider descriptors. Reuse `planComposition()` rather than duplicate dependency validation. Reject unavailable, unsupported or incompatible requirements. Acceptance does not initialize providers, establish authoritative state or imply instance readiness. Test-only providers verify positive and negative composition outcomes before DEV-00206; they do not establish actual gameplay availability.
+**Initial capability resolution.** Coordinate acceptance with the approved [composition planning boundary](CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) using trusted internal provider descriptors. Reuse `planComposition()` rather than duplicate dependency validation. Reject unavailable, unsupported or incompatible requirements. Acceptance does not initialize providers, establish authoritative state or imply instance readiness. Test-only providers verify positive and negative composition outcomes for the predecessor increment; they do not establish actual gameplay availability. DEV-00206 requires compatible actual Look and Move providers independently, with the exploration-specific canonical checks above enforced by the same authoritative acceptance boundary.
 
 Approval: [DEV-00202 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877426).
 

@@ -13,6 +13,7 @@
 - [Determinism and Ordering](#determinism-and-ordering)
 - [Lifecycle Participation](#lifecycle-participation)
 - [Initial common interaction processing](#initial-common-interaction-processing)
+- [Initial world observation and navigation](#initial-world-observation-and-navigation)
 - [Related Documentation](#related-documentation)
 - [Contributors](#contributors)
 
@@ -201,6 +202,59 @@ Communicate actual committed consequences, applicable semantic information, auth
 Publish applicable established occurrences after authoritative establishment, outside private state preparation and commitment but inside interaction participation. Pure information queries, invalid/unsupported requests, capability or lifecycle rejection and unestablished occurrences do not generate gameplay notifications. A supported unsuccessful or unavailable interaction may establish an occurrence without mutation. Reuse scoped synchronous notification delivery of detached immutable permitted data, in explicit local order, with separate delivery diagnostics and no automatic retry or mutation authority. A notification failure does not invalidate an established coherent outcome. Retire execution-owned scopes and prevent cross-instance interference.
 
 Approval: [Decision 1](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969768877); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969800393); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969831601); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969862935); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969896496); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969937898); [Decision 7](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969979060). See [ADR-00029](../decisions/ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md) and [ADR-00030](../decisions/ADR-00030_COHERENT_INTERACTION_OUTCOMES.md).
+
+## Initial world observation and navigation
+
+DEV-00206 establishes the approved bounded exploration design using the existing canonical data, composition, authoritative placement, lifecycle and common semantic interaction processing. Production Look and Move are independently declarable; no host input syntax, public signature, rule engine or new mutable fact is specified. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored fields and [conditional player requirements](GAME_DEFINITION_CONTRACT.md#capability-declarations). Actual providers and verification remain the responsibility of DEV-00206.
+
+### Player, presence and disclosure
+
+Resolve the sole validated player from the accepted definition; obtain the current location exclusively from authoritative state. Derive colocated entity presence from state and outgoing connections from exact canonical endpoint references. Evaluate current eligibility read-only within whole-interaction participation for each request; do not use host assertions or cached information as authority. The optional authored visibility, accessibility and traversability flags are distinct and do not independently establish eligibility, placement or capability admission. Hidden entities are not disclosed; hidden connections cannot be traversed. A visible inaccessible entity may be acknowledged only by canonical identity, optional name and inaccessibility indication (no restricted descriptions, roles, properties or relationships).
+
+Use disclosure-scoped semantic references. Hidden, nonlocal and nonexistent targets are indistinguishable Invalid interaction references under equivalent participation conditions: no target information, target echo, differentiating feedback, consequences, notifications or diagnostic distinctions. Malformed inputs may receive appropriate input diagnostics without disclosing target existence. A disclosable but inaccessible entity is Unavailable for targeted inspection; a disclosable nontraversable outgoing connection is Unavailable for Move. Preserve common lifecycle, capability, unsupported behavior and engine-failure distinctions. Never expose complete canonical objects, private references, arbitrary presentation data, authored initial placement or unrestricted relationships; no remembered knowledge or discovery history is established.
+
+Approval: DEV-00206 [Decision 1](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128493331), [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358) and [Decision 3](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128553379).
+
+### Look
+
+Require independently declared compatible Look participation. Omitted target requests surroundings; an explicit exact canonical target requests specific inspection. A supplied malformed target, including null or an empty identifier, is not omission. Eligible specific targets are the acting player, current location, present visible accessible character/object/container, and visible outgoing connection. A nontraversable but visible outgoing connection may be inspected; world objects, remote locations and other outside-scope references are not eligible.
+
+| Information | Surroundings | Specific eligible target |
+| --- | --- | --- |
+| Canonical identity, optional name and applicable roles | Yes | Yes |
+| Authored short description | If present | If present |
+| Authored long description | Current location only | If present |
+| Supported descriptive properties (material) | No | If applicable and present |
+| Visible entity summaries and outgoing connections | Yes | No |
+| Permitted eligibility information | Yes | Yes |
+| Hidden entity or undisclosed destination information | No | No |
+
+The limited acknowledgment rule above overrides the general information table for visible inaccessible entities. Return current-location information and permitted entity and connection summaries in deterministic canonical authored order; omit absent authored content without inventing names, descriptions or feedback. Do not expose remote destination information merely because a connection is visible or traversable. Eligibility information is not a standing authorization. Look is one pure information operation, with no placement changes or gameplay occurrence notifications. Deeper examination, contents/possessions inspection, arbitrary presentation exposure and public interface details remain subsequent work.
+
+Approval: DEV-00206 [Decision 3](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128553379) and [Decision 4](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128587227).
+
+### Move
+
+Require independently declared compatible Move participation and an explicit exact canonical connection reference. Validate the disclosed connection originates at the player's current authoritative location, is visible and permits traversal; resolve its destination from the accepted definition, never from a host-provided destination or actor. No prior Look is required. Allow parallel connections, connections between locations in different or absent worlds, and self-connections; never infer reverse traversal or automatically substitute a route. World membership remains optional.
+
+A distinct destination requires actual authorized coherent player placement commitment through the established state owner; an eligible self-connection establishes successful traversal without a placement mutation. Only the player's placement may change. Invalid, unavailable or unsupported movement and pre-establishment failures authorize no changes. Preserve unrelated placement, authored definitions, lifecycle integrity and instance isolation. No direction vocabulary, coordinates, pathfinding, group movement, costs or additional mutable facts.
+
+| Circumstance | Outcome |
+| --- | --- |
+| Successfully established eligible traversal to distinct destination | Successful, actual player placement changes |
+| Successfully established eligible self-traversal | Successful, zero placement changes |
+| Visible outgoing connection with authored traversal restriction | Unavailable, zero placement changes |
+| Hidden, nonlocal or nonexistent connection | Invalid reference, zero placement changes, equivalent protected rejection |
+
+Approval: DEV-00206 [Decision 5](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128616232).
+
+### Exploration outcomes, feedback and occurrences
+
+Reuse all seven common classifications. No distinct unsuccessful exploration mechanic is introduced solely to exercise that general classification. Successful Move conveys the selected connection identity and established current location identity, without automatically executing Look or exposing full destination information. Report actual placement changes separately. Unavailable targets return only permitted acknowledgments/eligibility information and no undisclosed destination. For actual established traversal return applicable authored success feedback if supplied; for an admitted visible outgoing connection restricted by authored traversal configuration return applicable unavailable feedback if supplied. Do not select either for invalid/unsupported requests, capability/lifecycle rejection or engine failures. Do not synthesize feedback. Authored text is author-controlled; the engine governs when it is disclosed, not narrative spoiler interpretation. Keep feedback independent of diagnostics.
+
+Publish one applicable connection-traversed occurrence for each established successful Move (including eligible self-traversal) through the existing scoped synchronous Observer boundary after coherence. Do not report a location change for unchanged placement; no occurrence for pure Look, unavailable Move, invalid/unsupported requests, admission rejection or pre-establishment failure. Preserve protected existing occurrence representations without additional private entity/destination payloads; publication is not disclosure or mutation authority. Preserve established outcome and commitment on delivery failure, with independent delivery diagnostics, no automatic retry and current-execution isolation. No public event interface or generalized consequences.
+
+Approval: DEV-00206 [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979). See [ADR-00031](../decisions/ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md).
 
 ## Related Documentation
 

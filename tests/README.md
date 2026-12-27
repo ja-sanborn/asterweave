@@ -55,6 +55,10 @@ Do not commit generated test reports or local verification artifacts. Protect co
 
 Use the canonical full-suite and applicable focused execution procedures in [Development and Testing Infrastructure](../docs/development/DEVELOPMENT_INFRASTRUCTURE.md). The infrastructure tests do not establish implemented engine behavior.
 
+### Initial exploration verification design (pending implementation)
+
+Derive independent expected outcomes from the [approved DEV-00206 decisions](https://github.com/ja-sanborn/asterweave/issues/206) and [initial exploration contract](../docs/architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation). Verify conditional single placed-player acceptance, optional field defaults/types/role applicability, independent capability participation with actual providers, nonspatial valid definitions, surroundings and targeted Look, deterministic authored-order permitted data, limited inaccessible acknowledgment and equivalent protected hidden/nonlocal/nonexistent rejection, directional/parallel/self/cross-world traversal, denied movement, actual player placement only, authored feedback applicability, occurrence delivery and failure containment, restart/stale execution, isolation, and definition preservation. Reconcile predecessor fixtures (including nonspatial Look declarations) with the evolved validation contract without weakening their original verification intent. Use actual approved native testing infrastructure; no new tests have been created or executed for this design-only update.
+
 ## Related Documentation
 
 - [Central Documentation Index](../DOC_INDEX.md)

@@ -79,6 +79,8 @@ Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506591735).
 
 
+The approved [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) govern the applicable Look and Move domain information, protected references, outcome and consequence distinctions, authored feedback and permitted disclosure. Public integration shall preserve these distinctions without exposing private definition/state access or inferring actor or destination authority; concrete public request and response schemas and applicable presentation exposure remain DEV-00207. This is a design handoff, not an implemented public interface.
+
 ## Lifecycle Operations and Failure Semantics
 
 **Lifecycle distinction.** Public integration contracts shall preserve the distinction between engine composition, game instance lifecycle, player sessions and application lifecycle.
