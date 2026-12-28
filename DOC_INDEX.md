@@ -47,7 +47,7 @@ This catalog describes governing responsibilities; it is not a universal require
 | [Game Definition Loading Contract](docs/architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md) | Normative normalization, loading and diagnostic obligations. |
 | [Authoring Language Contract](docs/architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md) | Normative language semantics, coverage and authoring obligations. |
 | [Conversion Contract](docs/architecture/contracts/CONVERSION_CONTRACT.md) | Normative translation, validation, diagnostics and integration obligations. |
-| [Public Engine API Contract](docs/architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) | Foundational public integration, structured communication, lifecycle access and verification obligations. |
+| [Public Engine API Contract](docs/architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) | Foundational and initial public integration, structured requests/outcomes, lifecycle, scoped information, independent API versioning and verification obligations. |
 | [Host Integration Contract](docs/architecture/contracts/HOST_INTEGRATION_CONTRACT.md) | Foundational host coordination, services, security, session and persistence obligations. |
 | [Presentation Contract](docs/architecture/contracts/PRESENTATION_CONTRACT.md) | Foundational presentation and host converter obligations. |
 | [Build Tool Contract](docs/architecture/contracts/BUILD_TOOL_CONTRACT.md) | Foundational invocation, selection, preparation, validation, diagnostic and outcome obligations. |

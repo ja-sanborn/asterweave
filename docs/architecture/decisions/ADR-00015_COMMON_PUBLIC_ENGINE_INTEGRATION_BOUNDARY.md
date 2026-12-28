@@ -30,6 +30,8 @@ Public contracts govern access, validation, disclosure, stability and verificati
 
 Acceptance establishes architectural direction, not implementation, verification, integration, release or subsequent story activation.
 
+Subsequent approved elaboration: [ADR-00032 — Minimal Public Engine Integration](ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md) establishes the initial bounded data contract, versioning and disclosure-scoped queries without superseding this decision. Remaining mechanisms and support commitments retain their applicable deferrals.
+
 ## Related Decisions and Documentation
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)

@@ -61,6 +61,8 @@ Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for applicable future implementation verification objectives. These are not evidence of implementation or verification.
 
+The [initial presentation-information query](PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) establishes explicit game-level or disclosure-scoped object configuration access, not an arbitrary object lookup or alternate Look. Object-level recognized descriptions remain governed by Look. Opaque conforming authored values retain their scope and author responsibility; hosts interpret them safely and acquire resources externally.
+
 ## Related Documentation
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)

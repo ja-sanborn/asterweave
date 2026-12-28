@@ -13,7 +13,7 @@
  * Modified by AI Agent: ChatGPT/GPT/6.2
  */
 
-import { snapshotDefinition } from './definitionData.js';
+import { definitionLimits, snapshotDefinition } from './definitionData.js';
 import { getObjects, isCanonicalObjectId, resolveReference } from './gameDefinition.js';
 
 const evaluated = ['successful', 'unsuccessful', 'unavailable'];
@@ -25,6 +25,26 @@ const evaluated = ['successful', 'unsuccessful', 'unavailable'];
  */
 function isRecord(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/**
+ * Snapshot and validate the shared semantic request envelope without coercion.
+ * @param {*} request - Candidate structured request.
+ * @returns {object|undefined} Protected request, or undefined for invalid data.
+ */
+export function readInteractionRequest(request) {
+    try {
+        const data = snapshotDefinition(request);
+        if (isRecord(data) && Object.keys(data).length === 2 &&
+            Object.hasOwn(data, 'identity') && Object.hasOwn(data, 'inputs') &&
+            typeof data.identity === 'string' && data.identity.length > 0 &&
+            data.identity.trim() === data.identity && isRecord(data.inputs)) {
+            return data;
+        }
+    } catch {
+        // Invalid external data is not an authorization or a processing failure.
+    }
+    return undefined;
 }
 
 /**
@@ -92,18 +112,9 @@ export function createInteractionProcessor(instance, specification) {
      * @returns {object} Established or rejected outcome.
      */
     function process(request, operation) {
-        let data;
-        try {
-            data = snapshotDefinition(request);
-        } catch {
-            operation.assertActive();
-            return rejected('invalid', 'invalid-request');
-        }
+        const data = readInteractionRequest(request);
         operation.assertActive();
-        if (!isRecord(data) || Object.keys(data).length !== 2 ||
-            !Object.hasOwn(data, 'identity') || !Object.hasOwn(data, 'inputs') ||
-            typeof data.identity !== 'string' || !data.identity ||
-            data.identity.trim() !== data.identity || !isRecord(data.inputs)) {
+        if (data === undefined) {
             return rejected('invalid', 'invalid-request');
         }
         if (data.identity !== identity) {
@@ -134,6 +145,17 @@ export function createInteractionProcessor(instance, specification) {
                 return Object.freeze(getObjects(definition));
             },
             inspection: operation.inspection,
+            /** @param {string} id - Explicit capability identity. @returns {boolean} Current participation. */
+            participates(id) {
+                operation.assertActive();
+                return definition.requiredCapabilities.includes(id) &&
+                    Object.hasOwn(operation.capabilities, id);
+            },
+            /** @returns {object|undefined} Protected game-level authored presentation. */
+            gamePresentation() {
+                operation.assertActive();
+                return Object.hasOwn(definition, 'presentation') ? definition.presentation : undefined;
+            },
             collaborators,
         });
         const valid = validate(data.inputs, context);
@@ -155,7 +177,10 @@ export function createInteractionProcessor(instance, specification) {
             behavior.catch(() => {});
             return failure('asynchronous-behavior');
         }
-        const proposal = snapshotDefinition(behavior);
+        // A semantic projection can wrap an accepted subtree in one more container
+        // than its canonical definition. Preserve that conforming depth without
+        // changing the fixed definition acceptance budget or other snapshot limits.
+        const proposal = snapshotDefinition(behavior, definitionLimits.depth + 1);
         operation.assertActive();
         if (!isRecord(proposal) ||
             Object.keys(proposal).some(key => !['classification', 'changes', 'information',

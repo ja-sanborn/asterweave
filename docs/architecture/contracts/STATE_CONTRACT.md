@@ -345,6 +345,8 @@ Future authorized implementation verification addresses the following objectives
 
 For DEV-00203, verification shall demonstrate initialization (including permitted absent placement), derived membership, definition preservation, immutable inspection results, controlled mutation and rejection, coordinated multi-entity placement commitment and rejection after a valid proposed change, recoverable and unsafe-continuation outcomes, and independent state isolation. Verify independently of lifecycle, gameplay actions, loaders, hosts and extensions. A coordinated placement verification is not a group-movement gameplay action. Approval: [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025).
 
+The [initial public integration design](PUBLIC_ENGINE_API_CONTRACT.md#boundary-and-instance-establishment) preserves explicit creation and initialization, admission, failure containment and cleanup. Stable logical public association across restart does not preserve execution-scoped access. Status and terminal release reporting do not grant gameplay-state inspection. This elaborates public exposure without changing the approved lifecycle matrix.
+
 ## Related Documentation
 
 - [Creator Contract](CREATOR_CONTRACT.md)

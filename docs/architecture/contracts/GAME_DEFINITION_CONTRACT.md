@@ -419,6 +419,8 @@ Subsequent authorized implementation verification shall address the following ob
 
 Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504930934).
 
+The [initial public integration contract](PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) is separately versioned; its optional compatibility declaration is establishment data, not part of the canonical definition, and does not change formatVersion or author-defined gameVersion. Its bounded presentation query uses existing canonical validation and disclosure without adding an authored capability or schema.
+
 ## Related Documentation
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)

@@ -274,7 +274,7 @@ Separate physical dispatchers or engine objects per instance are not required. I
 | Repeated lifecycle request | Apply documented lifecycle semantics |
 | Resource-release failure | Contain and communicate as applicable |
 
-The [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) specifies extension participation obligations. The initial core creation, readiness, restart, conclusion, release and failure conditions are established in [ADR-00028](decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md) and the [State Contract](contracts/STATE_CONTRACT.md#initial-core-instance-lifecycle). Restoration, extension lifecycle integration and concrete public API integration remain deferred.
+The [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) specifies extension participation obligations. The initial core creation, readiness, restart, conclusion, release and failure conditions are established in [ADR-00028](decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md) and the [State Contract](contracts/STATE_CONTRACT.md#initial-core-instance-lifecycle). Restoration and extension lifecycle integration remain deferred. The [initial public integration design](contracts/PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) elaborates the existing lifecycle without exposing its internal controller or execution-scoped collaborators.
 
 Approval: [DOC-00100 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499010640).
 
@@ -433,6 +433,8 @@ The [System Architecture invariants](SYSTEM_ARCHITECTURE.md#architectural-constr
 Detailed gameplay, state and public notification contracts remain deferred; no separate detailed event contract is established here. These references do not activate subsequent work or change dependencies.
 
 Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499237847).
+
+[ADR-00032](decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md) elaborates the initial public boundary: a minimal versioned JSON-compatible contract, trusted engine-owned establishment, instance association and narrow authoritative query projections. Internal refactoring must retain supported contractual semantics; no universal dispatcher or public event bus is required.
 
 ## Related Documentation
 
