@@ -27,6 +27,10 @@ Preserve applicable licensing and attribution requirements. Do not commit privat
 
 ## Contents
 
+### Initial public engine integration
+
+[publicIntegration.js](publicIntegration.js) demonstrates an independent consumer using only the designated public module: version discovery, engine-owned definition acceptance, explicit initialization, Look, scoped presentation query, Move, current interaction-information reconciliation and release. [explorationDefinition.js](explorationDefinition.js) supplies canonical in-memory authored data; not a physical JSON loading or complete demonstration game. The remaining examples that import internal modules are implementation-oriented illustrations, not supported public integration paths. See the [concrete public contract](../docs/architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#designated-callable-interface-and-concrete-representations). No host technology or mandatory physical serialization is prescribed.
+
 ### Foundational game definitions
 
 - [Spatial definition](spatialDefinition.js): a world, two locations, a directional connection, player, character and an object with container participation.

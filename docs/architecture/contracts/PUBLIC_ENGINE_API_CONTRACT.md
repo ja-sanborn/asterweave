@@ -43,7 +43,7 @@ This normative foundational contract governs public engine integration, structur
 
 **Explicit public status.** Only interfaces designated and documented as public integration interfaces shall establish supported public API obligations.
 
-**Detailed design.** The initial data contract is established below. Exact callable signatures, complete implementation-specific diagnostic schemas, public event representations, serialization mechanisms, transport adapters and presentation mapping mechanisms remain applicable subsequent design or implementation responsibilities.
+**Detailed design.** The initial data contract is established below. Exact callable signatures and diagnostic schemas for subsequent increments, public event representations, serialization mechanisms, transport adapters and presentation mapping mechanisms remain applicable subsequent design or implementation responsibilities.
 
 Approval: [DOC-00105 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506459251).
 
@@ -147,7 +147,7 @@ Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 ## Initial Public Engine Integration
 
-Approved for [DEV-00207](https://github.com/ja-sanborn/asterweave/issues/207): [Decision 1](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163679949); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163935622); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164365971); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164533872); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164602629); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164720050). This bounded development contract elaborates [ADR-00015](../decisions/ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) and [ADR-00016](../decisions/ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md); see [ADR-00032](../decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md). Approval does not establish implementation, verification, release, platform support or activation.
+Approved for [DEV-00207](https://github.com/ja-sanborn/asterweave/issues/207): [Decision 1](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163679949); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163935622); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164365971); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164533872); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164602629); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164720050). This bounded development contract elaborates [ADR-00015](../decisions/ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) and [ADR-00016](../decisions/ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md); see [ADR-00032](../decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md). Design approval alone does not establish verification, release or platform support. The designated initial callable interface and concrete representations are specified below.
 
 ### Boundary and instance establishment
 
@@ -155,7 +155,7 @@ Only deliberately designated callable integration mechanisms and their documente
 
 The engine accepts the canonical candidate definition authoritatively, selects trusted supported production descriptors according to accepted declarations, and creates a logical instance without establishing mutable state or initializing resources. Neither host claims of prior validation nor host-provided executable providers authorize acceptance. Reject malformed or incompatible establishment before publishing an instance. Explicit initialization establishes authoritative state before runtime composition; readiness follows successful establishment. Each public association addresses exactly one logical instance and survives restart without reviving retired execution participation, processors, subscriptions or derived information. No raw accepted definition, composition plan, lifecycle controller or state is exposed.
 
-Lifecycle access uses established [lifecycle semantics](STATE_CONTRACT.md#initial-core-instance-lifecycle); the following names describe logical operations, not prescribed exported signatures.
+Lifecycle access uses established [lifecycle semantics](STATE_CONTRACT.md#initial-core-instance-lifecycle); the following table describes logical operations; concrete public invocation identities are specified below.
 
 | Operation | Applicable lifecycle conditions |
 | --- | --- |
@@ -204,7 +204,7 @@ Optional establishment requirement `requiredApiVersion` contains required non-ne
 
 ### Illustrative independent consumer exchange
 
-These are data examples, not callable signatures or claims of executed behavior. An independent consumer reads version information, establishes a canonical in-memory candidate (optionally requiring the API), initializes explicitly, checks readiness, queries available interactions, sends supported actions, reconciles current information and releases the logical instance.
+These are data examples; concrete callable signatures follow. An independent consumer reads version information, establishes a canonical in-memory candidate (optionally requiring the API), initializes explicitly, checks readiness, queries available interactions, sends supported actions, reconciles current information and releases the logical instance.
 
 ```json
 {"apiVersion":"1.0.0"}
@@ -230,7 +230,41 @@ These are data examples, not callable signatures or claims of executed behavior.
 {"identity":"presentation-information","inputs":{}}
 ```
 
-A compatible consumer interprets structured classification and actual consequences rather than narrative; it may use a different input method with equivalent semantic request. Example identities must correspond to an accepted game's actual canonical references. The complete concrete callable signatures and exact public diagnostic/response representations, consistent with the approved fields and semantics above, shall be documented and verified during authorized implementation.
+A compatible consumer interprets structured classification and actual consequences rather than narrative; it may use a different input method with equivalent semantic request. Example identities must correspond to an accepted game's actual canonical references. The concrete callable signatures and public response representations below implement these approved fields and semantics.
+
+### Designated callable interface and concrete representations
+
+The supported development interface is the native ECMAScript module [src/publicEngine.js](../../../src/publicEngine.js), exporting exactly `getApiVersion()` and `establishGameInstance(definition[, options])`. No package distribution, package-root exports, public class or physical transport is established. Source-module consumers import these two functions only. `getApiVersion()` returns a protected `{ apiVersion: "1.0.0" }` record. Establishment options are omitted or a record containing only the optional `requiredApiVersion` record; explicit null or undefined values are invalid. The definition is a distinct canonical candidate, not wrapped in the options.
+
+Establishment returns `{ status: "succeeded", diagnostics: [], invoke }` on acceptance and logical creation. The only non-data member, `invoke(request)`, is the supported synchronous callable association. Rejection returns `{ status: "rejected", diagnostics: [{ category, code, ... }] }` without an invocation. API requirement errors use category `validation` and code `invalid-api-requirement`, or category `compatibility` and code `incompatible-api-version`. Authoritative definition rejection uses code `definition-rejected` with the existing safe `category` (validation, capability, compatibility, resource or operational), `path` and fixed `reason`; unexpected logical creation rejection is `operational` / `instance-creation-failed`. The result does not expose protected definition data, descriptors, plans or private diagnostics.
+
+Use exactly the `identity` and `inputs` data fields for all instance calls. Lifecycle identities are `status`, `initialize`, `restart`, `conclude` and `release`; each requires an empty input record. Lifecycle results have `status` (succeeded, no-op, rejected or failed), `condition` (created, ready, concluded, failed or released), Boolean `ready` and `busy`, `diagnostics` array and applicable fixed `reason`. Status succeeds for a logical instance without access to gameplay; busy status remains inspectable. Invalid lifecycle inputs reject with `invalid-request`; admission and retirement reasons include `operation-in-progress`, `invalid-condition`, `release-blocked`, `initialization-failure`, `retirement-failure` and `cleanup-failure`. Diagnostics expose only fixed failure codes, including applicable cleanup failure, not private component identities.
+
+Semantic outcomes contain `classification`, `consequences: { placementChanges: number }` (actual count), `diagnostics: []` or fixed code records with applicable `integrity: "usable" | "unsafe"`, optional `information` and optional authored string `feedback`. Known identities use the established common processor. Unknown conforming identities are Unsupported after Ready/operation admission; invalid envelopes or purpose-specific inputs use Invalid. Codes include `invalid-request`, `invalid-inputs`, `unsupported-request`, `capability-unavailable`, `gameplay-unavailable`, `operation-in-progress` and applicable protected processing/commitment errors. An unidentifiable request uses Invalid, not a lifecycle or gameplay authorization. The initial production exploration does not invent a distinct Unsuccessful mechanic; all seven classifications remain part of the contract. Applicable notification delivery failures are represented separately as `delivery: { diagnostics: [{ code }] }` only when failures exist; internal subscriber identifiers and counts are not exposed. Successful actions remain established if external rendering fails.
+
+Interaction query ordering is Look then Move for the participating identities, and canonical authored order for visible movement opportunities. A successful information query has zero placement changes. Absent applicable game-level configuration omits information; eligible object-level information always includes `id`, with `presentation` only when applicable. An explicitly authored empty object is preserved; a nonempty object containing only recognized descriptions has no alternate presentation parameters. Visible inaccessible object acknowledgment is `id`, optional `name`, and `accessible: false`, with Unavailable classification. Data is recursively protected and detached from authored inputs and authoritative state. The existing canonical data acceptance budgets remain fixed; a behavior projection may accommodate the additional response container without accepting deeper canonical definitions.
+
+```js
+import { getApiVersion, establishGameInstance } from './src/publicEngine.js';
+
+const version = getApiVersion();
+const result = establishGameInstance(canonicalDefinition, { requiredApiVersion: { major: 1 } });
+if (result.status === 'succeeded') {
+    const invoke = result.invoke;
+    try {
+        const initialized = invoke({ identity: 'initialize', inputs: {} });
+        if (initialized.status === 'succeeded') {
+            const current = invoke({ identity: 'interaction-information', inputs: {} });
+            // A host uses current structured opportunities; the engine revalidates requests.
+            // No automatic Look or Move is performed.
+        }
+    } finally {
+        invoke({ identity: 'release', inputs: {} });
+    }
+}
+```
+
+The example uses an already supplied canonical definition; it is not a parser. See the executable independent [integration example](../../../samples/publicIntegration.js) and [contract-derived public-only tests](../../../tests/publicEngine.test.js). Actual verification and official support are established by applicable evidence, not by this documentation.
 
 ### Initial increment verification
 
