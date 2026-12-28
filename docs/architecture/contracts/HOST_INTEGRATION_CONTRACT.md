@@ -164,6 +164,8 @@ Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for applicable future implementation verification objectives. These are not evidence of implementation or verification.
 
+The [initial public integration contract](PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) uses engine-owned acceptance, explicit initialization and instance-bound communication. Hosts may check the separate API version before establishment, query current interaction/presentation information explicitly and reconcile following movement or restart. No public event API, automatic replay, parser, resource acquisition or session ownership is established by this increment.
+
 ## Related Documentation
 
 - [Creator Contract](CREATOR_CONTRACT.md)

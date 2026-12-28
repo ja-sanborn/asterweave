@@ -1,6 +1,6 @@
 # Public Engine API Contract
 
-This normative foundational contract governs public engine integration, structured communication, information access, lifecycle exposure and compatibility. It does not prescribe concrete signatures or transport. The [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](PRESENTATION_CONTRACT.md) govern consuming responsibilities; existing gameplay, state, definition and persistence contracts govern authoritative semantics. Consolidation: [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659).
+This normative foundational contract governs public engine integration, structured communication, information access, lifecycle exposure and compatibility. It establishes the approved initial communication data contract below without prescribing concrete callable signatures or transport. The [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](PRESENTATION_CONTRACT.md) govern consuming responsibilities; existing gameplay, state, definition and persistence contracts govern authoritative semantics. Consolidation: [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659).
 
 ## Contents
 
@@ -11,6 +11,7 @@ This normative foundational contract governs public engine integration, structur
 - [Development-Time Debugging](#development-time-debugging)
 - [Contract Compatibility and Verification](#contract-compatibility-and-verification)
 - [Host Independence and Presentation Data Exposure](#host-independence-and-presentation-data-exposure)
+- [Initial Public Engine Integration](#initial-public-engine-integration)
 - [Verification Expectations](#verification-expectations)
 - [Related Documentation](#related-documentation)
 
@@ -42,7 +43,7 @@ This normative foundational contract governs public engine integration, structur
 
 **Explicit public status.** Only interfaces designated and documented as public integration interfaces shall establish supported public API obligations.
 
-**Detailed design deferral.** Concrete request and response schemas, method signatures, event representations, serialization mechanisms, transport adapters and presentation mapping mechanisms shall remain subsequent detailed design responsibilities.
+**Detailed design.** The initial data contract is established below. Exact callable signatures, complete implementation-specific diagnostic schemas, public event representations, serialization mechanisms, transport adapters and presentation mapping mechanisms remain applicable subsequent design or implementation responsibilities.
 
 Approval: [DOC-00105 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506459251).
 
@@ -79,7 +80,7 @@ Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506591735).
 
 
-The approved [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) govern the applicable Look and Move domain information, protected references, outcome and consequence distinctions, authored feedback and permitted disclosure. Public integration shall preserve these distinctions without exposing private definition/state access or inferring actor or destination authority; concrete public request and response schemas and applicable presentation exposure remain DEV-00207. This is a design handoff, not an implemented public interface.
+The approved [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) govern the applicable Look and Move domain information, protected references, outcome and consequence distinctions, authored feedback and permitted disclosure. Public integration shall preserve these distinctions without exposing private definition/state access or inferring actor or destination authority; the approved initial public request and response contract and explicit presentation exposure are established below by DEV-00207. This is approved design, not an implemented public interface.
 
 ## Lifecycle Operations and Failure Semantics
 
@@ -130,7 +131,7 @@ Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 **Verification standards.** Integration verification shall conform to applicable approved Testing Standards, Development and Testing Infrastructure, Programming Language and Runtime Standards and requirements-driven verification obligations.
 
-**Detailed design deferral.** Concrete API versioning conventions, compatibility expressions, supported version ranges, deprecation policies, migration mechanisms, platform support matrices, integration test implementations and release-specific support commitments shall remain subsequent applicable design responsibilities.
+**Detailed design.** Initial public API versioning and compatibility expressions are established below. Historical version support, deprecation policies, migration mechanisms, platform support matrices, integration test implementations and release-specific support commitments remain subsequent applicable responsibilities.
 
 Approval: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506687454).
 
@@ -143,6 +144,97 @@ Approval: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issu
 
 Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
 
+
+## Initial Public Engine Integration
+
+Approved for [DEV-00207](https://github.com/ja-sanborn/asterweave/issues/207): [Decision 1](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163679949); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163935622); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164365971); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164533872); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164602629); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164720050). This bounded development contract elaborates [ADR-00015](../decisions/ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) and [ADR-00016](../decisions/ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md); see [ADR-00032](../decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md). Approval does not establish implementation, verification, release, platform support or activation.
+
+### Boundary and instance establishment
+
+Only deliberately designated callable integration mechanisms and their documented data contracts are public. Existing exported definition, composition, state, lifecycle, processor, descriptor, notification and verification interfaces remain internal. Use a narrow boundary delegating to authoritative owners; no mandatory class hierarchy, universal dispatcher, global mutable registry, generalized injection, event bus or sandbox against arbitrary executable code. All applicable communication data are JSON-compatible in-memory records; callable association need not itself serialize. Physical parsing and normalization are DEV-00208, separate from definition acceptance.
+
+The engine accepts the canonical candidate definition authoritatively, selects trusted supported production descriptors according to accepted declarations, and creates a logical instance without establishing mutable state or initializing resources. Neither host claims of prior validation nor host-provided executable providers authorize acceptance. Reject malformed or incompatible establishment before publishing an instance. Explicit initialization establishes authoritative state before runtime composition; readiness follows successful establishment. Each public association addresses exactly one logical instance and survives restart without reviving retired execution participation, processors, subscriptions or derived information. No raw accepted definition, composition plan, lifecycle controller or state is exposed.
+
+Lifecycle access uses established [lifecycle semantics](STATE_CONTRACT.md#initial-core-instance-lifecycle); the following names describe logical operations, not prescribed exported signatures.
+
+| Operation | Applicable lifecycle conditions |
+| --- | --- |
+| Establish | Accepted canonical definition and compatible required API/capabilities; returns logical association only on successful creation. |
+| Status | Report condition, readiness and busy/participation without game-state inspection, including minimum terminal status after release. |
+| Initialize | Created only; explicit establishment of authoritative state and runtime. |
+| Gameplay and information queries | Ready only, with integrity and operation admission guards. |
+| Restart | Ready or Concluded; retire prior execution and establish fresh participation within the same logical association. |
+| Conclude | Ready; no-op from Concluded. |
+| Release | Created, Ready, Concluded or Failed; no-op from Released. |
+
+Preserve busy/reentrant rejection, nondestructive preflight rejection, fail-closed initialization/destructive restart/conclusion failures, terminal release even when cleanup fails, and distinction between success, no-op, rejection and failure. Failed initialization permits status and release only. Release unnecessary instance references and resources without affecting independent instances or shared protected resources. No post-game inspection, implicit repetition or automatic recovery. Definition acceptance and lifecycle outcomes have their own classifications, with protected validation, capability, compatibility and operational failure diagnostics; do not map them onto gameplay outcomes.
+
+### Requests and outcomes
+
+Use a record with explicit `identity` and operation-specific record `inputs`. Reject unexpected fields, malformed data and coercion. A malformed envelope that cannot identify an operation may receive Invalid; for identifiable interactions, preserve lifecycle/operation admission before capability and purpose-specific evaluation. Exact canonical string references are required; explicit null or empty target is not omission. No host actor, destination, substituted route or executable input.
+
+| Identity | Inputs | Authority |
+| --- | --- | --- |
+| `look` | Empty record, or exactly `targetId` | Existing Look, independently declared; pure bounded surroundings or target observation. |
+| `move` | Exactly `connectionId` | Existing Move, independently declared; no prior Look required. |
+| `interaction-information` | Empty record | Foundational read-only query, no authored capability required. |
+| `presentation-information` | Empty record, or exactly `targetId` | Foundational scoped read-only query, no authored capability required. |
+
+Use stable semantic `classification` values `successful`, `unsuccessful`, `unavailable`, `invalid`, `unsupported`, `rejected`, and `engine-failure`. Keep `consequences` (including actual `placementChanges`), applicable `information`, optional authored `feedback`, and protected `diagnostics` distinct. A successful self-traversal has zero placement changes; Move reports selected connection and current location identities without automatic Look, undisclosed destinations or fabricated narrative. Look does not mutate state or publish an occurrence. Do not invent an unsuccessful exploration mechanic. Preserve the domain contract, not wholesale internal result pass-through; detach returned nested data, report only authorized actual consequences, omit absent authored information/feedback. Distinguish recoverable and unsafe integrity failures. Hidden, nonlocal and nonexistent references are indistinguishably Invalid under equivalent admission, with no protected input echo; permitted visible inaccessible acknowledgment and traversal restriction feedback follow domain rules. Sanitize diagnostics, excluding stack traces, raw exceptions, private component/subscriber identifiers and protected facts.
+
+Notification publication/subscription and scoped delivery remain internal; protected delivery diagnostics are separate from established outcomes. External communication, presentation or notification delivery failure does not reverse or repeat a coherent established outcome. No public event API or automatic gameplay/delivery retry.
+
+### Interaction information and reconciliation
+
+The explicit `interaction-information` query is guarded throughout by current readiness, integrity and participation. Return `supportedInteractions` based on accepted declarations and current compatible runtime participation, not catalog or cached opportunities. Use deterministic documented ordering. With Look or Move participating, include current authoritative `locationId`. With Move participating include `moveConnections` (possibly empty), in canonical authored order: only visible outgoing connection identities, optional authored names, and `traversable` (false for visible restricted connections). Omit absent names. Never expose hidden/nonlocal connections, destination identities, unrestricted endpoint relationships, other roles, private state or traversal feedback. Without either spatial capability, supported interactions are empty for this increment and spatial fields absent; no player requirement. A valid Look-only game cannot have directional connections because these require Move. No Look descriptions or observable entity details in this query. Zero placement changes, no occurrence; use detached protected outcomes and sanitized diagnostics.
+
+Consumers may explicitly reconcile after initialization, Move and restart; cached information is neither a guarantee nor standing permission. Revalidate each action against current authority. No polling, automatic gameplay action or synchronization framework is required.
+
+### Presentation information and disclosure
+
+Explicit `presentation-information` with empty inputs obtains applicable globally authored game-level configuration for any Ready usable instance, even nonspatial. With exact `targetId`, current compatible Look permits eligible acting player, current location, present visible accessible eligible entities and visible outgoing connections. Move independently permits only current location and visible outgoing connections, including traversal-restricted connections; without either no object-level spatial disclosure. The visible inaccessible rule overrides access: permitted acknowledgment only, Unavailable, no configuration. Hidden/nonlocal/nonexistent references are indistinguishably Invalid. No arbitrary canonical-object lookup or remote destination disclosure.
+
+Return a bounded classified outcome, zero placement changes, applicable `information` containing `presentation` and eligible object `id` for object responses, and protected diagnostics. Omit absent configuration; retain explicit valid values; distinguish absence from rejection. Exclude recognized object-level `shortDescription` and `longDescription` (governed by Look); do not interpret arbitrary nested keys as recognized fields. Preserve conforming unfamiliar nested parameters without interpretation, loss, dereferencing or live references. The author is responsible for content appropriate to scope: opaque authored values may include spoilers or identifier-like strings, with no semantic filtering or automatic expansion. The host safely validates host-specific meaning, acquires resources and renders; engine does not execute presentation instructions or acquire resources. Pure read-only query, no occurrence, no automatic inclusion in other operations.
+
+### Independent public API version
+
+Expose protected JSON-compatible `apiVersion: "1.0.0"` before instance establishment. This is an initial development contract version; not an engine release, format version or support claim. Apply the previously approved [Semantic Versioning principle](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755046857): major permits and is required for breaking contractual changes; minor is backward compatible; revision (patch) fixes defects without changing the approved contract or intended semantics.
+
+Optional establishment requirement `requiredApiVersion` contains required non-negative integer `major` and optional non-negative integer `minor` (minimum, default zero). Reject malformed/null/extra/coerced values including revision/patch. Omission is allowed but makes no compatibility assertion. Explicit compatibility requires equal major and available minor at least requested minimum; patch-independent. Reject mismatched major or insufficient minor with distinct structured compatibility diagnostics before establishing resources. Do not negotiate, migrate, automatically accept higher majors or repeat requirement per operation. Independently evaluate canonical format, authored definition, capability, host, runtime and lifecycle conditions. Author-defined `gameVersion` remains author-defined; no canonical schema change. No historical API adapters, cross-major support, release/deprecation schedules or broader Foundation release governance established.
+
+### Illustrative independent consumer exchange
+
+These are data examples, not callable signatures or claims of executed behavior. An independent consumer reads version information, establishes a canonical in-memory candidate (optionally requiring the API), initializes explicitly, checks readiness, queries available interactions, sends supported actions, reconciles current information and releases the logical instance.
+
+```json
+{"apiVersion":"1.0.0"}
+```
+
+```json
+{"requiredApiVersion":{"major":1,"minor":0}}
+```
+
+```json
+{"identity":"interaction-information","inputs":{}}
+```
+
+```json
+{"identity":"look","inputs":{"targetId":"entity-lamp"}}
+```
+
+```json
+{"identity":"move","inputs":{"connectionId":"connection-east"}}
+```
+
+```json
+{"identity":"presentation-information","inputs":{}}
+```
+
+A compatible consumer interprets structured classification and actual consequences rather than narrative; it may use a different input method with equivalent semantic request. Example identities must correspond to an accepted game's actual canonical references. The complete concrete callable signatures and exact public diagnostic/response representations, consistent with the approved fields and semantics above, shall be documented and verified during authorized implementation.
+
+### Initial increment verification
+
+Trace all 22 DEV-00207 acceptance criteria to public-only independent consumers and contract-derived tests. Cover authoritative acceptance and trusted composition, explicit initialization and lifecycle matrix (including busy, rejected, failed and idempotent release), stable logical association across restart, independent instances, malformed envelopes and admission precedence, all seven semantic classifications where applicable, disclosure-equivalent negative cases, zero-change/self-traversal and no implicit Look, both foundational queries across independent spatial/nonspatial capability combinations, deterministic order, stale opportunity rejection, detached nested data, unfamiliar presentation parameters and recognized-description exclusion, external failure containment, equivalence of semantic requests, API version omission/default/minor/major/malformed/revision independence and separate definition/capability acceptance. Verify portability, native modules, offline operation and zero third-party engine runtime dependencies. Do not create privileged production test interfaces or claim implementation evidence from this design.
 
 ## Verification Expectations
 

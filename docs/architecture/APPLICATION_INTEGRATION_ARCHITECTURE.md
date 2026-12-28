@@ -129,6 +129,8 @@ Compatibility spans execution capabilities, public contracts, composition, canon
 
 Concrete schemas, grammar, converter inventory, signatures, transport, rendering, session and storage mechanisms, security implementation, platform support matrices, versioning and migration remain subsequent design responsibilities. No mandatory host SDK, new dependencies, engine implementation, historical compatibility or universal platform support is established. Preserve existing state, gameplay, definition, language and conversion contracts.
 
+The [approved initial public boundary](contracts/PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) specifies independently versioned JSON-compatible operation data, engine-owned establishment and stable logical instance access, explicit interaction and presentation queries, and protected classified outcomes. Hosts reconcile current information and interpret presentation; no public event subscription or transport is established by this increment.
+
 ## Related Documentation
 
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
