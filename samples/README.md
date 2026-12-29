@@ -27,6 +27,10 @@ Preserve applicable licensing and attribution requirements. Do not commit privat
 
 ## Contents
 
+### Planned plain JSON loading
+
+[DEV-00208](https://github.com/ja-sanborn/asterweave/issues/208) will establish representative directly authored plain JSON and usage examples based on the [Plain JSON Loading Contract](../docs/architecture/contracts/PLAIN_JSON_LOADING_CONTRACT.md). Demonstrate the standalone recovery operation followed by the existing public establishment interface; keep malformed and resource-limit fixtures in `tests/`. The complete executable reference game remains DEV-00209. No new executable sample is asserted by this design documentation.
+
 ### Initial public engine integration
 
 [publicIntegration.js](publicIntegration.js) demonstrates an independent consumer using only the designated public module: version discovery, engine-owned definition acceptance, explicit initialization, Look, scoped presentation query, Move, current interaction-information reconciliation and release. [explorationDefinition.js](explorationDefinition.js) supplies canonical in-memory authored data; not a physical JSON loading or complete demonstration game. The remaining examples that import internal modules are implementation-oriented illustrations, not supported public integration paths. See the [concrete public contract](../docs/architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#designated-callable-interface-and-concrete-representations). No host technology or mandatory physical serialization is prescribed.

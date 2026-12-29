@@ -34,6 +34,7 @@ The authority of a technical contract is determined by its approved scope and su
 | [Saved-Game Contract](SAVED_GAME_CONTRACT.md) | Foundational canonical JSON differential persistence, compatibility, validation and restoration obligations. |
 | [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) | Foundational canonical definition data, semantics, validity and compatibility obligations. |
 | [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md) | Foundational representation normalization, loading outcomes and diagnostic obligations. |
+| [Plain JSON Loading Contract](PLAIN_JSON_LOADING_CONTRACT.md) | Initial standalone JSON normalization, representation integrity, resource safeguards and outcome contract. |
 | [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md) | Foundational language semantics, capability coverage and authoring obligations. |
 | [Conversion Contract](CONVERSION_CONTRACT.md) | Foundational translation, validation, diagnostics, integrity and integration obligations. |
 | [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) | Foundational and initial public integration, structured requests/outcomes, lifecycle, scoped information, independent API versioning and verification obligations. |
