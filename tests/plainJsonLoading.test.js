@@ -105,7 +105,10 @@ function ready(definition) {
     return established.invoke;
 }
 
-/** @param {*} candidate - Normalized or materialized candidate. @param {string} category - Engine category. */
+/**
+ * @param {*} candidate - Normalized or materialized candidate.
+ * @param {string} category - Engine category.
+ */
 function engineRejects(candidate, category) {
     const result = engine.establishGameInstance(candidate);
     assert.equal(result.status, 'rejected');
@@ -172,7 +175,8 @@ test('PJ02: authored sample preservation, independent objects and public outcome
 
 test('PJ03: malformed syntax, no repairs, independent authority and sample consumer', () => {
     for (const malformed of ['', ' ', '\uFEFF{}', '{"a":}', '[1,]', '{"a":1,}', '{"a":1,"a":2,}',
-        '"\\q"', '"\\u0G00"', '"unterminated', '"unescaped\nline"', '01', '+1', '1e', 'NaN', 'true false']) {
+        '"\\q"', '"\\u0G00"', '{"\\q":1}', '{"\\u0G00":1}', '"unterminated', '"unescaped\nline"',
+        '01', '+1', '1e', 'NaN', 'true false']) {
         rejects(malformed, 'parsing', 'malformed-json');
     }
     for (const text of ['{}', 'null', '[]', '42', 'true', '{"gameId":"Missing"}']) {
@@ -333,6 +337,16 @@ test('PJ12: recoverable operational failures and isolated existing instances', t
         assert.deepEqual(result, { status: 'failed', diagnostics: [
             { category: 'operational', code: 'normalization-failed' },
         ] });
+        const wholeDocumentPatch = t.mock.method(JSON, 'parse', () => {
+            throw new Error('private whole-document failure');
+        });
+        let wholeFailure;
+        try {
+            wholeFailure = normalizePlainJson('[1,2,3]');
+        } finally {
+            wholeDocumentPatch.mock.restore();
+        }
+        assert.deepEqual(wholeFailure, result);
         rejects('{"a":1,"a":2}', 'representation', 'duplicate-property');
         rejects('{"a":', 'parsing', 'malformed-json');
         engineRejects(succeeds('{}'), 'validation');
