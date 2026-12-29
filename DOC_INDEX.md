@@ -45,6 +45,7 @@ This catalog describes governing responsibilities; it is not a universal require
 | [Saved-Game Contract](docs/architecture/contracts/SAVED_GAME_CONTRACT.md) | Normative differential persistence, compatibility, validation and restoration obligations. |
 | [Game Definition Contract](docs/architecture/contracts/GAME_DEFINITION_CONTRACT.md) | Normative canonical definition, validity and compatibility obligations. |
 | [Game Definition Loading Contract](docs/architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md) | Normative normalization, loading and diagnostic obligations. |
+| [Plain JSON Loading Contract](docs/architecture/contracts/PLAIN_JSON_LOADING_CONTRACT.md) | Normative initial plain JSON recovery, representation integrity, safeguards and outcomes. |
 | [Authoring Language Contract](docs/architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md) | Normative language semantics, coverage and authoring obligations. |
 | [Conversion Contract](docs/architecture/contracts/CONVERSION_CONTRACT.md) | Normative translation, validation, diagnostics and integration obligations. |
 | [Public Engine API Contract](docs/architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) | Foundational and initial public integration, structured requests/outcomes, lifecycle, scoped information, independent API versioning and verification obligations. |

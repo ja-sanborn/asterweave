@@ -1,0 +1,19 @@
+{
+  "gameId": "JsonNonSpatial",
+  "gameVersion": "draft",
+  "formatVersion": {
+    "major": 1
+  },
+  "requiredCapabilities": [],
+  "objects": [],
+  "presentation": {
+    "unfamiliar": {
+      "label": "Text only",
+      "values": [
+        null,
+        true,
+        42
+      ]
+    }
+  }
+}

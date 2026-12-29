@@ -20,7 +20,7 @@ This normative foundational contract governs the unified loading boundary outsid
 
 **Canonical convergence.** Successful normalization shall produce the canonical JSON-compatible game definition object model established in Decision 1.1.
 
-**Plain JSON loading.** Plain JSON normalization shall recover the canonical definition object without requiring authoring language conversion or decryption.
+**Plain JSON loading.** Plain JSON normalization shall recover the canonical definition object without requiring authoring language conversion or decryption. The [Plain JSON Loading Contract](PLAIN_JSON_LOADING_CONTRACT.md) establishes the initial DEV-00208 standalone operation, duplicate-name and recoverable numeric integrity, structured outcomes and fixed representation-specific budgets; it does not establish complete multi-representation orchestration.
 
 **Language conversion.** Language-based game definition normalization shall utilize the authoritative first-party converter without establishing competing conversion or gameplay semantics.
 
@@ -52,7 +52,7 @@ Applicable preservation of unfamiliar conforming authored presentation data is g
 
 **Persistence separation.** Game definition loading shall remain distinct from saved-game restoration, which is governed by the approved State Architecture and Saved-Game Contract.
 
-**Implementation deferral.** Concrete loading interfaces, representation identifiers, format detection algorithms, file extensions, parsing mechanisms, conversion algorithms, cryptographic mechanisms and physical component organization shall remain subsequent detailed design responsibilities.
+**Implementation deferral.** Concrete loading interfaces, representation identifiers, format detection algorithms, file extensions, parsing mechanisms, conversion algorithms, cryptographic mechanisms and physical component organization remain subsequent detailed design responsibilities except for the approved initial [plain JSON elaboration](PLAIN_JSON_LOADING_CONTRACT.md).
 
 Approval: [DOC-00103 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504792190).
 
@@ -84,9 +84,9 @@ Approval: [DOC-00103 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 **Encryption limitations.** Successful decryption shall not establish authoritative definition validity or trust, and encrypted game definitions shall not imply guaranteed confidentiality, tamper prevention or protection against reverse engineering.
 
-**Implementation deferral.** Concrete diagnostic schemas, error codes, severity classifications, exception mechanisms, diagnostic collection strategies, source-location representations, representation-recovery resource limits and recovery algorithms shall remain subsequent detailed design responsibilities.
+**Implementation deferral.** Concrete diagnostic schemas, error codes, severity classifications, exception mechanisms, diagnostic collection strategies, source-location representations, representation-recovery resource limits and recovery algorithms remain subsequent detailed design responsibilities except as established for initial [plain JSON recovery](PLAIN_JSON_LOADING_CONTRACT.md).
 
-**Canonical resource limits.** Apply the fixed initial acceptance safeguards defined by the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) regardless of source representation. Distinguish canonical acceptance resource failures from representation-specific resource failures. These limits do not replace parsing, conversion, decryption, physical acquisition or host security safeguards. Direct object validation is not a hostile-code sandbox.
+**Canonical resource limits.** Apply the fixed initial acceptance safeguards defined by the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) regardless of source representation. Distinguish canonical acceptance resource failures from representation-specific resource failures. These limits do not replace parsing, conversion, decryption, physical acquisition or host security safeguards. The [initial plain JSON safeguards](PLAIN_JSON_LOADING_CONTRACT.md#resource-safeguards) are independent fixed pre-acceptance budgets. Direct object validation is not a hostile-code sandbox.
 
 Approval: [DEV-00202 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877733).
 

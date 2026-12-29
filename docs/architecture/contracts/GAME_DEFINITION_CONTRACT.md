@@ -367,7 +367,7 @@ Approval: [DEV-00200 Decision 5.1](https://github.com/ja-sanborn/asterweave/issu
 | Total data values and property keys | 100,000 |
 | Aggregate string data including keys | 8,000,000 UTF-16 code units |
 
-These limits are defensive acceptance requirements, not performance guarantees. Verify boundaries empirically. Defer configuration of limits. Resource rejection shall be distinguishable from semantic validation, capability, compatibility and operational failure. Recoverable failures shall preserve previously accepted definitions and permit subsequent valid acceptance attempts.
+These limits are defensive acceptance requirements, not performance guarantees. The separate [initial plain JSON representation safeguards](PLAIN_JSON_LOADING_CONTRACT.md#resource-safeguards) and duplicate-name/numeric fidelity checks apply to supplied text only; they do not change direct canonical object acceptance or the native finite Number domain. Verify boundaries empirically. Defer configuration of limits. Resource rejection shall be distinguishable from semantic validation, capability, compatibility and operational failure. Recoverable failures shall preserve previously accepted definitions and permit subsequent valid acceptance attempts.
 
 Approval: [DEV-00202 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877733).
 

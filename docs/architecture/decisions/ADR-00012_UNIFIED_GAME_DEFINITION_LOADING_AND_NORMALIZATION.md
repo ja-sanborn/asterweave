@@ -26,7 +26,7 @@ Consistent integration and diagnostics preserve representation independence whil
 
 ## Consequences
 
-Already materialized canonical objects need no unnecessary serialization. Normalization and decryption do not establish trust. Identification, loading interfaces, diagnostic schemas and cryptographic details are deferred; no universal implementation or sandbox is required.
+Already materialized canonical objects need no unnecessary serialization. Normalization and decryption do not establish trust. At the foundational decision, identification, loading interfaces, diagnostic schemas and cryptographic details were deferred; no universal implementation or sandbox is required. The subsequent approved [DEV-00208 Decisions 1–4](https://github.com/ja-sanborn/asterweave/issues/208) elaborate initial plain JSON recovery in the [Plain JSON Loading Contract](../contracts/PLAIN_JSON_LOADING_CONTRACT.md): standalone normalization, duplicate-member rejection, native numeric round-trip fidelity and fixed independent representation safeguards. This elaboration does not supersede the ADR or establish other representations.
 
 Acceptance establishes architectural direction, not implementation, verification, integration, release or subsequent story activation.
 
