@@ -1,6 +1,6 @@
 # Plain JSON Loading Contract
 
-This normative detailed contract elaborates the [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md) for the initial plain JSON representation only. It specifies approved DEV-00208 behavior, not an implementation, completed verification or release claim. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) remains authoritative for canonical validity and acceptance.
+This normative detailed contract elaborates the [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md) for the initial plain JSON representation only. It specifies approved DEV-00208 behavior. Implementation availability and actual verification or release claims require applicable revision-specific evidence. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) remains authoritative for canonical validity and acceptance.
 
 ## Contents
 
@@ -13,7 +13,7 @@ This normative detailed contract elaborates the [Game Definition Loading Contrac
 
 ## Interface and Responsibility
 
-Establish the standalone source module `src/plainJsonLoading.js`, exporting the supported synchronous `normalizePlainJson(jsonText)` operation. The supplied primitive string identifies the expected plain JSON representation by selection of this operation. Reject other input types without coercion, including boxed strings, already materialized objects, byte buffers and omitted input. No physical file access, decoding of bytes, implicit format detection, conversion, decryption or engine dependency is required. Native ECMAScript JSON syntax applies; do not strip a BOM, repair malformed text or silently transform content.
+The standalone source module [plainJsonLoading.js](../../../src/plainJsonLoading.js) exports the supported synchronous `normalizePlainJson(jsonText)` operation. The supplied primitive string identifies the expected plain JSON representation by selection of this operation. Reject other input types without coercion, including boxed strings, already materialized objects, byte buffers and omitted input. No physical file access, decoding of bytes, implicit format detection, conversion, decryption or engine dependency is required. Native ECMAScript JSON syntax applies; do not strip a BOM, repair malformed text or silently transform content.
 
 Use native `JSON.parse()` as the syntax and value/object recovery authority. A bounded lexical integrity mechanism examines the supplied representation without establishing a competing parser or semantic translation model. Preserve applicable decoded strings, keys, arrays, values and authored structure without applying a reviver that substitutes, discards or interprets authored information. Successful recovery makes the candidate directly available; it does not establish canonical schema validity. In particular, a syntactically valid supported scalar, array or null may recover successfully and subsequently be rejected by the authoritative engine boundary. Do not introduce competing canonical shape, identity, role, relationship, capability, compatibility or presentation validation.
 
@@ -71,7 +71,7 @@ Approval: [DEV-00208 Decision 4](https://github.com/ja-sanborn/asterweave/issues
 
 ## Outcomes and Diagnostics
 
-Return a documented JSON-compatible result envelope:
+Return a documented JSON-compatible result envelope. The envelope and diagnostics are protected; the recovered candidate is a fresh native data value, not an authoritative protected engine definition:
 - `{ status: "succeeded", definition, diagnostics: [] }` on supported representation recovery (candidate can be any recovered native JSON value).
 - `{ status: "rejected", diagnostics: [{ category, code }] }` for expected input, syntax, representation or resource rejection.
 - `{ status: "failed", diagnostics: [{ category: "operational", code: "normalization-failed" }] }` for a contained unexpected operational failure.
@@ -93,13 +93,13 @@ Failures never expose a usable or partial candidate. Diagnostics use stable mach
 | resource | numeric-token-limit | Raw numeric token exceeds budget. |
 | operational | normalization-failed | Unexpected contained processing failure. |
 
-Process input type and source length first. Enforce other resource limits during lexical inspection; a limit may terminate processing without complete syntax assessment. For inputs within the budgets, native syntax rejection takes precedence over representation-integrity findings. Do not publish a success until syntax and all applicable representation-integrity checks succeed; for multiple representation findings report the first in lexical source order. Resolve simultaneous resource findings in a deterministic documented order, with depth, entry, string and numeric-token accounting applied as encountered. Distinguish expected rejections from unexpected operational failures; do not mislabel raw runtime failures as malformed JSON. Host-level inability to continue or allocate memory cannot be guaranteed recoverable.
+Process input type and source length first. Enforce other resource limits during lexical inspection; a limit may terminate processing without complete syntax assessment. For inputs within the budgets, native syntax rejection takes precedence over representation-integrity findings. Do not publish a success until syntax and all applicable representation-integrity checks succeed; for multiple representation findings report the first in lexical source order. Resolve simultaneous resource findings in lexical inspection order: check a container's depth before its entry, count a string or numeric token's entry before its decoded-string or token-length budget, and apply each budget as the corresponding token is encountered. Distinguish expected rejections from unexpected operational failures; do not mislabel raw runtime failures as malformed JSON. Host-level inability to continue or allocate memory cannot be guaranteed recoverable.
 
 Engine establishment/validation/compatibility/lifecycle results remain independent and unchanged. The loader does not acquire or mutate an instance. Recoverable failures permit subsequent attempts without resetting engine or application state.
 
 ## Usage and Verification
 
-The following illustrates the approved interface to be implemented; it is not an executable sample or evidence that the module exists yet. The consumer supplies JSON text separately from any required engine API version.
+The following illustrates the supported source interface. See the [independent executable integration example](../../../samples/plainJsonIntegration.js) and [representative authored JSON](../../../samples/plainJsonDefinition.json). The consumer supplies JSON text separately from any required engine API version.
 
 ```javascript
 import { normalizePlainJson } from './src/plainJsonLoading.js';
@@ -121,13 +121,13 @@ if (normalized.status === 'succeeded') {
 }
 ```
 
-Verify DEV-00208 AC1–AC19 through the approved native testing infrastructure when implementation is separately authorized:
+The [contract-derived tests](../../../tests/plainJsonLoading.test.js) address DEV-00208 AC1–AC19 through approved native testing infrastructure:
 
 - Recover representative authored JSON and compare canonical content and authoritative outcomes against independently constructed equivalent data. Preserve identities, references, initial conditions, capabilities, compatibility and opaque presentation, including exploration configuration.
 - Exercise primitive input rejection, malformed syntax, independent object scopes, escape-equivalent duplicate names, numeric examples above, and safe handling of unfamiliar presentation.
 - Verify inclusive and over-limit conditions for each fixed budget, source escape accounting, lexical processing termination and recovery. Demonstrate separately a normalization resource failure and a normalization-success candidate rejected by engine canonical resource safeguards.
 - Test success vs unsupported representation vs syntactically valid invalid canonical candidate via the documented public engine interface; retain the already materialized direct path. Verify no partial candidate or authoritative state changes on normalization failure and subsequent successful attempts.
-- Inspect module dependency direction and absence of custom general parsing, unrelated loading, physical acquisition and third-party runtime dependencies. Obtain actual offline and applicable runtime verification evidence; static inspection is not execution.
+- Inspect module dependency direction and absence of custom general parsing, unrelated loading, physical acquisition and third-party runtime dependencies. Exercise actual native Node execution with network permission denied, separately from static dependency inspection; record revision-specific results and avoid broader offline-host/platform certification claims.
 - Maintain representative public loading examples and test-only fixtures in their respective approved locations; do not substitute the downstream DEV-00209 reference game or integrated capability-milestone demonstration for this story's own verification.
 
 No implementation, activation, PR, integration, official support or release authorization is conferred by this document.

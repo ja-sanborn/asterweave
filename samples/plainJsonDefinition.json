@@ -1,0 +1,116 @@
+{
+  "gameId": "JsonStudy",
+  "gameVersion": "draft-1",
+  "formatVersion": {
+    "major": 1,
+    "minor": 0
+  },
+  "metadata": {
+    "title": "JSON study example",
+    "authors": [
+      "Asterweave Contributors"
+    ]
+  },
+  "requiredCapabilities": [
+    "look",
+    "move"
+  ],
+  "presentation": {
+    "unfamiliar": {
+      "scale": 0.1,
+      "style": [
+        "ink",
+        true,
+        null
+      ],
+      "nested": {
+        "caseSensitive": "preserve"
+      }
+    }
+  },
+  "objects": [
+    {
+      "id": "World",
+      "roles": [
+        "world"
+      ]
+    },
+    {
+      "id": "Study",
+      "roles": [
+        "location"
+      ],
+      "name": "Study",
+      "roleConfig": {
+        "location": {
+          "worldId": "World"
+        }
+      },
+      "presentation": {
+        "shortDescription": "A quiet study.",
+        "longDescription": "A desk stands by the door."
+      }
+    },
+    {
+      "id": "Garden",
+      "roles": [
+        "location"
+      ],
+      "name": "Garden",
+      "roleConfig": {
+        "location": {
+          "worldId": "World"
+        }
+      }
+    },
+    {
+      "id": "Visitor",
+      "roles": [
+        "player"
+      ],
+      "initialConditions": {
+        "locationId": "Study"
+      }
+    },
+    {
+      "id": "Lantern",
+      "roles": [
+        "object"
+      ],
+      "name": "Lantern",
+      "properties": {
+        "material": "brass",
+        "visible": true,
+        "accessible": true
+      },
+      "initialConditions": {
+        "locationId": "Study"
+      },
+      "presentation": {
+        "shortDescription": "A lamp.",
+        "unfamiliar": {
+          "size": 1.25,
+          "tags": [
+            "warm",
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "Door",
+      "roles": [
+        "connection"
+      ],
+      "roleConfig": {
+        "connection": {
+          "fromLocationId": "Study",
+          "toLocationId": "Garden",
+          "traversable": true,
+          "successFeedback": "You step outside.",
+          "unavailableFeedback": "The passage is blocked."
+        }
+      }
+    }
+  ]
+}
