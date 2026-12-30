@@ -190,16 +190,20 @@ test('PE04 — Look and Move preserve bounded projections and actual consequence
     const self = request(invoke, 'move', { connectionId: 'Loop' });
     assert.equal(self.classification, 'successful');
     assert.equal(self.consequences.placementChanges, 0);
+    // The hidden connection originates here, so locality cannot explain rejection.
+    const hidden = request(invoke, 'move', { connectionId: 'HiddenDoor' });
+    const nonexistent = request(invoke, 'move', { connectionId: 'Nonexistent' });
+    assert.equal(hidden.classification, 'invalid');
+    assert.deepEqual(hidden, nonexistent);
+    assert.equal(request(invoke, 'interaction-information').information.locationId, 'Study');
     const moved = request(invoke, 'move', { connectionId: 'Door' });
     assert.deepEqual(moved, { classification: 'successful', consequences: { placementChanges: 1 },
         information: { connectionId: 'Door', locationId: 'Garden' },
         feedback: 'You step outside.', diagnostics: [] });
     const stale = request(invoke, 'move', { connectionId: 'Door' });
-    const hidden = request(invoke, 'move', { connectionId: 'HiddenDoor' });
-    const nonexistent = request(invoke, 'move', { connectionId: 'Nonexistent' });
     assert.equal(stale.classification, 'invalid');
-    assert.deepEqual(stale, hidden);
     assert.deepEqual(stale, nonexistent);
+    assert.equal(request(invoke, 'interaction-information').information.locationId, 'Garden');
     request(invoke, 'release');
 });
 
@@ -324,12 +328,24 @@ test('PE07 — detached nested data, independent instances and equivalent host i
     assert.throws(() => { opportunities.information.moveConnections[0].traversable = false; }, TypeError);
     const keyboard = key => ({ identity: 'move', inputs: { connectionId: key === 'east' ? 'Door' : 'Back' } });
     const accessibleControl = selected => ({ identity: 'move', inputs: { connectionId: selected } });
-    const first = left(keyboard('east'));
+    // Exercise a host response consumer that receives the committed Move and fails.
+    let first;
+    const renderingFailure = new Error('Host rendering failed.');
+    const render = outcome => {
+        first = outcome;
+        throw renderingFailure;
+    };
+    assert.throws(() => render(left(keyboard('east'))), error => error === renderingFailure);
+    assert.deepEqual(first, { classification: 'successful', consequences: { placementChanges: 1 },
+        information: { connectionId: 'Door', locationId: 'Garden' },
+        feedback: 'You step outside.', diagnostics: [] });
+    assert.equal(request(left, 'interaction-information').information.locationId, 'Garden');
     assert.equal(request(right, 'interaction-information').information.locationId, 'Study');
     const second = right(accessibleControl('Door'));
     assert.deepEqual(first, second);
-    // A host rendering exception cannot reverse or replay a committed outcome.
-    assert.throws(() => { throw new Error('Host rendering failed.'); }, /Host rendering failed/);
+    const stale = request(left, 'move', { connectionId: 'Door' });
+    assert.equal(stale.classification, 'invalid');
+    assert.equal(stale.consequences.placementChanges, 0);
     assert.equal(request(left, 'interaction-information').information.locationId, 'Garden');
     request(left, 'restart');
     assert.equal(request(left, 'interaction-information').information.locationId, 'Study');

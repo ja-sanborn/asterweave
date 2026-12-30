@@ -151,9 +151,6 @@ test('authored properties, initial conditions and presentation remain unchanged'
     const before = createSpatialDefinition();
     const box = findObjectById(definition, 'Box_1');
     const player = findObjectById(definition, 'Visitor');
-    const simulatedState = { locationId: player.initialConditions.locationId };
-
-    simulatedState.locationId = 'Path';
 
     assert.equal(player.initialConditions.locationId, 'Gate');
     assert.equal(box.name, 'Box');
@@ -188,12 +185,10 @@ test('lookup uses authored identity, not names or cached runtime identity', () =
     assert.deepEqual(selectObjectsByRole(definition, 'character'), [replacement]);
 });
 
-test('non-spatial content and independent capability declarations require no placeholders', () => {
+test('non-spatial content requires no placeholders', () => {
     const definition = freezeData(createNonSpatialDefinition());
-    const moveOnly = { ...createSpatialDefinition(), requiredCapabilities: ['move'] };
 
     assert.deepEqual(definition.requiredCapabilities, []);
-    assert.deepEqual(moveOnly.requiredCapabilities, ['move']);
     assert.deepEqual(definition.formatVersion, { major: 1 });
     assert.equal(Object.hasOwn(definition, 'metadata'), false);
     assert.equal(Object.hasOwn(definition, 'presentation'), false);

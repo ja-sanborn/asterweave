@@ -167,9 +167,9 @@ test('declares capabilities explicitly and preserves independent composition', (
 test('preserves data and protects accepted references without freezing the caller', () => {
     const input = createSpatialDefinition();
     const catalog = [provider('look'), provider('move')];
+    const before = structuredClone(input);
     const result = acceptGameDefinition(input, catalog);
     assert.equal(result.accepted, true);
-    const before = structuredClone(input);
     assert.deepEqual(input, before);
     assert.equal(Object.isFrozen(input), false);
     assert.equal(Object.isFrozen(input.objects[6].presentation.illustration.palette), false);

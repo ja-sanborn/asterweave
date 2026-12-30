@@ -172,7 +172,9 @@ test('restart restores authored placement including absence, revokes stale acces
 });
 
 test('execution-owned subscriptions are retired once without releasing borrowed resources', () => {
-    const borrowed = Object.freeze({ label: 'shared' });
+    const borrowed = createNotificationScope();
+    const borrowedReceipts = [];
+    borrowed.subscriber.subscribe('external', 0, data => borrowedReceipts.push(data.id));
     const receipts = [];
     const releases = [];
     let next = 0;
@@ -181,7 +183,10 @@ test('execution-owned subscriptions are retired once without releasing borrowed 
         const scope = createNotificationScope();
         own(() => { releases.push(id); scope.owner.release(); }, scope.owner.canRelease);
         scope.subscriber.subscribe('observer', 0, () => receipts.push(id));
-        return { publish: () => scope.publisher.publish({ label: borrowed.label }) };
+        return { publish: () => {
+            borrowed.publisher.publish({ id });
+            return scope.publisher.publish({ id });
+        } };
     });
     const first = create(accepted);
     const second = create(accepted);
@@ -193,10 +198,12 @@ test('execution-owned subscriptions are retired once without releasing borrowed 
     assert.equal(unaffected.publish().delivered, 1);
     assert.equal(first.restart().status, 'succeeded');
     assert.deepEqual(releases, [1]);
+    assert.equal(borrowed.publisher.publish({ id: 'after-restart' }).delivered, 1);
     assert.throws(() => stale.publish(), /gameplay-unavailable/);
     assert.equal(first.getGameplay().capabilities.look.publish().delivered, 1);
     assert.equal(first.conclude().status, 'succeeded');
     assert.deepEqual(releases, [1, 3]);
+    assert.equal(borrowed.publisher.publish({ id: 'after-conclusion' }).delivered, 1);
     assert.equal(first.conclude().status, 'no-op');
     assert.equal(first.restart().status, 'succeeded');
     assert.equal(first.getGameplay().capabilities.look.publish().delivered, 1);
@@ -204,9 +211,15 @@ test('execution-owned subscriptions are retired once without releasing borrowed 
     assert.equal(unaffected.publish().delivered, 1);
     assert.deepEqual(receipts, [1, 2, 3, 4, 2]);
     assert.deepEqual(releases, [1, 3, 4]);
-    assert.equal(borrowed.label, 'shared');
-    second.release();
+    assert.equal(borrowed.publisher.publish({ id: 'after-first-release' }).delivered, 1);
+    assert.equal(second.release().status, 'succeeded');
     assert.deepEqual(releases, [1, 3, 4, 2]);
+    assert.equal(borrowed.publisher.publish({ id: 'after-second-release' }).delivered, 1);
+    assert.deepEqual(borrowedReceipts, [
+        1, 2, 'after-restart', 3, 'after-conclusion', 4, 2, 'after-first-release', 'after-second-release',
+    ]);
+    borrowed.owner.release();
+    assert.throws(() => borrowed.publisher.publish({}), /notification-scope-released/);
 });
 
 test('nondestructive release preflight rejection preserves readiness, resources and interfaces', () => {
