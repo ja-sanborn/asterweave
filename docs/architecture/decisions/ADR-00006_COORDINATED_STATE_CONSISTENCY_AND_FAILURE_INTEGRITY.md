@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-07
 
-**Approval Reference:** [DOC-00102 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501151525).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -41,7 +39,6 @@ This decision does not establish implementation, integration, verification, rele
 - [ADR-00007](ADR-00007_CONTROLLED_RANDOMNESS_TIME_AND_SEMANTIC_DETERMINISM.md)
 - [ADR-00008](ADR-00008_PORTABLE_SAVED_GAME_REPRESENTATION_AND_RESTORATION.md)
 - [Decision Records](README.md)
-- [DOC-00102 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501390033)
 
 No existing accepted ADR is superseded.
 

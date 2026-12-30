@@ -2,7 +2,7 @@
 
 ## Purpose and Authority
 
-Creator is the specialized Asterweave interactive fiction IDE. This architecture consolidates approved product and component boundaries under [DOC-00107 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561477734); [DOC-00107 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561578135); [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639); [DOC-00107 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561776544); [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761); [DOC-00107 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562003546); [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982). The [Creator Contract](contracts/CREATOR_CONTRACT.md) establishes normative Creator obligations; the [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md#asterweave-creator) govern required capabilities. This is approved foundational design, not an implementation, release, compatibility claim or detailed screen design.
+Creator is the specialized Asterweave interactive fiction IDE. This architecture consolidates approved product and component boundaries. The [Creator Contract](contracts/CREATOR_CONTRACT.md) establishes normative Creator obligations; the [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md#asterweave-creator) govern required capabilities. This is approved foundational design, not an implementation, release, compatibility claim or detailed screen design.
 
 ## Contents
 
@@ -103,7 +103,6 @@ No concrete Creator framework, runtime, operating-system integration, dependency
 - [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md)
 - [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md)
 - [Decision Records](decisions/README.md)
-- [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107)
 
 ## Contributors
 

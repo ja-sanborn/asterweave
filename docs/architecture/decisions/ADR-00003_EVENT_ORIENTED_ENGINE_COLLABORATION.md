@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-07
 
-**Approval Reference:** [DOC-00100 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7498938320); [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499237847).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -37,9 +35,6 @@ The accepted decision does not establish implementation, integration, verificati
 
 ## Related Decisions and Documentation
 
-- [DOC-00100 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7498938320) — principal approval.
-- [DOC-00100 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499073202); [DOC-00100 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499129017) — related architectural boundaries.
-- [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499237847) — approved allocation and consolidation.
 - [ADR-00001 — Modular Engine-Centered System Architecture](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) — system-level decision elaborated, not superseded.
 - [Engine Architecture](../ENGINE_ARCHITECTURE.md) — authoritative engine-wide architecture.
 - [Engine Extension Contract](../contracts/ENGINE_EXTENSION_CONTRACT.md) — normative extension obligations.

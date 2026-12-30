@@ -14,7 +14,7 @@ Provide traceability between significant decisions and affected architectural do
 
 Decision records do not replace current authoritative requirements, technical contracts or implementation verification evidence.
 
-GitHub Issues remain the authoritative record of issue-specific approvals, scope decisions and implementation evidence.
+GitHub issues and pull requests retain issue-specific approvals, scope decisions, authorization and evidence; Git history retains earlier revisions. ADRs retain applicable approval dates, enduring decisions and supersession, not individual issue or approval-comment references.
 
 Follow explicit approved supersession and applicable subject-specific documentation authority. Historical decisions must not be treated as current requirements merely because they remain documented.
 

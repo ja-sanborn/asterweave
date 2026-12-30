@@ -10,7 +10,7 @@ Imagine a mysterious world to explore, a conversation that changes the course of
 
 Asterweave is an engine, not a game. Its goal is to support creative expression across genres without prescribing a setting, narrative structure, or interaction style.
 
-**Asterweave is in initial development.** The creative possibilities and capabilities described below represent the approved product direction, not functionality available today. See [Project Status](#project-status) for current availability.
+**Asterweave is in initial development.** The creative possibilities and capabilities described below represent the approved product direction, not a claim that every planned capability is available today. See [Project Status](#project-status) for current availability.
 
 ## What You Can Create
 
@@ -46,16 +46,16 @@ Asterweave is designed around reusable gameplay behavior that is separate from p
 
 - **Flexible interaction** — Games may combine different interaction styles without duplicating their underlying gameplay logic.
 - **Portable, offline-first gameplay** — The engine is designed to run without requiring a particular browser, operating system, JavaScript runtime product, user interface, internet connection, or third-party engine runtime dependencies.
-- **Embeddable engine** — Independently developed host applications can provide player interfaces, presentation, storage, and other platform-specific services through planned documented integration contracts.
+- **Embeddable engine** — Independently developed host applications can provide player interfaces, presentation, storage, and other platform-specific services through documented integration contracts, including the initial source-level public boundary.
 - **Independent distribution** — The planned standalone Build Tool will prepare games using the complete precompiled minified core, selected separate extension artifacts and an encrypted game definition, with applicable host and resources for independent play.
 
 Browser interfaces, terminals, desktop and mobile applications, and community-platform integrations are examples of potential host experiences, not claims of current or guaranteed platform support. Games will require a compatible execution environment, and optional network-dependent host experiences may require connectivity.
 
 ## Project Status
 
-Asterweave is currently in initial development. Project governance and engineering foundations have been established, and foundational product documentation, requirements, architecture, and development planning are being developed.
+Asterweave is in initial development. The source implements bounded canonical definition acceptance, explicit core composition, authoritative placement and instance lifecycle, Look and Move, the initial public engine API and standalone plain JSON recovery. See the [Developer Integration Guide](docs/guides/DEVELOPER_INTEGRATION_GUIDE.md) and [Samples](samples/README.md).
 
-A playable engine, authoring tools, sample games, and official software releases are not yet available. No platform compatibility or feature availability is claimed on the basis of planned capabilities.
+These are development capabilities, not an official release or a complete playable reference game. Creator, first-party authoring and distribution tools, and the integrated game demonstration are not yet available. No platform support is implied by source availability.
 
 The project's [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) provide the authoritative development backlog, approved work scope and applicable progress information.
 

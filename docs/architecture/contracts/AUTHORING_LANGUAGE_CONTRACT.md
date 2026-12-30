@@ -41,8 +41,6 @@ This normative foundational contract governs the language-specific semantics, ca
 
 **Detailed design deferral.** Concrete grammar, keywords, lexical rules, syntax conventions, declaration structures, authoring abstraction mechanisms, file organization and parser implementation shall remain subsequent detailed design responsibilities.
 
-Approval: [DOC-00104 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505489543).
-
 ## Language Semantics and Capability Coverage
 
 **Semantic completeness.** The authoring language shall provide constructs sufficient to express all approved authorable canonical game definition semantics, including applicable first-party extension capabilities.
@@ -81,8 +79,6 @@ Approval: [DOC-00104 Decision 1.1](https://github.com/ja-sanborn/asterweave/issu
 
 **Detailed design deferral.** Concrete construct inventories, grammar, identifiers, reference syntax, expression notation, operator catalogs, default values, abstraction rules, extension integration mechanisms and canonical mapping implementations shall remain subsequent detailed design responsibilities.
 
-Approval: [DOC-00104 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505524904).
-
 ## Language Validation and Compatibility
 
 **Language validation.** Language-specific validation shall address applicable grammar, syntax, declaration structure and language construct semantics.
@@ -90,8 +86,6 @@ Approval: [DOC-00104 Decision 1.2](https://github.com/ja-sanborn/asterweave/issu
 **Language compatibility identification.** The authoring language shall establish sufficient compatibility information to identify applicable grammar, interpretation and translation requirements independently of authored game revisions, converter software versions and canonical definition format versions.
 
 **Controlled compatibility evolution.** Changes to language grammar, construct interpretation or conversion semantics shall be evaluated and documented for applicable compatibility effects; supported conversion shall preserve applicable authored semantics, and unsupported or incompatible inputs shall not be silently reinterpreted or migrated.
-
-Approval: [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505676207).
 
 ## Independent Authoring and Representation Boundaries
 
@@ -101,8 +95,6 @@ Approval: [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 **No mandatory reverse conversion.** Independent authoring and integration capabilities shall not imply mandatory JSON-to-language conversion, synchronized editing between representations or lossless representation switching.
 
-Approval: [DOC-00104 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505782212).
-
 ## Author-Defined Presentation Parameters
 
 **Authoring coverage.** Authors shall be capable of defining applicable presentation parameters through direct JSON authoring and the declarative authoring language.
@@ -110,9 +102,6 @@ Approval: [DOC-00104 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 **Open-ended authoring.** Introduction of new host-specific presentation parameters within the supported generic data contract shall not inherently require modifications to the engine, authoring language grammar or authoritative language converter.
 
 The [canonical presentation configuration boundary](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) governs generic validity and preservation. Open-ended data does not establish custom grammar or executable authoring behavior. The [Conversion Contract](CONVERSION_CONTRACT.md) retains authoritative language translation; host converters are governed by the [Presentation Contract](PRESENTATION_CONTRACT.md). See applicable [future verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
-
-Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
-
 
 ## Verification Expectations
 
@@ -127,19 +116,15 @@ Subsequent authorized implementation verification shall address the following ob
 - Demonstrate independent authoring without Creator or editor-specific semantics.
 - Identify unsupported or incompatible language constructs without silent reinterpretation.
 
-Approval: [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505838675).
-
 ## Related Documentation
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Presentation Contract](PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md)
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
-- [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104)
 - [Technical Contracts](README.md)
 - [Conversion Contract](CONVERSION_CONTRACT.md)
 - [ADR-00013](../decisions/ADR-00013_STRUCTURED_DECLARATIVE_AUTHORING_LANGUAGE.md)

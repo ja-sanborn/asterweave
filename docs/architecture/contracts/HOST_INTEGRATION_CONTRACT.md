@@ -1,6 +1,6 @@
 # Host Integration Contract
 
-This normative foundational contract governs host-owned coordination, input interpretation, security, platform services, session management, physical persistence and external converter integration. It does not prescribe a host framework or implementation. The [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) governs engine-facing interfaces and verification; the [Presentation Contract](PRESENTATION_CONTRACT.md) governs presentation conversion. Consolidation: [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659).
+This normative foundational contract governs host-owned coordination, input interpretation, security, platform services, session management, physical persistence and external converter integration. It does not prescribe a host framework or implementation. The [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) governs engine-facing interfaces and verification; the [Presentation Contract](PRESENTATION_CONTRACT.md) governs presentation conversion.
 
 ## Contents
 
@@ -51,9 +51,6 @@ This normative foundational contract governs host-owned coordination, input inte
 
 **Detailed design deferral.** Concrete service interfaces, adapters, resource acquisition mechanisms, storage technologies, cryptographic implementations, network protocols, security mechanisms and host frameworks shall remain subsequent applicable design responsibilities.
 
-Approval: [DOC-00105 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506507627).
-
-
 ## Input Interpretation
 
 **Input ownership.** Host applications shall retain responsibility for receiving and interpreting player input independently of the portable engine.
@@ -75,9 +72,6 @@ Approval: [DOC-00105 Decision 1.2](https://github.com/ja-sanborn/asterweave/issu
 **Supporting interpretation capabilities.** Applicable first-party input interpretation functionality may be reused by hosts but shall remain outside the portable engine and shall not become a mandatory dependency for other interaction methods.
 
 **Detailed design deferral.** Concrete command grammars, input parsers, interaction discovery representations, reference resolution algorithms, input mappings, control bindings and interface-specific interpretation mechanisms shall remain subsequent applicable design responsibilities.
-
-Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506544014).
-
 
 ## Session Lifecycle, Persistence and Recovery
 
@@ -117,9 +111,6 @@ Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 
 **Detailed design deferral.** Concrete session models, lifecycle method signatures, instance identification mechanisms, storage adapters, save-slot representations, synchronization strategies, retry policies, operation correlation mechanisms and recovery implementations shall remain subsequent applicable design responsibilities.
 
-Approval: [DOC-00105 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506635032).
-
-
 ## Development-Time Host Testing
 
 Applicable gameplay and host operations during debugger suspension shall respect authoritative readiness and continuation restrictions.
@@ -127,8 +118,6 @@ Applicable gameplay and host operations during debugger suspension shall respect
 Embedded testing shall preserve applicable host presentation, security, resource access, platform service and engine integration responsibilities.
 
 Applicable embedded first-party testing shall preserve host ownership of presentation, player input, security, resource access and platform services. Hosts shall coordinate supported test instance suspension, continuation and termination with authoritative engine readiness, prevent incompatible requests and reconcile presentation without repeating authoritative gameplay operations. Testing must not unintentionally affect production sessions, external services or persisted information. Distinguish simulated presentation from actual tested host/platform behavior. Embedded testing does not mandate in-process execution, a host inventory or a particular technology. See [Creator Architecture](../CREATOR_ARCHITECTURE.md#playtesting-and-semantic-debugging) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
-
-Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
 
 ## Host Compatibility
 
@@ -144,9 +133,6 @@ Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 **Evidence-based commitments.** Official integration, platform, distribution and offline capability claims shall require applicable verification evidence and shall not be established solely by architectural suitability or language conformance.
 
-Approval: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506687454).
-
-
 ## Host Converter Integration and Security
 
 **Independent host converters.** Independently developed host converters and hosts shall be supported through documented public integration contracts without requiring engine modifications or first-party converter dependencies.
@@ -157,12 +143,9 @@ Approval: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issu
 
 **Logical component independence.** Host converter responsibilities shall remain architecturally distinguishable from host application responsibilities without prescribing mandatory physical module, package or deployment separation.
 
-Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
-
-
 ## Verification Expectations
 
-See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for applicable future implementation verification objectives. These are not evidence of implementation or verification.
+See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for enduring applicable verification objectives. The initial public-only suite verifies bounded engine-facing integration; broader host, converter, storage and platform obligations require applicable verification when implemented. These objectives alone are not evidence of verification.
 
 The [initial public integration contract](PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) uses engine-owned acceptance, explicit initialization and instance-bound communication. Hosts may check the separate API version before establishment, query current interaction/presentation information explicitly and reconcile following movement or restart. No public event API, automatic replay, parser, resource acquisition or session ownership is established by this increment.
 
@@ -180,7 +163,6 @@ The [initial public integration contract](PUBLIC_ENGINE_API_CONTRACT.md#initial-
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Language and Runtime Standards](../../development/LANGUAGE_RUNTIME_STANDARDS.md)
-- [Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md)
 - [Presentation Contract](PRESENTATION_CONTRACT.md)
 - [System Architecture](../SYSTEM_ARCHITECTURE.md)

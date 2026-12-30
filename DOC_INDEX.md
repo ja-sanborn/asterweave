@@ -16,7 +16,7 @@ See [Documentation](docs/README.md) for the responsibilities and organization of
 | [Technical Contracts](docs/architecture/contracts/README.md) | Normative technical specifications and contracts. |
 | [Decision Records](docs/architecture/decisions/README.md) | Enduring architectural and technical decision records. |
 | [Planning](docs/planning/README.md) | Development roadmap and high-level project planning. |
-| [Guides](docs/guides/README.md) | Instructional documentation for applicable audiences. |
+| [Guides](docs/guides/README.md) | Instructional documentation for applicable audiences, including the [Developer Integration Guide](docs/guides/DEVELOPER_INTEGRATION_GUIDE.md). |
 
 Directory organization does not imply that corresponding product documentation or functionality has been implemented. Consult each directory's README for its responsibilities and available documentation.
 
@@ -48,6 +48,7 @@ This catalog describes governing responsibilities; it is not a universal require
 | [Plain JSON Loading Contract](docs/architecture/contracts/PLAIN_JSON_LOADING_CONTRACT.md) | Normative initial plain JSON recovery, representation integrity, safeguards and outcomes. |
 | [Authoring Language Contract](docs/architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md) | Normative language semantics, coverage and authoring obligations. |
 | [Conversion Contract](docs/architecture/contracts/CONVERSION_CONTRACT.md) | Normative translation, validation, diagnostics and integration obligations. |
+| [Versioning Standards](docs/development/VERSIONING_STANDARDS.md) | Independent first-party version domains and compatibility boundaries. |
 | [Public Engine API Contract](docs/architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) | Foundational and initial public integration, structured requests/outcomes, lifecycle, scoped information, independent API versioning and verification obligations. |
 | [Host Integration Contract](docs/architecture/contracts/HOST_INTEGRATION_CONTRACT.md) | Foundational host coordination, services, security, session and persistence obligations. |
 | [Presentation Contract](docs/architecture/contracts/PRESENTATION_CONTRACT.md) | Foundational presentation and host converter obligations. |

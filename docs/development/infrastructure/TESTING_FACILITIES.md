@@ -211,7 +211,7 @@ Do not introduce speculative directories, placeholder test implementations, mand
 
 ### Initial Infrastructure Verification Area
 
-Establish tests/infrastructure/ as the specialized verification area for applicable development and testing infrastructure verification.
+Maintain development configuration verification alongside the other test files in tests/.
 
 Maintain its applicable directory documentation and navigation in accordance with the Documentation Standards.
 
@@ -319,7 +319,7 @@ Maintain generated verification resources outside tracked project content.
 
 Maintain applicable directory documentation, imports, paths and resource references consistently with their approved responsibilities.
 
-The actual initial area is [tests/infrastructure](../../../tests/infrastructure/README.md).
+The actual initial area is [tests](../../../tests/README.md).
 
 ## Execution Isolation and Test Resources
 

@@ -77,31 +77,17 @@ A branch-specific reference identifies the content available through that branch
 
 Identify the historical context of archived documentation, superseded decisions and earlier implementation when referencing them.
 
-Preserve historical issue references, approved decision records, revision-specific evidence and previously applicable paths where they accurately identify the historical state.
+Preserve historical issue references and evidence in Git history and development records; retain applicable revision-specific or release references in living documentation where necessary.
 
 Do not routinely rewrite historical references merely because current document locations or requirements have changed.
 
 ### Development and Decision References
 
-Use applicable GitHub issue references to identify approved development scope, requirements, decisions, acceptance criteria, authorization and development evidence.
+Living documentation shall be self-contained: state governing obligations and rationale directly and link enduring requirements, contracts, standards and ADRs. Do not embed individual user-story identifiers, approval-comment links, acceptance criteria, transient progress or development evidence as the authority for technical content.
 
-Use approved logical issue identifiers and native GitHub issue references according to their applicable identification responsibilities.
+GitHub issues and pull requests retain approved scope, decisions, authorization, acceptance criteria, progress and verification evidence; Git history retains changes and earlier revisions. Development records reference governing documents and exact revisions where necessary. Preserve historical records and their existing references; do not rewrite history. Generic governance obligations, legitimate Theme/Epic navigation, release-specific references, licensing and attribution remain applicable.
 
-Use direct issue links where shorthand references may be ambiguous or may not resolve in the intended documentation environment.
-
-Reference the specific approved decision record when traceability depends on an individual decision or approval rather than the general development issue.
-
-Use complete approved ADR identifiers and applicable document links when referencing enduring architectural and significant technical decisions.
-
-Preserve the distinction between issue-specific collaborative decision identifiers and enduring ADR identifiers.
-
-Use direct references to applicable pull requests, commits, release records, verification results, workflow runs and other actual development evidence where necessary to substantiate implementation, integration, release or verification claims.
-
-Identify the relevant scope, revision, artifact and conditions when those details materially affect the referenced evidence.
-
-Do not represent a proposed change, issue status, pull request description or AI-generated execution summary as sufficient evidence of an implemented or verified outcome.
-
-A direct reference does not independently establish that its target is immutable, current, authoritative or sufficient evidence. Apply the applicable approval, authority, historical preservation and verification requirements.
+Use complete approved ADR identifiers and local document links for enduring technical decisions. Distinguish approval, implementation, verification and release; no reference or status alone proves any of them.
 
 ## External References and Supporting Sources
 

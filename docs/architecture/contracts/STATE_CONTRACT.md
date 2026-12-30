@@ -34,11 +34,9 @@ Transient processing information shall not independently establish authoritative
 
 External representations of gameplay information, including saved-game data and host-maintained copies, shall not independently establish or modify live authoritative gameplay state.
 
-Approval: [DOC-00102 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501077680).
-
 ### Initial placement scope
 
-For DEV-00203, each independent state shall own applicable entity placement keyed by canonical identity. Initialize supported player, character, object and container placement from validated `initialConditions.locationId`, preserving permitted absence and the protected definition. Location membership and entity presence shall derive from that same authority. Do not require spatial participation for unrelated definitions, change definition-only properties, or introduce possession, containment, additional scalar properties or generalized editing. Approval: [DEV-00203 Decision 1](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879371256); [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025).
+For the initial state capability, each independent state shall own applicable entity placement keyed by canonical identity. Initialize supported player, character, object and container placement from validated `initialConditions.locationId`, preserving permitted absence and the protected definition. Location membership and entity presence shall derive from that same authority. Do not require spatial participation for unrelated definitions, change definition-only properties, or introduce possession, containment, additional scalar properties or generalized editing.
 
 ## Inspection, Access and Mutation
 
@@ -87,9 +85,7 @@ Invalid, unsupported or unauthorized state access and mutation requests shall be
 
 State access for verification, diagnostics or integration shall preserve applicable encapsulation, ownership and integrity boundaries.
 
-Approval: [DOC-00102 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501113245).
-
-For this increment, separate inspection and mutation capabilities shall be explicitly supplied and purpose-specific. Structured inspection results shall be immutable and detached, including nested references. Mutations shall enforce canonical identity, supported roles, destination references, value and relationship constraints. The underlying mutable representation shall remain private. Notifications shall not confer access authority. Approval: [DEV-00203 Decision 2](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879405496).
+For this increment, separate inspection and mutation capabilities shall be explicitly supplied and purpose-specific. Structured inspection results shall be immutable and detached, including nested references. Mutations shall enforce canonical identity, supported roles, destination references, value and relationship constraints. The underlying mutable representation shall remain private. Notifications shall not confer access authority.
 
 ## Consistency and Failure Integrity
 
@@ -137,13 +133,11 @@ When authoritative state integrity cannot be established following a failure, th
 
 State-management failures affecting one game instance shall not compromise the authoritative state integrity of independent game instances.
 
-Approval: [DOC-00102 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501151525).
-
-For declared initial exploration, accepted definitions establish the sole placed player under the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#capability-declarations). Spatial presence remains derived from authoritative placement; authored eligibility and feedback are immutable definition information. Look is read-only and Move authorizes only applicable player placement through the existing commitment boundary; a successful self-traversal changes no placement. See [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation). Approval: DEV-00206 [Decision 1](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128493331), [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358), [Decision 5](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128616232) and [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979).
+For declared initial exploration, accepted definitions establish the sole placed player under the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#capability-declarations). Spatial presence remains derived from authoritative placement; authored eligibility and feedback are immutable definition information. Look is read-only and Move authorizes only applicable player placement through the existing commitment boundary; a successful self-traversal changes no placement. See [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation).
 
 ### Initial commitment and integrity boundary
 
-Validate and prepare interdependent placement changes privately before committing a coherent outcome. Reject conflicting or reentrant mutation during preparation and commitment. Do not invoke integrations or notification subscribers within this boundary; any subsequent applicable notification failure shall not invalidate a coherent committed outcome. Recoverable rejection shall preserve validity. If integrity cannot be established, mark the affected state unsafe and reject subsequent normal inspection and authoritative mutation; permit controlled diagnostic status without exposing untrustworthy gameplay facts. Independent states shall remain unaffected. Do not automatically reset or reconstruct state. Approval: [DEV-00203 Decision 3](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879432595); [DEV-00203 Decision 4](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879443165).
+Validate and prepare interdependent placement changes privately before committing a coherent outcome. Reject conflicting or reentrant mutation during preparation and commitment. Do not invoke integrations or notification subscribers within this boundary; any subsequent applicable notification failure shall not invalidate a coherent committed outcome. Recoverable rejection shall preserve validity. If integrity cannot be established, mark the affected state unsafe and reject subsequent normal inspection and authoritative mutation; permit controlled diagnostic status without exposing untrustworthy gameplay facts. Independent states shall remain unaffected. Do not automatically reset or reconstruct state.
 
 ## Instance Lifecycle and Isolation
 
@@ -210,9 +204,7 @@ Invalid, repeated or failed lifecycle requests shall be handled according to doc
 
 Applicable lifecycle outcomes and readiness information shall be available through documented contracts without exposing uncontrolled access to internal state.
 
-Approval: [DOC-00102 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501183832).
-
-The initial state capability shall establish independently usable state from the authoritative acceptance boundary, with no readiness or restart orchestration. Structural mutation validity remains distinct from downstream semantic eligibility, interaction notification and public API responsibilities. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
+The initial state capability shall establish independently usable state from the authoritative acceptance boundary, with no readiness or restart orchestration. Structural mutation validity remains distinct from downstream semantic eligibility, interaction notification and public API responsibilities.
 
 ### Initial Core Instance Lifecycle
 
@@ -243,11 +235,11 @@ Reuse existing state and composition interfaces. Share protected accepted defini
 
 Current authoritative mutable gameplay information remains entity placement. No post-game inspection, shared initialized composition manager, generic dependency injection, object pooling, public API signatures, completion evaluation, persistence, extension participation or host lifecycle is established by this increment.
 
-Approval: [DEV-00204 Decisions 1–4](https://github.com/ja-sanborn/asterweave/issues/204) and [ADR-00028](../decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md).
+See [ADR-00028](../decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md).
 
 ### Initial interaction participation and consequence boundary
 
-DEV-00205 extends controlled current-execution participation across the complete synchronous interaction, including notification delivery. Scoped authorized internal access expires on operation completion; reject conflicting lifecycle and independent gameplay requests while active. Prevent unsafe continuation at the existing state owner and lifecycle condition; clearing the operation guard never clears failed integrity. Preserve independent instances. Coordinate authorized placement changes through the existing atomic state-owner boundary, preserving prior coherent state on recoverable rejection. No new mutable fact, transaction framework or rollback capability is introduced. See the [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing). Approval: [DEV-00205 Decisions 2 and 5](https://github.com/ja-sanborn/asterweave/issues/205).
+Common interaction processing extends controlled current-execution participation across the complete synchronous interaction, including notification delivery. Scoped authorized internal access expires on operation completion; reject conflicting lifecycle and independent gameplay requests while active. Prevent unsafe continuation at the existing state owner and lifecycle condition; clearing the operation guard never clears failed integrity. Preserve independent instances. Coordinate authorized placement changes through the existing atomic state-owner boundary, preserving prior coherent state on recoverable rejection. No new mutable fact, transaction framework or rollback capability is introduced. See the [Gameplay Interaction Contract](GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing).
 
 ## Randomness, Time and Reproducibility
 
@@ -322,8 +314,6 @@ Compilation, minification and supported execution environments shall preserve ap
 
 Reproducible verification of applicable gameplay behavior shall be possible under controlled equivalent conditions without compromising state encapsulation or introducing unauthorized mutation capabilities.
 
-Approval: [DOC-00102 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501218733).
-
 ## Debugger Suspension Integrity
 
 State inspection and debugger observation shall not independently modify authoritative gameplay state or advance gameplay-affecting randomness or time.
@@ -331,8 +321,6 @@ State inspection and debugger observation shall not independently modify authori
 Breakpoint suspension and continuation shall preserve applicable authoritative state invariants, operation integrity, ordering, reentrancy and failure containment requirements.
 
 Supported suspension and continuation shall retain coherent authoritative state and established outcome semantics; interdependent incomplete changes shall not be exposed as established authoritative outcomes. Prevent incompatible and unsafe reentrant operations. Preserve instance isolation and applicable authoritative randomness and time conditions; inspection and debugger activity shall not introduce unintended gameplay effects. Applicable time-dependent behavior shall define suspension and continuation consistent with authoritative time semantics; no universal clock-freezing mechanism is prescribed. Stop or release through supported lifecycle behavior without compromising independent instances. See [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
-
-Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
 
 ## Verification Expectations
 
@@ -343,7 +331,7 @@ Future authorized implementation verification addresses the following objectives
 - Decision 1.4: Demonstrate multiple independent instances operating from the same authored definition; isolation of mutable gameplay state, extension state and instance-specific event participation; valid initial state and rejection of invalid readiness conditions; correct restart without obsolete gameplay information or duplicate subscriptions; distinction between authored completion, conclusion and release; resource cleanup without interference with unrelated instances; and containment of initialization, restart and lifecycle failures. No mandatory testing mechanisms, garbage-collection timing or numerical memory limits are established.
 - Decision 1.5: Demonstrate equivalent gameplay outcomes under controlled equivalent conditions; isolation of gameplay-affecting randomness and time between instances; independence from unintended host timing and presentation influences; nonmutating inspection and saved-game production; consistency of random and time-dependent consequences; correct restoration of applicable continuation conditions; and preservation of applicable semantics across first-party extensions and compiled engine distributions. No mandatory test-only APIs or specific randomness and time testing mechanisms.
 
-For DEV-00203, verification shall demonstrate initialization (including permitted absent placement), derived membership, definition preservation, immutable inspection results, controlled mutation and rejection, coordinated multi-entity placement commitment and rejection after a valid proposed change, recoverable and unsafe-continuation outcomes, and independent state isolation. Verify independently of lifecycle, gameplay actions, loaders, hosts and extensions. A coordinated placement verification is not a group-movement gameplay action. Approval: [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025).
+For the initial state capability, verification shall demonstrate initialization (including permitted absent placement), derived membership, definition preservation, immutable inspection results, controlled mutation and rejection, coordinated multi-entity placement commitment and rejection after a valid proposed change, recoverable and unsafe-continuation outcomes, and independent state isolation. Verify independently of lifecycle, gameplay actions, loaders, hosts and extensions. A coordinated placement verification is not a group-movement gameplay action.
 
 The [initial public integration design](PUBLIC_ENGINE_API_CONTRACT.md#boundary-and-instance-establishment) preserves explicit creation and initialization, admission, failure containment and cleanup. Stable logical public association across restart does not preserve execution-scoped access. Status and terminal release reporting do not grant gameplay-state inspection. This elaborates public exposure without changing the approved lifecycle matrix.
 

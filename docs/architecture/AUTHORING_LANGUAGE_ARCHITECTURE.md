@@ -51,7 +51,7 @@ Language compatibility identifies applicable grammar, interpretation and transla
 
 ## Authoring and Integration
 
-Author-defined presentation parameters are supported through the [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md#author-defined-presentation-parameters). The authoritative language converter preserves conforming presentation data in canonical JSON without interpreting its host-specific semantics or requiring grammar changes for every new parameter. This is distinct from external host converters governed by the [Presentation Contract](contracts/PRESENTATION_CONTRACT.md). See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+Author-defined presentation parameters are supported through the [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md#author-defined-presentation-parameters). The authoritative language converter preserves conforming presentation data in canonical JSON without interpreting its host-specific semantics or requiring grammar changes for every new parameter. This is distinct from external host converters governed by the [Presentation Contract](contracts/PRESENTATION_CONTRACT.md).
 
 Authors may use Creator or suitable external editors. Independent author-facing conversion does not require Creator or supporting application code and can produce canonical JSON files; applicable programmatic consumers can obtain canonical data directly. Creator reuses authoritative conversion and validation rather than duplicate them. Applicable game preparation can consume converted definitions and reuse conversion. See [independent conversion and integration](contracts/CONVERSION_CONTRACT.md#independent-conversion-and-integration).
 
@@ -65,7 +65,7 @@ Direct JSON authoring ------------------------------------+--> Canonical data
 
 The diagram illustrates convergent workflows, not prescribed interfaces. Direct JSON bypasses language conversion. Independent conversion can serialize JSON, while integrated loading can pass canonical data without an intermediate file.
 
-Initial Creator authoring uses the declarative language only. Its approved future graphical Game Designer creates and modifies the same authoritative editable script through controlled source transformations. Graphical object, property and relationship edits preserve unaffected authored information, including applicable comments and abstractions, and use the authoritative converter. This is sequential editing of one source, not general JSON-to-language conversion or simultaneous synchronized editing. Canonical JSON remains authoritative for gameplay. See [Creator Architecture](CREATOR_ARCHITECTURE.md#language-and-graphical-authoring) and [Creator Contract](contracts/CREATOR_CONTRACT.md#language-and-graphical-authoring). [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639); [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982).
+Initial Creator authoring uses the declarative language only. Its approved future graphical Game Designer creates and modifies the same authoritative editable script through controlled source transformations. Graphical object, property and relationship edits preserve unaffected authored information, including applicable comments and abstractions, and use the authoritative converter. This is sequential editing of one source, not general JSON-to-language conversion or simultaneous synchronized editing. Canonical JSON remains authoritative for gameplay. See [Creator Architecture](CREATOR_ARCHITECTURE.md#language-and-graphical-authoring) and [Creator Contract](contracts/CREATOR_CONTRACT.md#language-and-graphical-authoring).
 
 ## Integrated Game Loading
 
@@ -88,7 +88,6 @@ Concrete grammar, keywords, construct inventories, parser architecture, conversi
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
@@ -98,12 +97,6 @@ Concrete grammar, keywords, construct inventories, parser architecture, conversi
 - [Engine Architecture](ENGINE_ARCHITECTURE.md)
 - [ADR-00013](decisions/ADR-00013_STRUCTURED_DECLARATIVE_AUTHORING_LANGUAGE.md)
 - [ADR-00014](decisions/ADR-00014_MODULAR_SEMANTIC_CONVERSION_ARCHITECTURE.md)
-- [DOC-00104 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505489543)
-- [DOC-00104 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505524904)
-- [DOC-00104 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505603532)
-- [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505676207)
-- [DOC-00104 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505782212)
-- [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505838675)
 
 ## Contributors
 

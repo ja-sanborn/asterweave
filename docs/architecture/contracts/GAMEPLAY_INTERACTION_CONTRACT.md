@@ -19,15 +19,13 @@
 
 ## Purpose and Applicability
 
-This foundational contract defines approved authoritative gameplay behavior and obligations for the applicable engine components and first-party extension participants, and the semantic information available to applicable consumers. It elaborates [Gameplay Architecture](../GAMEPLAY_ARCHITECTURE.md), [Engine Architecture](../ENGINE_ARCHITECTURE.md), the [Engine Extension Contract](ENGINE_EXTENSION_CONTRACT.md) and approved product requirements. It does not establish concrete public APIs, payload formats, schemas, event delivery mechanisms or execution algorithms. Detailed state and host integration obligations remain governed by their responsible architecture and contracts. Approval: [DOC-00101 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500287072).
+This foundational contract defines approved authoritative gameplay behavior and obligations for the applicable engine components and first-party extension participants, and the semantic information available to applicable consumers. It elaborates [Gameplay Architecture](../GAMEPLAY_ARCHITECTURE.md), [Engine Architecture](../ENGINE_ARCHITECTURE.md), the [Engine Extension Contract](ENGINE_EXTENSION_CONTRACT.md) and approved product requirements. It does not establish concrete public APIs, payload formats, schemas, event delivery mechanisms or execution algorithms. Detailed state and host integration obligations remain governed by their responsible architecture and contracts.
 
 ## Interaction Semantics
 
 The engine shall interpret validated game definitions and evaluate applicable authored conditions against authoritative gameplay state and applicable interaction inputs.
 
 Equivalent semantic interactions shall utilize the same authoritative gameplay behavior independently of their originating input method or presentation.
-
-Approval: [DOC-00101 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499938976).
 
 ## World Semantics and Entity References
 
@@ -36,8 +34,6 @@ The engine shall determine applicable location, presence, visibility, accessibil
 Containment, possession, connections and other applicable relationships shall maintain consistent authoritative meanings and preserve applicable integrity constraints.
 
 World elements shall have identifiable references sufficient to support applicable interaction, relationship resolution and state-management responsibilities.
-
-Approval: [DOC-00101 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499985556).
 
 ## Action Evaluation and Coordination
 
@@ -52,10 +48,6 @@ Gameplay actions that primarily obtain information shall be distinguished from a
 Gameplay coordination shall produce authoritative outcomes that accurately represent evaluated behavior and applicable consequences independently of host presentation.
 
 **Initial Look and Move semantics.** Look shall constitute one semantic action supporting inspection of surroundings and specific entities. Look shall provide applicable descriptions and semantic information according to supported visibility, accessibility, eligibility and information disclosure requirements, without modifying authoritative gameplay state. Move shall constitute one semantic action supporting navigation through available connections and authorized player-location changes. Neither capability shall inherently require the other. Separate Observe and Examine semantic actions shall not be introduced within the initial gameplay increment. Additional capabilities and semantic actions, including deeper examination, shall be introduced through subsequent approved development work. Capability identifiers and semantic actions shall remain independent of host-specific command syntax and presentation technologies. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#capability-declarations) governs canonical capability identifiers and declaration semantics.
-
-Approval: [DEV-00200 Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909); [DEV-00206](https://github.com/ja-sanborn/asterweave/issues/206).
-
-Approval: [DOC-00101 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500021637).
 
 ## Rules, Conditions and Consequences
 
@@ -77,8 +69,6 @@ Where multiple rules or consequences apply, their applicability, combination, or
 
 Unsupported, invalid or conflicting authored behavior shall be handled through applicable validation and failure contracts without compromising authoritative gameplay state.
 
-Approval: [DOC-00101 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500051312).
-
 ## Narrative Interactions and Progression
 
 Narrative availability and progression shall be capable of depending on applicable authored conditions, authoritative gameplay state and interaction inputs.
@@ -92,8 +82,6 @@ Authored choices shall utilize applicable semantic gameplay interaction responsi
 Objective satisfaction and authored game completion shall be determined through evaluation of applicable authored conditions rather than independently imposed engine objectives or completion rules.
 
 Applicable narrative content, dialogue choices, progression information and outcomes shall be accessible through documented engine contracts independently of presentation technology.
-
-Approval: [DOC-00101 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500162237).
 
 ## Outcomes, Events and Diagnostics
 
@@ -121,8 +109,6 @@ Diagnostics shall provide interpretable information appropriate to the applicabl
 
 First-party extensions shall participate in applicable gameplay communication and event collaboration through approved contracts while preserving authoritative semantics, validation and state integrity.
 
-Approval: [DOC-00101 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500202546).
-
 ## Failure Handling and State Integrity
 
 Applicable failures in event processing, consequence processing or participant collaboration shall preserve authoritative gameplay state integrity and instance isolation.
@@ -130,8 +116,6 @@ Applicable failures in event processing, consequence processing or participant c
 Recoverable gameplay operation failures shall permit continued engine use in accordance with applicable contracts; failures shall not silently establish invalid or inconsistent authoritative state.
 
 Applicable validation and failure obligations in the [rules, conditions and consequences](#rules-conditions-and-consequences) and [outcomes, events and diagnostics](#outcomes-events-and-diagnostics) sections apply together with authoritative state ownership and consistency requirements.
-
-Approval: [DOC-00101 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500202546).
 
 ## Determinism and Ordering
 
@@ -151,8 +135,6 @@ Gameplay coordination shall preserve applicable consistency requirements when mu
 
 Compilation, minification and normalization shall preserve applicable authoritative gameplay semantics and deterministic behavior expectations.
 
-Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
-
 ## Lifecycle Participation
 
 Gameplay participation shall be permitted only when applicable engine composition and game instance readiness conditions have been satisfied.
@@ -167,11 +149,9 @@ Concluded or released game instances shall cease applicable active gameplay part
 
 See [Gameplay Architecture — Gameplay Lifecycle](../GAMEPLAY_ARCHITECTURE.md#gameplay-lifecycle) and [Engine Architecture](../ENGINE_ARCHITECTURE.md) for governing responsibility boundaries.
 
-Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
-
 ## Initial common interaction processing
 
-The DEV-00205 increment establishes independently usable semantic processing using actual accepted definitions, composition, state and lifecycle. Trusted internal verification participants demonstrate spatial and nonspatial behavior; they do not establish production actions, authored condition/effect schemas or public APIs. Actual Look and Move remain DEV-00206 and public integration DEV-00207.
+The common interaction processing increment establishes independently usable semantic processing using actual accepted definitions, composition, state and lifecycle. Trusted internal verification participants demonstrate spatial and nonspatial behavior; they do not establish production actions, authored condition/effect schemas or public APIs. Actual Look and Move remain initial spatial exploration and public integration initial public integration.
 
 ### Request and participation
 
@@ -201,19 +181,17 @@ Communicate actual committed consequences, applicable semantic information, auth
 
 Publish applicable established occurrences after authoritative establishment, outside private state preparation and commitment but inside interaction participation. Pure information queries, invalid/unsupported requests, capability or lifecycle rejection and unestablished occurrences do not generate gameplay notifications. A supported unsuccessful or unavailable interaction may establish an occurrence without mutation. Reuse scoped synchronous notification delivery of detached immutable permitted data, in explicit local order, with separate delivery diagnostics and no automatic retry or mutation authority. A notification failure does not invalidate an established coherent outcome. Retire execution-owned scopes and prevent cross-instance interference.
 
-Approval: [Decision 1](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969768877); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969800393); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969831601); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969862935); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969896496); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969937898); [Decision 7](https://github.com/ja-sanborn/asterweave/issues/205#issuecomment-7969979060). See [ADR-00029](../decisions/ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md) and [ADR-00030](../decisions/ADR-00030_COHERENT_INTERACTION_OUTCOMES.md).
+See [ADR-00029](../decisions/ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md) and [ADR-00030](../decisions/ADR-00030_COHERENT_INTERACTION_OUTCOMES.md).
 
 ## Initial world observation and navigation
 
-DEV-00206 establishes the approved bounded exploration design using the existing canonical data, composition, authoritative placement, lifecycle and common semantic interaction processing. Production Look and Move are independently declarable; no host input syntax, public signature, rule engine or new mutable fact is specified. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored fields and [conditional player requirements](GAME_DEFINITION_CONTRACT.md#capability-declarations). DEV-00206 supplies actual providers and contract-derived verification; see the [internal interfaces](../../../src/README.md#initial-world-observation-and-navigation) and [exploration verification](../../../tests/spatialExploration.test.js).
+Initial spatial exploration establishes the approved bounded exploration design using the existing canonical data, composition, authoritative placement, lifecycle and common semantic interaction processing. Production Look and Move are independently declarable; no host input syntax, public signature, rule engine or new mutable fact is specified. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored fields and [conditional player requirements](GAME_DEFINITION_CONTRACT.md#capability-declarations). initial spatial exploration supplies actual providers and contract-derived verification; see the [internal interfaces](../../../src/README.md#initial-world-observation-and-navigation) and [exploration verification](../../../tests/spatialExploration.test.js).
 
 ### Player, presence and disclosure
 
 Resolve the sole validated player from the accepted definition; obtain the current location exclusively from authoritative state. Derive colocated entity presence from state and outgoing connections from exact canonical endpoint references. Evaluate current eligibility read-only within whole-interaction participation for each request; do not use host assertions or cached information as authority. The optional authored visibility, accessibility and traversability flags are distinct and do not independently establish eligibility, placement or capability admission. Hidden entities are not disclosed; hidden connections cannot be traversed. A visible inaccessible entity may be acknowledged only by canonical identity, optional name and inaccessibility indication (no restricted descriptions, roles, properties or relationships).
 
 Use disclosure-scoped semantic references. Hidden, nonlocal and nonexistent targets are indistinguishable Invalid interaction references under equivalent participation conditions: no target information, target echo, differentiating feedback, consequences, notifications or diagnostic distinctions. Malformed inputs may receive appropriate input diagnostics without disclosing target existence. A disclosable but inaccessible entity is Unavailable for targeted inspection; a disclosable nontraversable outgoing connection is Unavailable for Move. Preserve common lifecycle, capability, unsupported behavior and engine-failure distinctions. Never expose complete canonical objects, private references, arbitrary presentation data, authored initial placement or unrestricted relationships; no remembered knowledge or discovery history is established.
-
-Approval: DEV-00206 [Decision 1](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128493331), [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358) and [Decision 3](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128553379).
 
 ### Look
 
@@ -231,8 +209,6 @@ Require independently declared compatible Look participation. Omitted target req
 
 The limited acknowledgment rule above overrides the general information table for visible inaccessible entities. Return current-location information and permitted entity and connection summaries in deterministic canonical authored order; omit absent authored content without inventing names, descriptions or feedback. Do not expose remote destination information merely because a connection is visible or traversable. Eligibility information is not a standing authorization. Look is one pure information operation, with no placement changes or gameplay occurrence notifications. Deeper examination and contents/possessions inspection remain subsequent work. Explicit bounded interaction and presentation information queries are established separately in the [initial public integration contract](PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration); they are not Look or arbitrary presentation exposure and do not change these domain semantics.
 
-Approval: DEV-00206 [Decision 3](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128553379) and [Decision 4](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128587227).
-
 ### Move
 
 Require independently declared compatible Move participation and an explicit exact canonical connection reference. Validate the disclosed connection originates at the player's current authoritative location, is visible and permits traversal; resolve its destination from the accepted definition, never from a host-provided destination or actor. No prior Look is required. Allow parallel connections, connections between locations in different or absent worlds, and self-connections; never infer reverse traversal or automatically substitute a route. World membership remains optional.
@@ -246,15 +222,13 @@ A distinct destination requires actual authorized coherent player placement comm
 | Visible outgoing connection with authored traversal restriction | Unavailable, zero placement changes |
 | Hidden, nonlocal or nonexistent connection | Invalid reference, zero placement changes, equivalent protected rejection |
 
-Approval: DEV-00206 [Decision 5](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128616232).
-
 ### Exploration outcomes, feedback and occurrences
 
 Reuse all seven common classifications. No distinct unsuccessful exploration mechanic is introduced solely to exercise that general classification. Successful Move conveys the selected connection identity and established current location identity, without automatically executing Look or exposing full destination information. Report actual placement changes separately. Unavailable targets return only permitted acknowledgments/eligibility information and no undisclosed destination. For actual established traversal return applicable authored success feedback if supplied; for an admitted visible outgoing connection restricted by authored traversal configuration return applicable unavailable feedback if supplied. Do not select either for invalid/unsupported requests, capability/lifecycle rejection or engine failures. Do not synthesize feedback. Authored text is author-controlled; the engine governs when it is disclosed, not narrative spoiler interpretation. Keep feedback independent of diagnostics.
 
 Publish one applicable connection-traversed occurrence for each established successful Move (including eligible self-traversal) through the existing scoped synchronous Observer boundary after coherence. Do not report a location change for unchanged placement; no occurrence for pure Look, unavailable Move, invalid/unsupported requests, admission rejection or pre-establishment failure. Preserve protected existing occurrence representations without additional private entity/destination payloads; publication is not disclosure or mutation authority. Preserve established outcome and commitment on delivery failure, with independent delivery diagnostics, no automatic retry and current-execution isolation. No public event interface or generalized consequences.
 
-Approval: DEV-00206 [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979). See [ADR-00031](../decisions/ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md).
+See [ADR-00031](../decisions/ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md).
 
 ## Related Documentation
 
@@ -270,7 +244,6 @@ Approval: DEV-00206 [Decision 6](https://github.com/ja-sanborn/asterweave/issues
 - [ADR-00005 — Declarative Gameplay Model](../decisions/ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md)
 - [Technical Contracts](README.md)
 - [Central Documentation Index](../../../DOC_INDEX.md)
-- [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101)
 
 ## Contributors
 

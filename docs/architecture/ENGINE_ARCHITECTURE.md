@@ -43,15 +43,13 @@ This architectural model shall not establish a third-party extension ecosystem, 
 | --- | --- |
 | Instance lifecycle | Establish, initialize, restart and release instances |
 | World model | Locations, connections, entities, properties and relationships |
-| Gameplay and rules | All 21 approved minimum semantic actions; authored conditions and consequences |
+| Gameplay and rules | All [minimum semantic gameplay actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics); authored conditions and consequences |
 | Narrative | All eight approved foundational narrative capabilities |
 | State and persistence | Authoritative state, mutation, isolation, saved-game representation, validation and restoration |
 | Validation and coordination | Applicable invariants and collaboration |
 | Integration | Applicable public interfaces and outcomes |
 
 The [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md) specify the foundational actions and narrative capabilities. Basic movement, possession, conditional dialogue and branching narrative belong to the core. Advanced inventory, combat, sophisticated character behavior and character relationship systems are illustrative possible extensions, not approved allocations or commitments. The [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) governs extension-specific obligations. Presentation, physical storage and other external responsibilities remain with their System Architecture owners.
-
-Approval: [DOC-00100 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7498720412).
 
 ## Architectural Organization
 
@@ -106,11 +104,9 @@ Authoritative rules, validation, state and persistence
 
 Each collaboration follows its applicable contract; shared responsibilities need not be one module. Prefer cohesive ownership, explicit collaboration and proportionate abstractions.
 
-Approval: [DOC-00100 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7498783652).
-
 ## Dependency and Composition Model
 
-The [Core Composition and Collaboration Contract](contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) elaborates the internal DEV-00201 composition, readiness, collaboration and ownership mechanisms without replacing the foundational obligations below.
+The [Core Composition and Collaboration Contract](contracts/CORE_COMPOSITION_AND_COLLABORATION_CONTRACT.md) elaborates the internal core composition composition, readiness, collaboration and ownership mechanisms without replacing the foundational obligations below.
 
 Asterweave shall adopt an explicit dependency-based composition model in which engine components depend only upon capabilities necessary to fulfill their approved responsibilities.
 
@@ -130,7 +126,7 @@ First-party extensions shall remain independently selectable release components 
 
 Physical artifact inclusion shall remain distinguishable from applicable runtime component participation and authored gameplay capability availability.
 
-[DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) supersedes the requirement for physical selection of individual core source components. Release artifact selection, dependency resolution and validation are governed by the [Build Tool Contract](contracts/BUILD_TOOL_CONTRACT.md) and [Distribution Contract](contracts/DISTRIBUTION_CONTRACT.md).
+The [approved release artifact design](decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) supersedes the requirement for physical selection of individual core source components. Release artifact selection, dependency resolution and validation are governed by the [Build Tool Contract](contracts/BUILD_TOOL_CONTRACT.md) and [Distribution Contract](contracts/DISTRIBUTION_CONTRACT.md).
 
 Applicable composition and initialization responsibilities shall establish that required capabilities and dependencies are available and compatible before representing the affected engine composition or game instance as ready for gameplay.
 
@@ -164,8 +160,6 @@ Mandatory dependency cycles are prohibited; bidirectional communication through 
 
 Composition may be established during preparation, initialization or another justified stage. No discovery mechanism, dependency algorithm or physical module inventory is prescribed.
 
-Approval: [DOC-00100 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7498841755).
-
 ## Extension Collaboration
 
 Asterweave shall adopt an event-oriented, contract-governed extension collaboration model that promotes loose coupling, independent component evolution and controlled extension participation.
@@ -195,8 +189,6 @@ Extension-specific participation, augmentation, conflict handling, lifecycle and
 | Notification | Inform interested participants of relevant occurrences |
 
 Observer is preferred for notifications with independent participants. Command, Mediator, Strategy, Chain of Responsibility and Facade are illustrative complementary patterns, not required implementations. A hypothetical opponent-defeated notification could inform independent objective and experience capabilities; a hypothetical carrying-capacity constraint must participate before an acquisition decision rather than undo an already authorized transfer by arbitrary mutation. Neither example approves a specific extension or processing sequence. Structural decoupling does not remove behavioral and temporal dependencies. A global event bus, asynchronous dispatch, event sourcing and a particular dispatcher are not established.
-
-Approval: [DOC-00100 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7498938320).
 
 ## Engine Lifecycle
 
@@ -276,8 +268,6 @@ Separate physical dispatchers or engine objects per instance are not required. I
 
 The [Engine Extension Contract](contracts/ENGINE_EXTENSION_CONTRACT.md) specifies extension participation obligations. The initial core creation, readiness, restart, conclusion, release and failure conditions are established in [ADR-00028](decisions/ADR-00028_CONTROLLED_GAME_INSTANCE_LIFECYCLE.md) and the [State Contract](contracts/STATE_CONTRACT.md#initial-core-instance-lifecycle). Restoration and extension lifecycle integration remain deferred. The [initial public integration design](contracts/PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) elaborates the existing lifecycle without exposing its internal controller or execution-scoped collaborators.
 
-Approval: [DOC-00100 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499010640).
-
 ## Gameplay Coordination and State Ownership
 
 Asterweave shall adopt coordinated domain behavior with controlled authoritative state ownership, preserving cohesive component responsibilities, loose coupling and the approved event-oriented extension collaboration model.
@@ -336,15 +326,13 @@ Coordination delegates to the logical responsibilities described in [Architectur
 
 An exclusive possession transfer must not leave the object simultaneously in the original container and player possession. A failed unlock attempt may intentionally trigger an authored consequence. These are examples of integrity and outcome semantics, not transaction or rollback mechanisms.
 
-Approval: [DOC-00100 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499073202).
+Authoritative state establishes independently initialized instance-owned placement, controlled inspection and mutation, coherent commitment and local integrity-status enforcement under the [State Architecture](STATE_ARCHITECTURE.md) and [State Contract](contracts/STATE_CONTRACT.md). Composition supplies applicable dependencies; the instance lifecycle controller owns readiness and lifecycle, common interaction processing coordinates eligible semantic requests and consequences, and initial spatial exploration establishes observation and navigation. Structural state validity does not determine authored gameplay eligibility.
 
-DEV-00203 establishes independently initialized instance-owned placement, controlled inspection and mutation, coherent commitment and local integrity-status enforcement under the [State Architecture](STATE_ARCHITECTURE.md) and [State Contract](contracts/STATE_CONTRACT.md). Composition supplies applicable dependencies; DEV-00204 owns readiness and lifecycle, DEV-00205 coordinates eligible semantic requests and consequences, and DEV-00206 establishes observation and navigation. Structural state validity does not determine authored gameplay eligibility. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
-
-DEV-00205 elaborates this responsibility allocation through delegated semantic coordination and interaction-wide lifecycle participation, separate consequence preparation and coherent state commitment, and structured outcomes with post-establishment scoped notifications. See the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing) and [ADR-00029](decisions/ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md), [ADR-00030](decisions/ADR-00030_COHERENT_INTERACTION_OUTCOMES.md).
+Common interaction processing elaborates this responsibility allocation through delegated semantic coordination and interaction-wide lifecycle participation, separate consequence preparation and coherent state commitment, and structured outcomes with post-establishment scoped notifications. See the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing) and [ADR-00029](decisions/ADR-00029_DELEGATED_INTERACTION_PARTICIPATION.md), [ADR-00030](decisions/ADR-00030_COHERENT_INTERACTION_OUTCOMES.md).
 
 ## Interface and Integrity Boundaries
 
-The [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md) elaborates the common integration boundary, including applicable authored presentation data exposure and lifecycle access. Host converters are external consumers, not engine extensions; the portable engine is independent of their identities, implementations and presentation semantics. See the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md), [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+The [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md) elaborates the common integration boundary, including applicable authored presentation data exposure and lifecycle access. Host converters are external consumers, not engine extensions; the portable engine is independent of their identities, implementations and presentation semantics. See the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md), [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md).
 
 Asterweave shall establish purpose-specific interface boundaries that preserve cohesive responsibilities, interface segregation, encapsulation, controlled collaboration and authoritative gameplay integrity.
 
@@ -385,7 +373,7 @@ This architecture shall not prescribe a mandatory interface framework, universal
 | Internal component collaboration | Applicable engine collaborators |
 | Private implementation | Owning implementation |
 
-An interface may serve multiple categories where approved responsibilities and compatibility obligations permit. Creator playtesting uses the same applicable public contracts as independent hosts. Applicable development-time semantic debugging participates through documented execution integration capabilities; normal gameplay does not require Creator, a debugger or a Creator-specific dependency. The engine controls safe suspension and continuation, preserves authoritative state and does not grant privileged implementation access. See [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [State Contract](contracts/STATE_CONTRACT.md#debugger-suspension-integrity). [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761). ECMAScript exports alone do not establish supported public API status.
+An interface may serve multiple categories where approved responsibilities and compatibility obligations permit. Creator playtesting uses the same applicable public contracts as independent hosts. Applicable development-time semantic debugging participates through documented execution integration capabilities; normal gameplay does not require Creator, a debugger or a Creator-specific dependency. The engine controls safe suspension and continuation, preserves authoritative state and does not grant privileged implementation access. See [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [State Contract](contracts/STATE_CONTRACT.md#debugger-suspension-integrity). ECMAScript exports alone do not establish supported public API status.
 
 | Capability | Host | Extension | Internal collaborator |
 | --- | --- | --- | --- |
@@ -412,27 +400,23 @@ Extension-specific interfaces are governed by the [Engine Extension Contract](co
 
 Reuse authoritative validation at the responsible boundary; previous validation does not authorize unrelated operations. Host application and environment security, authentication, network security and physical storage remain consumer responsibilities. Engine responsibilities include safe interpretation, encapsulation, consistency, isolation and controlled gameplay behavior. The approved [System Architecture security boundary](SYSTEM_ARCHITECTURE.md#security-and-trust-boundaries) is a responsibility boundary, not a sandbox.
 
-Approval: [DOC-00100 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499129017).
-
 ## Architectural Constraints and Invariants
 
 The [System Architecture invariants](SYSTEM_ARCHITECTURE.md#architectural-constraints-and-invariants) and approved non-functional requirements continue to govern every applicable engine composition. The preceding sections establish how the engine preserves those invariants. The architecture specifies logical boundaries, not implementation structures or unsupported compatibility claims.
 
 ## Subsystem Architecture Responsibilities
 
-| Story | Deferred responsibility |
+| Architecture | Responsibility |
 | --- | --- |
-| [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101) | Gameplay actions, rules, consequences, event semantics and ordering, outcomes and failures |
-| [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) | State representation, mutation, consistency, isolation, references, time/randomness, persistence, restart, restoration and state notifications |
-| [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definition acceptance, capability declarations, validation, normalization and loading — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
-| [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion and integrated loading — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
-| [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public integration, lifecycle interfaces, operations, outcomes and host-facing notifications |
-| [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Explicit extension artifact selection, dependency resolution, release preparation and distribution boundaries |
-| [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) | Creator integration and playtesting lifecycle |
+| [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md) | Gameplay actions, rules, consequences, event semantics and ordering, outcomes and failures |
+| [State Architecture](STATE_ARCHITECTURE.md) | State representation, mutation, consistency, isolation, references, time/randomness, persistence, restart, restoration and state notifications |
+| [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) | Canonical definition acceptance, capability declarations, validation, normalization and loading — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
+| [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) | Authoring language, independent conversion and integrated loading — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
+| [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) | Public integration, lifecycle interfaces, operations, outcomes and host-facing notifications |
+| [Build Tool and Distribution Architecture](BUILD_TOOL_ARCHITECTURE.md) | Explicit extension artifact selection, dependency resolution, release preparation and distribution boundaries |
+| [Creator Architecture](CREATOR_ARCHITECTURE.md) | Creator integration and playtesting lifecycle |
 
-Detailed gameplay, state and public notification contracts remain deferred; no separate detailed event contract is established here. These references do not activate subsequent work or change dependencies.
-
-Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499237847).
+The linked architecture and applicable contracts govern gameplay, state and public integration responsibilities; broader event and public notification facilities remain subject to detailed design.
 
 [ADR-00032](decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md) elaborates the initial public boundary: a minimal versioned JSON-compatible contract, trusted engine-owned establishment, instance association and narrow authoritative query projections. Internal refactoring must retain supported contractual semantics; no universal dispatcher or public event bus is required.
 
@@ -448,7 +432,6 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
@@ -473,7 +456,6 @@ Consolidation: [DOC-00100 Decision 1.8](https://github.com/ja-sanborn/asterweave
 - [ADR-00005 — Declarative Gameplay Model](decisions/ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md)
 - [Architecture](README.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
-- [DOC-00100](https://github.com/ja-sanborn/asterweave/issues/100)
 
 ## Contributors
 

@@ -714,7 +714,6 @@ External references do not independently amend project requirements, authorize a
 - [Architecture Documentation](../architecture/README.md)
 - [Technical Contracts](../architecture/contracts/README.md)
 - [Decision Records](../architecture/decisions/README.md)
-- [Establish Coding Standards — ARCH-00062](https://github.com/ja-sanborn/asterweave/issues/62)
 
 ## Contributors
 

@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-20
 
-**Approval Reference:** [DEV-00204 Decision 1](https://github.com/ja-sanborn/asterweave/issues/204#issuecomment-7891309206); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/204#issuecomment-7891332144); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/204#issuecomment-7891353817); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/204#issuecomment-7891380429).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -33,6 +31,8 @@ Controlled fresh execution reuses the existing acceptance, state and composition
 There is no universal restart rollback or automatic recovery. Detached immutable observations do not confer ongoing gameplay access. The initial increment is limited to established placement state and representative internal collaborators; authored completion evaluation, restoration, extensions, host session management, application termination and concrete public API integration remain deferred.
 
 This decision does not establish implementation, verification, release or downstream activation.
+
+At the time of this decision, concrete public integration was deferred. [ADR-00032](ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md) subsequently establishes the initial public boundary without superseding the internal lifecycle decision.
 
 ## Related Decisions and Documentation
 

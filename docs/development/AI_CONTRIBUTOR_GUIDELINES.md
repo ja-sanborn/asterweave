@@ -6,7 +6,7 @@ These guidelines establish Asterweave's AI-specific contribution, operational an
 
 [AGENTS.md](../../AGENTS.md) is the operational entry point. This document governs AI-specific requirements; the existing project policies, technical standards and contracts retain authority within their respective disciplines. GitHub Issues govern approved scope, decisions, acceptance criteria and authorization. Apply equivalent substantive engineering, licensing, security, verification and accountability requirements to human and AI work. Resolve material conflicts by subject, approved scope and explicit supersession, not by filename, recency or agent identity.
 
-These guidelines do not confer implementation, integration or closure authority. [ARCH-00086](https://github.com/ja-sanborn/asterweave/issues/86) records the approved decisions.
+These guidelines do not confer implementation, integration or closure authority.
 
 ### Contents
 
@@ -219,7 +219,6 @@ An AI-recorded decision or PR starts with `Recorded by AI Agent: ChatGPT/GPT/6.2
 - [Code of Conduct](../../CODE_OF_CONDUCT.md)
 - [Documentation Index](../../DOC_INDEX.md)
 - [Development Documentation](README.md)
-- [Establish AI contributor guidelines — ARCH-00086](https://github.com/ja-sanborn/asterweave/issues/86)
 
 ## Contributors
 

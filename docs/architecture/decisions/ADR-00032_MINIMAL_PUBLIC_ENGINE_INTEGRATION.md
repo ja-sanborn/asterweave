@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-28
 
-**Approval Reference:** [DEV-00207](https://github.com/ja-sanborn/asterweave/issues/207): [Decision 1](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163679949); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163935622); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164365971); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164533872); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164602629); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164720050).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context

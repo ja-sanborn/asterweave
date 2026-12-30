@@ -157,7 +157,7 @@ This document does not independently establish or modify:
 - Coding, documentation or testing standards.
 - Development tooling or automated testing infrastructure.
 - Continuous integration, deployment or release automation.
-- CodeQL configuration or other deferred security infrastructure.
+- CodeQL configuration and other security infrastructure, governed by [Automated Verification](infrastructure/AUTOMATED_VERIFICATION.md).
 - General contributor, community or security policies.
 
 Introduce or amend these responsibilities only through their applicable approved work and authorization processes.
@@ -442,7 +442,6 @@ The following references provide information about Git and GitHub capabilities r
 - [Project Notice](../../NOTICE)
 - [Authors and Contributors](../../AUTHORS.md)
 - [Pull Request Template](../../.github/pull_request_template.md)
-- [Establish Git and Pull Request Workflow — ARCH-00066](https://github.com/ja-sanborn/asterweave/issues/66)
 
 ## Contributors
 

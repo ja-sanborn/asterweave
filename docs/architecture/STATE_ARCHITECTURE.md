@@ -19,7 +19,7 @@ This document establishes the approved foundational state and persistence archit
 
 ## State Model and Authoritative Ownership
 
-Authored presentation configuration belongs to the canonical definition; host presentation state and metadata remain outside authoritative gameplay state. Host converter interpretation does not establish state mutation authority. Applicable integration and reconciliation obligations are governed by the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](contracts/PRESENTATION_CONTRACT.md). See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+Authored presentation configuration belongs to the canonical definition; host presentation state and metadata remain outside authoritative gameplay state. Host converter interpretation does not establish state mutation authority. Applicable integration and reconciliation obligations are governed by the [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](contracts/PRESENTATION_CONTRACT.md).
 
 Logical information categories describe responsibilities, not separate classes, modules, stores or JSON structures. One authoritative source of gameplay truth per instance does not require one physical state object. An inventory listing does not independently establish possession. Extension-specific gameplay information remains engine-owned.
 
@@ -48,13 +48,11 @@ Saved-game representations shall remain distinct from live authoritative gamepla
 
 Host-managed information shall remain outside authoritative gameplay state unless supplied to the engine through applicable approved interaction or integration contracts and accepted as authoritative through controlled engine behavior.
 
-Approval: [DOC-00102 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501077680).
-
 ### Initial authoritative placement
 
-DEV-00203 establishes entity-centric authoritative placement keyed by canonical entity identity. Applicable player, character, object and container placement derives from accepted `initialConditions.locationId`; permitted absence stays absent. Player location and location membership are obtained from the same instance-owned facts, with presence derived. No general state store or mandatory spatial hierarchy follows. Authored properties (including material), possession, containment and other gameplay properties remain outside this increment.
+Authoritative state establishes entity-centric authoritative placement keyed by canonical entity identity. Applicable player, character, object and container placement derives from accepted `initialConditions.locationId`; permitted absence stays absent. Player location and location membership are obtained from the same instance-owned facts, with presence derived. No general state store or mandatory spatial hierarchy follows. Authored properties (including material), possession, containment and other gameplay properties remain outside this increment.
 
-Approval: [DEV-00203 Decision 1](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879371256); [DEV-00203 Decision 6](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879484025). See [ADR-00026](decisions/ADR-00026_ENTITY_CENTRIC_AUTHORITATIVE_STATE_OWNERSHIP.md).
+See [ADR-00026](decisions/ADR-00026_ENTITY_CENTRIC_AUTHORITATIVE_STATE_OWNERSHIP.md).
 
 ## State Inspection, Access and Mutation
 
@@ -72,9 +70,7 @@ State access and mutation boundaries shall apply consistently to core components
 
 State protection shall prevent unintended or unauthorized changes through supported interfaces without requiring a universal access service, centralized mutation controller or particular state protection mechanism.
 
-Approval: [DOC-00102 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501113245).
-
-For the initial state capability, expose separate purpose-specific inspection and mutation interfaces via explicit dependencies. Keep mutable placement private; structured inspection results are immutable and detached, including nested information. The state owner checks structural validity rather than authored action eligibility. A notification does not grant either capability. Approval: [DEV-00203 Decision 2](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879405496).
+For the initial state capability, expose separate purpose-specific inspection and mutation interfaces via explicit dependencies. Keep mutable placement private; structured inspection results are immutable and detached, including nested information. The state owner checks structural validity rather than authored action eligibility. A notification does not grant either capability.
 
 ## Consistency and Failure Integrity
 
@@ -94,9 +90,7 @@ Failure containment shall preserve applicable authoritative state integrity, gam
 
 Consistency and failure-integrity guarantees shall remain independent of any particular transaction, rollback, state-copying or concurrency implementation.
 
-Approval: [DOC-00102 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501151525).
-
-The initial implementation privately validates and prepares interdependent placement changes before commitment. Reject interfering or reentrant mutation during preparation and commitment; invoke no external integration or notification subscribers within that boundary. Affected-state preparation is sufficient; no general transaction manager or complete state copying is required. Distinguish normal recoverable rejection from loss of established integrity. The affected owner rejects normal gameplay inspection and mutation when integrity cannot be established, retaining controlled diagnostic status; other states remain unaffected. Subsequent notification failure does not invalidate committed state. See [ADR-00027](decisions/ADR-00027_PREPARED_STATE_COMMITMENT_AND_FAILURE_INTEGRITY.md). Approval: [DEV-00203 Decision 3](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879432595); [DEV-00203 Decision 4](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879443165).
+The initial implementation privately validates and prepares interdependent placement changes before commitment. Reject interfering or reentrant mutation during preparation and commitment; invoke no external integration or notification subscribers within that boundary. Affected-state preparation is sufficient; no general transaction manager or complete state copying is required. Distinguish normal recoverable rejection from loss of established integrity. The affected owner rejects normal gameplay inspection and mutation when integrity cannot be established, retaining controlled diagnostic status; other states remain unaffected. Subsequent notification failure does not invalidate committed state. See [ADR-00027](decisions/ADR-00027_PREPARED_STATE_COMMITMENT_AND_FAILURE_INTEGRITY.md).
 
 ## Instance Lifecycle and Isolation
 
@@ -134,9 +128,7 @@ State lifecycle operations shall preserve applicable ownership, encapsulation, c
 
 Instance lifecycle and isolation guarantees shall remain independent of particular engine object structures, resource-sharing mechanisms or lifecycle state-machine implementations.
 
-Approval: [DOC-00102 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501183832).
-
-The initial authoritative state capability initializes from accepted definitions independently of readiness, restart, conclusion and release. DEV-00204 coordinates lifecycle; DEV-00205 evaluates semantic requests and consequences; DEV-00206 provides concrete observation, traversal and disclosure. State operations enforce structural invariants, not gameplay eligibility. Approval: [DEV-00203 Decision 5](https://github.com/ja-sanborn/asterweave/issues/203#issuecomment-7879470662).
+The initial authoritative state capability initializes from accepted definitions independently of readiness, restart, conclusion and release. The instance lifecycle controller coordinates lifecycle; common interaction processing evaluates semantic requests and consequences; initial spatial exploration provides concrete observation, traversal and disclosure. State operations enforce structural invariants, not gameplay eligibility.
 
 ## Randomness, Time and Reproducibility
 
@@ -166,8 +158,6 @@ First-party extensions shall preserve applicable randomness, time and reproducib
 
 Reproducibility guarantees shall remain independent of particular random-number algorithms, clock representations, scheduling mechanisms or execution models.
 
-Approval: [DOC-00102 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501218733).
-
 ## Saved-Game Architecture
 
 The engine produces and interprets canonical JSON saved information; physical storage belongs outside it. The representation is not direct serialization of runtime implementation objects. Logical categories and exclusions are governed by the [Saved-Game Contract](contracts/SAVED_GAME_CONTRACT.md). Compatibility concerns representation, definition, capabilities, extension participation and preservation of gameplay semantics, not merely version labels or JSON syntax. See [ADR-00008](decisions/ADR-00008_PORTABLE_SAVED_GAME_REPRESENTATION_AND_RESTORATION.md).
@@ -187,8 +177,6 @@ First-party extension gameplay information shall participate in the authoritativ
 Saved-game compatibility shall be determined according to applicable representation, definition, capability and gameplay semantics rather than physical storage technology or host identity.
 
 Saved-game representation and compatibility responsibilities shall remain independent of particular internal data structures, serialization implementations or storage mechanisms.
-
-Approval: [DOC-00102 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501291764).
 
 ## Restoration and Persistence Responsibilities
 
@@ -212,15 +200,13 @@ Persistence and restoration failures shall preserve applicable authoritative sta
 
 Differential persistence and restoration guarantees shall remain independent of particular serialization algorithms, reconstruction mechanisms, temporary state representations or physical storage technologies.
 
-Approval: [DOC-00102 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501340840).
-
 ## Architectural Boundaries and Deferrals
 
 No centralized state store, immutable state architecture, event sourcing, CQRS, entity-component system, object hierarchy, class structure, generic state access API, state-management pattern, universal transaction or rollback framework, compensating operations, locking, concurrency or event-queue mechanism is established. JavaScript private fields, accessors, proxies, defensive copies, protected views and immutable data structures remain implementation choices. Instance identifiers, lifecycle state machines, factories, dependency injection, object pooling, reference counting, garbage-collection timing and asynchronous lifecycle mechanisms remain subsequent design. No mandatory concurrent execution, multiplayer, pause/resume or automatic crash recovery is established.
 
 Random-number algorithms, seed and stream formats, clock units, epochs, turn counters, scheduling and injection interfaces remain deferred. Complete replay, operation histories and time-travel debugging are deferred. Differential persistence is approved, while concrete delta encoding, change tracking versus comparison, reconstruction algorithms, deletion markers and runtime entity representations remain deferred. Exact saved-game schemas, compatibility fingerprints and version identifiers, migration frameworks, file extensions, compression, encryption, digital signatures, physical storage technologies, save-slot management and automatic checkpoint systems are not prescribed. No quantified performance improvement, indefinite backward compatibility, anti-cheat or cryptographic security guarantee is established.
 
-The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md) governs game definition structures and applicable rule/expression representations under [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103); [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) governs public integration interfaces and host notifications. No subsequent work is activated by these references.
+The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md) governs game definition structures and applicable rule/expression representations; the [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md) governs public integration interfaces and host notifications. No subsequent work is activated by these references.
 
 ## Related Documentation
 
@@ -228,7 +214,6 @@ The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md) governs ga
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [System Architecture](SYSTEM_ARCHITECTURE.md)
@@ -246,7 +231,6 @@ The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md) governs ga
 - [ADR-00006](decisions/ADR-00006_COORDINATED_STATE_CONSISTENCY_AND_FAILURE_INTEGRITY.md)
 - [ADR-00007](decisions/ADR-00007_CONTROLLED_RANDOMNESS_TIME_AND_SEMANTIC_DETERMINISM.md)
 - [ADR-00008](decisions/ADR-00008_PORTABLE_SAVED_GAME_REPRESENTATION_AND_RESTORATION.md)
-- [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102)
 
 ## Contributors
 

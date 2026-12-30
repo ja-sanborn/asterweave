@@ -22,7 +22,7 @@
 
 This document establishes the approved foundational gameplay architecture for Asterweave. It elaborates the [Engine Architecture](ENGINE_ARCHITECTURE.md) and applies the [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md) and [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md). The [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md) governs foundational interaction behavior and obligations. These documents establish approved direction, not implementation or verification status.
 
-The scope is presentation-independent gameplay responsibilities and coordination. Detailed mechanics, parsers, schemas, execution algorithms and presentation implementations are outside this foundational architecture. The authority for consolidation is [DOC-00101 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500287072).
+The scope is presentation-independent gameplay responsibilities and coordination. Detailed mechanics, parsers, schemas, execution algorithms and presentation implementations are outside this foundational architecture.
 
 ## Architectural Principles
 
@@ -37,8 +37,6 @@ Authored configuration shall not bypass supported engine capabilities, validatio
 Gameplay shall not modify the authored game definition. Applicable mutable gameplay information shall remain within authoritative gameplay state.
 
 The architecture shall not prescribe a particular command parser, action representation, expression syntax, execution pipeline, JSON schema or implementation pattern.
-
-Approval: [DOC-00101 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499938976).
 
 ## Unified Gameplay Interaction
 
@@ -64,8 +62,6 @@ The architecture shall not prescribe a fixed entity hierarchy, inheritance model
 
 The approved foundational concepts are world, location, connection, player, character, object, container, possession, properties and relationships. These are semantic concepts rather than necessarily distinct classes or data structures. A chest may participate in object and container capabilities; whether its contents are visible or accessible depends on applicable authored conditions and supported semantics. See [world semantics and entity references](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#world-semantics-and-entity-references).
 
-Approval: [DOC-00101 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499985556).
-
 ## Gameplay Actions and Coordination
 
 Asterweave shall provide the approved foundational semantic gameplay actions independently of any particular input method, presentation, game genre or authored setting.
@@ -82,9 +78,7 @@ Gameplay action responsibilities shall remain distinct from instance creation, r
 
 The architecture shall not prescribe a universal gameplay controller, fixed action registry, command pattern, concrete execution pipeline, transaction mechanism, action representation or implementation algorithm.
 
-The [approved foundational semantic actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics) are Look, Move, Inspect contents, Acquire, Release, Place, Retrieve, Inspect possessions, Give, Open, Close, Lock, Unlock, Activate, Deactivate, Use, Read, Communicate, Select and Wait. These are not mandatory command keywords or distinct implementation mechanisms. Look combines the previously specified surroundings observation and specific entity inspection responsibilities. The initial executable increment establishes independently declarable Look and Move capabilities; deeper examination and other actions remain subsequent approved work. See [DEV-00200 Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909) and the applicable [action contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination). See [action evaluation and coordination](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination).
-
-Approval: [DOC-00101 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500021637).
+The [approved foundational semantic actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics) are Look, Move, Inspect contents, Acquire, Release, Place, Retrieve, Inspect possessions, Give, Open, Close, Lock, Unlock, Activate, Deactivate, Use, Read, Communicate, Select and Wait. These are not mandatory command keywords or distinct implementation mechanisms. Look combines the previously specified surroundings observation and specific entity inspection responsibilities. The initial executable increment establishes independently declarable Look and Move capabilities; deeper examination and other actions remain subsequent approved work. See [action evaluation and coordination](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#action-evaluation-and-coordination).
 
 ## Authored Rules, Conditions and Consequences
 
@@ -101,8 +95,6 @@ Authored rules and consequences shall remain independent of host presentation, i
 The architecture shall not prescribe a particular rule representation, expression syntax, evaluation algorithm, precedence scheme, default-effect override mechanism, consequence-processing pipeline or transaction mechanism.
 
 A rule governs applicable behavior; a condition is an evaluated criterion; an effect is a supported operation capable of producing a defined change or result; a consequence is an applicable result; an outcome is the authoritative interaction result. These distinctions are logical, not prescribed data structures. See [rules, conditions and consequences](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#rules-conditions-and-consequences).
-
-Approval: [DOC-00101 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500051312).
 
 ## Narrative, Dialogue and Progression
 
@@ -124,11 +116,9 @@ The architecture shall not prescribe a particular narrative graph, dialogue tree
 
 The approved foundational narrative capabilities comprise narrative content associated with outcomes, conditional narrative, narrative branching, authored dialogue, authored choices, progression, author-defined objectives and satisfaction conditions, and author-defined endings and completion conditions. Physical world interactions and narrative behavior may influence one another through authored rules. See [narrative interactions and progression](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#narrative-interactions-and-progression).
 
-Approval: [DOC-00101 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500162237).
-
 ## Gameplay Communication
 
-Applicable authored presentation configuration is exposed through the [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#host-independence-and-presentation-data-exposure) according to authoritative information disclosure and outcome semantics. The [Presentation Contract](contracts/PRESENTATION_CONTRACT.md) governs external host converter interpretation; no competing gameplay authority or host-specific evaluation is introduced. See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+Applicable authored presentation configuration is exposed through the [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#host-independence-and-presentation-data-exposure) according to authoritative information disclosure and outcome semantics. The [Presentation Contract](contracts/PRESENTATION_CONTRACT.md) governs external host converter interpretation; no competing gameplay authority or host-specific evaluation is introduced.
 
 The engine shall support applicable event-oriented gameplay collaboration in accordance with the approved Engine Architecture and Engine Extension Contract.
 
@@ -137,8 +127,6 @@ Host applications shall remain responsible for presenting applicable gameplay ou
 The architecture shall not prescribe a particular event bus, event taxonomy, payload schema, dispatch mechanism, exception strategy, status-code representation, asynchronous execution model, logging framework or recovery algorithm.
 
 A request expresses desired gameplay behavior; a query obtains applicable information; an outcome reports an authoritative result; an event communicates an occurrence; a diagnostic communicates information about a problem or failure. See [outcomes, events and diagnostics](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#outcomes-events-and-diagnostics) and [failure handling and state integrity](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#failure-handling-and-state-integrity).
-
-Approval: [DOC-00101 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500202546).
 
 ## Determinism and Ordering
 
@@ -150,15 +138,11 @@ Gameplay behavior shall remain independently verifiable under controlled equival
 
 Intentional variation is compatible with controlled semantic determinism. The behavioral guarantees are defined in [determinism and ordering](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#determinism-and-ordering); no mandatory clock or random behavior is implied.
 
-Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
-
 ## Gameplay Lifecycle
 
 Authored endings and game completion shall remain distinct from game instance conclusion, resource release and host application termination.
 
 Gameplay participates in the existing engine and instance lifecycle rather than establishing a separate lifecycle model. See [lifecycle participation](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#lifecycle-participation) and [Engine Architecture](ENGINE_ARCHITECTURE.md).
-
-Approval: [DOC-00101 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500162237). Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
 
 ## Architectural Boundaries
 
@@ -168,17 +152,15 @@ The architecture shall not prescribe a particular random-number algorithm, seed 
 
 The engine interprets validated authored definitions, owns authoritative gameplay state and cooperates with hosts and applicable first-party extensions within approved boundaries. The host presents results and provides applicable platform services; the author defines game-specific behavior. The [State Architecture](STATE_ARCHITECTURE.md) governs state responsibilities; the [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and its contracts govern canonical definitions and applicable rule/expression representations; the [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) governs language responsibilities; and the [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) and its contracts govern public integration and host notification responsibilities. Concrete mechanics, language syntax, schemas, interfaces and algorithms remain subsequent detailed design work.
 
-Approval: [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909).
-
 ## Initial semantic interaction foundation
 
-Use delegated coordination of explicitly identified requests, purpose-specific validation, domain eligibility and authorized consequences under the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing). A whole-interaction lifecycle guard permits authorized internal read-only evaluation and coherent state-owner commitment; established outcomes precede applicable notification delivery. Verification participants demonstrate reuse without new canonical gameplay capabilities, production Look/Move or mandatory spatial semantics. Approval: [DEV-00205 Decisions 1–7](https://github.com/ja-sanborn/asterweave/issues/205).
+Use delegated coordination of explicitly identified requests, purpose-specific validation, domain eligibility and authorized consequences under the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-common-interaction-processing). A whole-interaction lifecycle guard permits authorized internal read-only evaluation and coherent state-owner commitment; established outcomes precede applicable notification delivery. Verification participants demonstrate reuse without new canonical gameplay capabilities, production Look/Move or mandatory spatial semantics.
 
 ## Initial spatial exploration
 
-DEV-00206 elaborates reusable Look and Move domain responsibilities over accepted canonical definitions, authoritative placement and the existing common interaction participation and commitment boundaries. Identify the acting player from validated authored identity, evaluate disclosure and eligibility using current state plus bounded immutable authored configuration, and provide context-specific protected observation or explicit directional traversal outcomes. Look is read-only; Move establishes actual authorized placement changes when needed and notifies only established traversal. Neither action requires the other, and unrelated nonspatial experiences remain valid. The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored configuration, and the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) governs domain semantics; no new authoritative model, mutable fact or host-specific processing. Broader exploration extends these responsibilities without duplicating initial actions; deeper examination remains subsequent approved design.
+Initial spatial exploration elaborates reusable Look and Move domain responsibilities over accepted canonical definitions, authoritative placement and the existing common interaction participation and commitment boundaries. Identify the acting player from validated authored identity, evaluate disclosure and eligibility using current state plus bounded immutable authored configuration, and provide context-specific protected observation or explicit directional traversal outcomes. Look is read-only; Move establishes actual authorized placement changes when needed and notifies only established traversal. Neither action requires the other, and unrelated nonspatial experiences remain valid. The [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#initial-exploration-configuration) governs authored configuration, and the [Gameplay Interaction Contract](contracts/GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) governs domain semantics; no new authoritative model, mutable fact or host-specific processing. Broader exploration extends these responsibilities without duplicating initial actions; deeper examination remains subsequent approved design.
 
-Approval: [DEV-00206 Decisions 1–7](https://github.com/ja-sanborn/asterweave/issues/206); [ADR-00031](decisions/ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md). Design approval does not establish implementation or verification.
+See [ADR-00031](decisions/ADR-00031_BOUNDED_AUTHORITATIVE_SPATIAL_EXPLORATION.md). Design approval does not establish implementation or verification.
 
 ## Related Documentation
 
@@ -186,7 +168,6 @@ Approval: [DEV-00206 Decisions 1–7](https://github.com/ja-sanborn/asterweave/i
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md)
 - [State Architecture](STATE_ARCHITECTURE.md)
@@ -202,7 +183,6 @@ Approval: [DEV-00206 Decisions 1–7](https://github.com/ja-sanborn/asterweave/i
 - [ADR-00005 — Declarative Gameplay Model](decisions/ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md)
 - [Architecture](README.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
-- [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101)
 
 ## Contributors
 

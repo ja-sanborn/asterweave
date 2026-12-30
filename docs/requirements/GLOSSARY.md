@@ -43,6 +43,10 @@ General software engineering concepts are addressed separately in the [Engineeri
 
 ### A
 
+#### API Version
+
+The independently versioned public integration contract, separate from definition format and author-defined game version. See [Versioning Standards](../development/VERSIONING_STANDARDS.md).
+
 #### Application Integration
 
 Incorporation of Asterweave engine capabilities into a host application through documented public contracts.
@@ -189,8 +193,6 @@ Reference: [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.m
 
 Historical terminology for the earlier game-specific compiled artifact model, superseded by [Prepared Gameplay Foundation](#prepared-gameplay-foundation).
 
-Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
-
 #### Completion Condition
 
 An authored condition determining when a game is complete.
@@ -261,19 +263,19 @@ Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_
 
 #### Definition Acceptance
 
-Authoritative validation and controlled acceptance of a conforming canonical game definition for gameplay; normalization or conversion alone does not establish acceptance.
+Authoritative validation and controlled acceptance of a conforming canonical game definition for gameplay; normalization or conversion alone does not establish acceptance or instance readiness.
 
 Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md).
 
 #### Definition Diagnostic
 
-Interpretable information concerning game definition loading, normalization or validity.
+Structured information identifying a game definition loading, representation integrity, resource or authoritative acceptance failure. Normalization rejection and authoritative acceptance rejection are distinct.
 
-Reference: [Game Definition Loading Contract](../architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md#failures-and-diagnostics).
+Reference: [Game Definition Loading Contract](../architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md#failures-and-diagnostics), [Plain JSON Loading Contract](../architecture/contracts/PLAIN_JSON_LOADING_CONTRACT.md).
 
 #### Definition Format Version
 
-Identification of the applicable canonical definition data contract and interpretation requirements.
+Identification of the applicable canonical definition data contract and interpretation requirements, independent of the API version and author-defined game version.
 
 Reference: [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility).
 
@@ -449,8 +451,6 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#intended-audiences-and-use-cas
 
 Historical terminology for game-specific engine compilation, superseded as a preparation requirement by [Engine Release Preparation](#engine-release-preparation) and [Game Preparation](#game-preparation).
 
-Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
-
 #### Game Completion
 
 Satisfaction of an authored completion condition, distinct from instance conclusion, resource release or host session termination.
@@ -471,7 +471,7 @@ Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-authoring).
 
 #### Game Definition Loading
 
-Preparation of a supported game definition representation for consumption by the core engine, including applicable conversion, decryption, normalization and validation.
+Preparation of a supported game definition representation for consumption by the core engine, including applicable conversion, decryption, normalization and authoritative validation. Current plain JSON recovery returns an unaccepted canonical candidate.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
@@ -773,7 +773,7 @@ Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#narrative-dialog
 
 #### Normalization
 
-Preparation of supported game definition representations into the common canonical form consumed by the core engine.
+Recovery or conversion of supported representations into canonical candidates. Plain JSON normalization checks representation integrity independently of authoritative acceptance.
 
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#game-preparation-distribution-and-loading).
 
@@ -951,7 +951,7 @@ Reference: [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md#game-world-and-e
 
 #### Public API
 
-The deliberate, documented public application programming interface through which consumers interact with engine functionality. JavaScript export or public accessibility alone does not establish supported public API status.
+The deliberate, documented public application programming interface through which consumers interact with engine functionality. JavaScript export or public accessibility alone does not establish supported public API status. The initial public boundary is independently versioned from the definition format.
 
 Reference: [Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md), [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md), [Application integration obligations](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md).
 
@@ -962,6 +962,10 @@ A documented specification governing supported data exchanged with or consumed b
 Reference: [Product Overview](PRODUCT_OVERVIEW.md#engineering-security-and-compatibility).
 
 ### R
+
+#### Representation Integrity
+
+Preservation of supported serialized values during normalization, including duplicate-member and numeric fidelity safeguards. Representation rejection is distinct from authoritative definition rejection. See [Plain JSON Loading Contract](../architecture/contracts/PLAIN_JSON_LOADING_CONTRACT.md).
 
 #### Random Progression State
 
@@ -1022,8 +1026,6 @@ Reference: [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.m
 #### Selective Compilation
 
 Historical terminology for game-specific selection and compilation of engine source modules. The current requirement is [Selective Extension Distribution](#selective-extension-distribution), using the complete precompiled core and selected separate extension artifacts.
-
-Reference: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969).
 
 #### Selective Composition
 
@@ -1183,6 +1185,8 @@ The following alternative expressions refer to the principal glossary terms. The
 
 ## Related Documentation
 
+- [Plain JSON Loading Contract](../architecture/contracts/PLAIN_JSON_LOADING_CONTRACT.md)
+
 - [Creator Architecture](../architecture/CREATOR_ARCHITECTURE.md)
 - [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md)
 - [Gameplay Interaction Contract](../architecture/contracts/GAMEPLAY_INTERACTION_CONTRACT.md)
@@ -1190,24 +1194,19 @@ The following alternative expressions refer to the principal glossary terms. The
 - [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md)
 - [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md)
 - [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md)
-- [DOC-00106 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908)
 - [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
-- [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505838675)
 - [Game Definition Architecture](../architecture/GAME_DEFINITION_ARCHITECTURE.md)
 - [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](../architecture/contracts/GAME_DEFINITION_LOADING_CONTRACT.md)
-- [DOC-00103 Decision 1.9](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504875567)
 - [State Architecture](../architecture/STATE_ARCHITECTURE.md)
 - [State Contract](../architecture/contracts/STATE_CONTRACT.md)
 - [Saved-Game Contract](../architecture/contracts/SAVED_GAME_CONTRACT.md)
-- [DOC-00102 — Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501390033)
 - [Product Overview](PRODUCT_OVERVIEW.md)
 - [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md)
@@ -1221,10 +1220,6 @@ The following alternative expressions refer to the principal glossary terms. The
 - [Modules and Encapsulation](../development/coding/MODULES_AND_ENCAPSULATION.md)
 - [Engineering Concepts](../development/ENGINEERING_CONCEPTS.md)
 - [Security Policy](../../SECURITY.md)
-- [Decision 5.3.1 — Approved glossary coverage](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7401553151)
-- [DOC-00096 — Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/96#issuecomment-7472080925)
-- [DOC-00098 — Decision 4.1](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491832042)
-- [DOC-00100 — Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/100#issuecomment-7499438458)
 
 ## Contributors
 

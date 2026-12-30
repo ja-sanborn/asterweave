@@ -629,7 +629,6 @@ The following resources support the explanations or provide additional reading. 
 - [Documentation Standards](DOCUMENTATION_STANDARDS.md)
 - [Development Documentation](README.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
-- [DOC-00095 — Create engineering concepts reference](https://github.com/ja-sanborn/asterweave/issues/95)
 
 ## Contributors
 

@@ -1,6 +1,6 @@
 # Creator Contract
 
-This normative foundational contract governs Creator-specific authoring, project, validation, testing and preparation obligations. The [Creator Architecture](../CREATOR_ARCHITECTURE.md) explains the approved organization and rationale. Applicable component contracts remain authoritative for their respective subjects. Approved design: [DOC-00107 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561477734); [DOC-00107 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561578135); [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639); [DOC-00107 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561776544); [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761); [DOC-00107 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562003546); [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982). Initial authoring is language-only; graphical authoring is an approved future enhancement that creates or modifies declarative scripts. Objectives apply at their corresponding future delivery scope. This contract does not establish implementation, availability or specific interface mechanisms.
+This normative foundational contract governs Creator-specific authoring, project, validation, testing and preparation obligations. The [Creator Architecture](../CREATOR_ARCHITECTURE.md) explains the approved organization and rationale. Applicable component contracts remain authoritative for their respective subjects. Initial authoring is language-only; graphical authoring is an approved future enhancement that creates or modifies declarative scripts. Objectives apply at their corresponding future delivery scope. This contract does not establish implementation, availability or specific interface mechanisms.
 
 ## Contents
 
@@ -35,8 +35,6 @@ Creator shall not require uncontrolled access to private engine implementation o
 
 Creator shall externally invoke the standalone Build Tool through common documented contracts.
 
-Approval: [DOC-00107 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561477734).
-
 ## Project Management and Information Ownership
 
 Creator shall support creating, opening, modifying, saving and closing game development projects.
@@ -70,8 +68,6 @@ Distributed gameplay shall not require Creator project metadata or development c
 Concrete project schemas, filenames, directory organization, storage mechanisms and detailed lifecycle implementations shall remain subsequent design responsibilities.
 
 Creator shall maintain a distinct logical development project that contains or references authored source, applicable resources and development and preparation configuration.
-
-Approval: [DOC-00107 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561578135).
 
 ## Language and Graphical Authoring
 
@@ -111,8 +107,6 @@ Applicable graphical authoring operations shall create or modify the authored la
 
 Creator shall support sequential use of language-based and graphical editing interfaces against the same authored source without requiring simultaneous synchronized editing or general JSON-to-language reverse conversion.
 
-Approval: [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639).
-
 Creator shall provide an integrated graphical Game Designer supporting visual construction and configuration of authored games.
 
 The Game Designer shall support creation and modification of applicable game definition objects, including supported object types, identities and properties.
@@ -121,7 +115,7 @@ The Game Designer shall support visual creation, inspection and modification of 
 
 The Game Designer shall support graphical visualization of applicable game-world structures, locations, relationships and associated objects.
 
-Applicable graphical authoring operations shall produce controlled changes to the authoritative declarative source in accordance with [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639) and the source preservation requirements in this section.
+Applicable graphical authoring operations shall produce controlled changes to the authoritative declarative source in accordance with the source preservation requirements in this section.
 
 The Game Designer shall utilize authoritative game definition, language, capability and validation requirements without establishing competing gameplay semantics.
 
@@ -132,8 +126,6 @@ Graphical authoring shall support applicable first-party extension capabilities 
 Concrete designer interfaces, graphical interaction techniques, object palettes, property editors, layout mechanisms and supporting implementation technologies shall remain subsequent design responsibilities.
 
 The graphical Game Designer is not required for the initial language-focused IDE. Diagram arrangement and viewing metadata do not establish gameplay geometry or relationships. Applicable complete graphical authoring is a subsequent capability. See the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md), [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md) and [Conversion Contract](CONVERSION_CONTRACT.md).
-
-Approval: [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982).
 
 ## Validation Diagnostics and Source Integrity
 
@@ -179,8 +171,6 @@ Creator shall coordinate validation activities according to applicable operation
 
 Creator shall preserve authoritative validation requirements at dependent operation boundaries without requiring exhaustive validation following every individual authoring change.
 
-Approval: [DOC-00107 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561776544).
-
 Applicable diagnostic authority: [Conversion Contract](CONVERSION_CONTRACT.md#validation-diagnostics-and-failure-integrity), [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#authoritative-validation), [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md#failures-and-diagnostics), [Presentation Contract](PRESENTATION_CONTRACT.md) and [Build Tool Contract](BUILD_TOOL_CONTRACT.md#build-lifecycle-and-outcomes). Explicit author-directed corrections are distinct from validation; automatic quick fixes are not mandatory.
 
 ## Playtesting and Semantic Debugging
@@ -215,8 +205,6 @@ Concrete debugger interfaces, source correspondence mechanisms, suspension imple
 
 Creator shall distinguish requested breakpoint locations from supported active breakpoint locations and communicate applicable limitations without silently misrepresenting breakpoint behavior.
 
-Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
-
 Authoritative execution and breakpoint participation: [Public Engine API Contract — Development-Time Debugging](PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging); source correspondence: [Conversion Contract](CONVERSION_CONTRACT.md#semantic-debugging-correspondence); inspection, consistency, randomness and time: [State Contract](STATE_CONTRACT.md#debugger-suspension-integrity). Creator distinguishes edited source from the executing definition; applicable changed source is applied through supported restart or reinitialization, not silent replacement. Breakpoint location candidates are not guaranteed execution points. Suspension does not grant access to private state or permit unsafe continuation.
 
 ## Host and Presentation Integration
@@ -228,8 +216,6 @@ Creator testing shall protect independent gameplay sessions, production environm
 Creator shall distinguish simulated host behavior from testing through actual applicable host and platform capabilities.
 
 See [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md#development-time-host-testing) and [Presentation Contract](PRESENTATION_CONTRACT.md) for authoritative host responsibilities. Embedded testing is integrated development experience, not mandatory same-process execution. No specific host inventory or technology is established.
-
-Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
 
 ## Build Tool Integration and Preparation Outcomes
 
@@ -283,8 +269,6 @@ Creator shall assist authors in identifying and resolving applicable preparation
 
 Creator shall present applicable preparation outcomes and resulting artifact information sufficiently to support authors in identifying the prepared result and its applicable execution requirements.
 
-Approval: [DOC-00107 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562003546).
-
 The [Build Tool Contract](BUILD_TOOL_CONTRACT.md) and [Distribution Contract](DISTRIBUTION_CONTRACT.md) remain authoritative. Incomplete and undetermined consumer-side outcomes are not additional authoritative Build Tool terminal states. Cancellation is not confirmed until established. Successful preparation is not independent runtime support evidence.
 
 ## Compatibility and Architectural Independence
@@ -301,11 +285,9 @@ Distributed gameplay shall not inherently require Creator, development-time brea
 
 Preserve existing approved engine and host portability, offline gameplay, licensing, security, accessibility and dependency boundaries. Specific delivery stages and detailed implementation mechanisms are not selected here.
 
-Approval: [DOC-00107 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561477734); [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
-
 ## Verification Expectations
 
-The following are approved future implementation verification objectives, not executed tests, additional DOC-00107 acceptance criteria or claims of capability. Apply each to its applicable future delivery scope, including graphical authoring only when the enhancement is implemented.
+The following are approved future implementation verification objectives, not executed tests, additional development acceptance criteria or claims of capability. Apply each to its applicable future delivery scope, including graphical authoring only when the enhancement is implemented.
 
 - V01 — Create, open, modify and save a development project.
 - V02 — Author a complete game using the declarative language.
@@ -324,8 +306,6 @@ The following are approved future implementation verification objectives, not ex
 - V15 — Demonstrate both preparation targets and independently playable output where applicable.
 - V16 — Preserve applicable accessibility, security, portability, compatibility and dependency requirements.
 
-Approval: [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982).
-
 ## Related Documentation
 
 - [Creator Architecture](../CREATOR_ARCHITECTURE.md)
@@ -333,7 +313,6 @@ Approval: [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Technical Contracts](README.md)
 - [Decision Records](../decisions/README.md)
-- [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107)
 
 ## Contributors
 

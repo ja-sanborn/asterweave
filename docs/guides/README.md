@@ -27,7 +27,7 @@ Sample implementations and demonstration resources belong in `samples/`. Guides 
 
 ## Contents
 
-No substantive guides are currently present. Instructional documentation will be introduced as applicable capabilities and processes are established.
+- [Developer Integration Guide](DEVELOPER_INTEGRATION_GUIDE.md) — initial source-level public engine and plain JSON integration.
 
 ## Related Documentation
 

@@ -1,6 +1,6 @@
 # Plain JSON Loading Contract
 
-This normative detailed contract elaborates the [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md) for the initial plain JSON representation only. It specifies approved DEV-00208 behavior. Implementation availability and actual verification or release claims require applicable revision-specific evidence. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) remains authoritative for canonical validity and acceptance.
+This normative detailed contract elaborates the [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md) for the initial plain JSON representation only. It specifies approved plain JSON normalization behavior. Implementation availability and actual verification or release claims require applicable revision-specific evidence. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) remains authoritative for canonical validity and acceptance.
 
 ## Contents
 
@@ -19,8 +19,6 @@ Use native `JSON.parse()` as the syntax and value/object recovery authority. A b
 
 Consumers submit the candidate to `establishGameInstance(definition[, options])` in the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#designated-callable-interface-and-concrete-representations) when establishment is desired. A successful establishment is not readiness; initialization is separate. Preserve direct object acceptance and API version independence. The loader neither imports nor invokes the engine, owns gameplay state nor retains caller candidates across attempts. Future encrypted recovery may reuse this operation for recovered JSON text, and future unified orchestration may delegate to it; no new representation, format negotiation or universal interface is established here.
 
-Approval: [DEV-00208 Decision 1](https://github.com/ja-sanborn/asterweave/issues/208#issuecomment-8188179616).
-
 ## Representation Integrity
 
 **Duplicate names.** Reject repeated property names within any individual serialized JSON object. Compare decoded names by exact case-sensitive equality, including equivalent escape sequences; do not fold case or normalize Unicode. Identical names in independent scopes and names differing in case remain permitted. Include all nested unfamiliar presentation configuration. Do not keep the first or last occurrence as a successful repair. Duplicate canonical gameplay identities or other invalid authored semantics remain engine-owned validation concerns.
@@ -31,8 +29,6 @@ Approval: [DEV-00208 Decision 1](https://github.com/ja-sanborn/asterweave/issues
 | `{"id":"a","\u0069d":"b"}` | Reject decoded-equivalent duplicate name. |
 | `{"id":"a","ID":"b"}` | Distinct names. |
 | `[{"id":"a"},{"id":"b"}]` | Separate object scopes. |
-
-Approval: [DEV-00208 Decision 2](https://github.com/ja-sanborn/asterweave/issues/208#issuecomment-8188213079).
 
 **Recoverable numeric fidelity.** Compare each authored numeric token's mathematical decimal value with the ordinary shortest round-trip decimal representation of its recovered native ECMAScript Number, ignoring equivalent coefficient, trailing fractional zeros and exponent spelling. Use bounded decimal-token normalization/comparison, not arbitrary-precision gameplay arithmetic or exponent expansion into enormous strings. Preserve signed zero as a native signed zero, including equivalent authored zero spellings. Nonzero underflow must not be confused with authored zero. Reject non-finite overflow, nonzero underflow and decimal round-trip mismatch as representation failures. This policy preserves recoverable decimal information, not exact binary representation or exact decimal arithmetic during gameplay. Do not impose a separate safe-integer threshold or substitute strings, BigInt or special types.
 
@@ -46,8 +42,6 @@ Approval: [DEV-00208 Decision 2](https://github.com/ja-sanborn/asterweave/issues
 | `1e-400` | Reject nonzero underflow. |
 
 Apply these constraints throughout the candidate, including opaque presentation. Native direct-object acceptance has no source token to inspect: the pre-existing finite Number domain and engine validation remain unchanged.
-
-Approval: [DEV-00208 Decision 3](https://github.com/ja-sanborn/asterweave/issues/208#issuecomment-8188296930).
 
 ## Resource Safeguards
 
@@ -66,8 +60,6 @@ Count complete source length before any lexical examination or native parsing, i
 The [canonical acceptance safeguards](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) are unchanged: depth 64, entry count 100,000 and aggregate string units 8,000,000. Normalization limits provide representation headroom; an otherwise recovered candidate can still fail authoritative acceptance. The source allowance accounts for JSON escapes (up to six source code units per encoded UTF-16 code unit), formatting and structural overhead; it is not a promise every possible spelling of an acceptable candidate fits the limits.
 
 Limits are fixed for this increment. Physical acquisition, byte decoding, streaming, asynchronous recovery, configurable budgets and host-specific protections remain deferred. The supplied-string bound cannot limit memory already allocated by a caller. These are defensive safeguards, not comprehensive denial-of-service protection or specified latency/memory guarantees.
-
-Approval: [DEV-00208 Decision 4](https://github.com/ja-sanborn/asterweave/issues/208#issuecomment-8188346558).
 
 ## Outcomes and Diagnostics
 
@@ -121,14 +113,14 @@ if (normalized.status === 'succeeded') {
 }
 ```
 
-The [contract-derived tests](../../../tests/plainJsonLoading.test.js) address DEV-00208 AC1–AC19 through approved native testing infrastructure:
+The [contract-derived tests](../../../tests/plainJsonLoading.test.js) verify the applicable plain JSON normalization requirements through approved native testing infrastructure:
 
 - Recover representative authored JSON and compare canonical content and authoritative outcomes against independently constructed equivalent data. Preserve identities, references, initial conditions, capabilities, compatibility and opaque presentation, including exploration configuration.
 - Exercise primitive input rejection, malformed syntax, independent object scopes, escape-equivalent duplicate names, numeric examples above, and safe handling of unfamiliar presentation.
 - Verify inclusive and over-limit conditions for each fixed budget, source escape accounting, lexical processing termination and recovery. Demonstrate separately a normalization resource failure and a normalization-success candidate rejected by engine canonical resource safeguards.
 - Test success vs unsupported representation vs syntactically valid invalid canonical candidate via the documented public engine interface; retain the already materialized direct path. Verify no partial candidate or authoritative state changes on normalization failure and subsequent successful attempts.
 - Inspect module dependency direction and absence of custom general parsing, unrelated loading, physical acquisition and third-party runtime dependencies. Exercise actual native Node execution with network permission denied, separately from static dependency inspection; record revision-specific results and avoid broader offline-host/platform certification claims.
-- Maintain representative public loading examples and test-only fixtures in their respective approved locations; do not substitute the downstream DEV-00209 reference game or integrated capability-milestone demonstration for this story's own verification.
+- Maintain representative public loading examples and test-only fixtures in their respective approved locations; do not substitute the integrated reference-game demonstration for independent loading verification.
 
 No implementation, activation, PR, integration, official support or release authorization is conferred by this document.
 

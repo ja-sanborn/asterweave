@@ -4,7 +4,7 @@
 
 This document establishes the approved product-level architecture of Asterweave: its major components, responsibilities, relationships, information flows and execution boundaries. It describes architectural commitments, not implemented capabilities, verified compatibility or release availability.
 
-The [Product Overview](../requirements/PRODUCT_OVERVIEW.md), [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md) and [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md) govern approved product requirements. The [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md) and other applicable engineering standards remain authoritative for their subjects. The [approved DOC-00099 decisions](https://github.com/ja-sanborn/asterweave/issues/99) establish this architecture's approval traceability. [ADR-00001](decisions/ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) records its enduring architectural rationale. The [Product Glossary](../requirements/GLOSSARY.md) is informative.
+The [Product Overview](../requirements/PRODUCT_OVERVIEW.md), [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md) and [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md) govern approved product requirements. The [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md) and other applicable engineering standards remain authoritative for their subjects. [ADR-00001](decisions/ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md) records its enduring architectural rationale. The [Product Glossary](../requirements/GLOSSARY.md) is informative.
 
 This document establishes logical boundaries; it does not authorize implementation or prescribe detailed engine architecture, module inventories, class hierarchies, specific patterns, algorithms, schemas, API signatures, technologies or deployment topology. Subsequent architecture and technical contracts shall elaborate these boundaries within their approved responsibilities. Material changes require applicable approval and explicit supersession.
 
@@ -33,8 +33,6 @@ Each major component shall maintain cohesive responsibilities and deliberate arc
 The architecture shall preserve independent core engine usability, platform independence, selective composition, offline gameplay, independent authoring and build capabilities, and gameplay independence from Creator and the original development environment.
 
 The system architectural model shall not prescribe unnecessary distributed services, separate processes, package boundaries, repository structures, application frameworks or specific subsystem implementation mechanisms.
-
-Approval: [DOC-00099 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497457553).
 
 ## System Context
 
@@ -94,7 +92,7 @@ The portable engine shall remain independent of its consuming applications, auth
 
 First-party extensions shall augment authoritative engine capabilities through approved contracts without establishing competing gameplay behavior or state ownership.
 
-Creator and other supporting applications shall reuse applicable authoritative capabilities without introducing reverse dependencies upon themselves. Conversion and game preparation shall remain independently usable without Creator. Creator externally invokes the Build Tool using the common documented contracts. Development-time semantic debugging uses documented applicable execution integration, with authoritative engine suspension and continuation and no reverse dependency on Creator. See [Creator Contract](contracts/CREATOR_CONTRACT.md) and [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging). [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
+Creator and other supporting applications shall reuse applicable authoritative capabilities without introducing reverse dependencies upon themselves. Conversion and game preparation shall remain independently usable without Creator. Creator externally invokes the Build Tool using the common documented contracts. Development-time semantic debugging uses documented applicable execution integration, with authoritative engine suspension and continuation and no reverse dependency on Creator. See [Creator Contract](contracts/CREATOR_CONTRACT.md) and [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging).
 
 First-party and independently developed host applications shall utilize the same applicable public engine contracts and retain responsibility for presentation, player interaction and platform-specific services.
 
@@ -133,8 +131,6 @@ The core and first-party extensions shall preserve portability and offline opera
 | Authoring project management | Creator |
 
 One authoritative behavior does not imply one mandatory shared runtime module. Determine reusable validation placement in applicable subsystem architecture. Do not prescribe a generic utilities layer, shared framework or mandatory dependency merely to centralize functionality.
-
-Approval: [DOC-00099 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497552880).
 
 ## System Information Architecture
 
@@ -205,7 +201,7 @@ Compatible release artifacts + validated definition + selections
 
 Engine release preparation compiles and minifies the reusable complete core and separate extension artifacts. The standalone Build Tool validates explicit project or external selections, required dependencies, artifact compatibility and canonical definition requirements without mandatory game-specific compilation or bundling. Encryption preserves canonical semantics; the separate encrypted JSON definition uses a custom file extension. The resulting foundation does not itself supply a particular host or player interface. Complete distributions additionally supply or make available compatible host, interface, applicable host converter and loading capabilities and necessary resources. Build tooling is not required during gameplay.
 
-See [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md) and [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md). [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) explicitly supersedes mandatory physical selective core compilation and single-file artifact organization; other approved system boundaries remain applicable.
+See [Build Tool Architecture](BUILD_TOOL_ARCHITECTURE.md) and [Distribution Architecture](DISTRIBUTION_ARCHITECTURE.md). [ADR-00018](decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) explicitly supersedes mandatory physical selective core compilation and single-file artifact organization; other approved system boundaries remain applicable.
 
 ### Game Definition Loading
 
@@ -238,7 +234,7 @@ Player interactions and gameplay outcomes shall flow through applicable document
 
 All UI/UX and network-originated engine interactions pass through the documented public engine API. Hosts translate player input into supported requests and present applicable outcomes without independently reproducing authoritative gameplay decisions. Equivalent interactions through typed commands, graphical interactions, dialogue choices or other supported input methods preserve equivalent gameplay semantics.
 
-Host converters are logical external components, not third-party engine extensions. They interpret applicable authored presentation data without requiring engine knowledge of host identity or semantics. Canonical configuration, generic validation and preservation are governed by the [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration); host-specific interpretation by the [Presentation Contract](contracts/PRESENTATION_CONTRACT.md); integration by the [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md). First-party converters are planned product deliverables; independent converters use the same public contracts. Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+Host converters are logical external components, not third-party engine extensions. They interpret applicable authored presentation data without requiring engine knowledge of host identity or semantics. Canonical configuration, generic validation and preservation are governed by the [Game Definition Contract](contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration); host-specific interpretation by the [Presentation Contract](contracts/PRESENTATION_CONTRACT.md); integration by the [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md). First-party converters are planned product deliverables; independent converters use the same public contracts.
 
 ### Gameplay Persistence and Restoration
 
@@ -250,8 +246,6 @@ Engine-owned state <--> JSON saved-game data <--> Host-managed storage
 The engine produces, validates and restores saved-game data; the host manages physical storage and retrieval. Restoration requires an applicable compatible definition and engine capabilities, not the original authoring environment. Saved-game data remains portable across compatible hosts and independent of physical storage technology. Invalid or incompatible restoration must not compromise existing authoritative state.
 
 The system architecture shall establish logical information flows and ownership boundaries without prescribing mandatory execution pipelines, internal data structures, validation implementation placement, schemas, API signatures or subsystem-specific transformation mechanisms.
-
-Approval for information architecture and data flows: [DOC-00099 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497639014).
 
 ## Deployment and Execution Architecture
 
@@ -340,8 +334,6 @@ Execution requirements, compatibility limitations and support claims shall confo
 
 Specific runtime products for supporting applications, deployment technologies, distribution layouts, packaging mechanisms and platform support commitments shall remain subject to subsequent applicable architectural and implementation decisions.
 
-Approval: [DOC-00099 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497712656).
-
 ## Security and Trust Boundaries
 
 The approved model is consumer-owned security with engine-owned integrity.
@@ -380,8 +372,6 @@ Logical boundaries, encapsulation and documented interfaces do not guarantee iso
 
 Applicable integrity, failure containment and interoperability obligations remain integrated into their responsible architecture documents and contracts. No separate Security Architecture or Compatibility Architecture document is required. Detailed validation, state protection and cryptographic mechanisms remain for subsequent applicable design.
 
-Approval: [DOC-00099 Decision 1.5 — Revised Option C](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497891688).
-
 ## Interoperability and Compatibility
 
 Interoperability is governed by shared authoritative semantics and applicable documented contracts. First-party and independent hosts use the same public engine contracts, without privileged bypass. Supporting components must conform to applicable shared obligations without dependence on undocumented implementation internals.
@@ -397,8 +387,6 @@ Interoperability is governed by shared authoritative semantics and applicable do
 | Execution environments | Satisfy applicable runtime capability requirements |
 
 Identify and handle applicable incompatible information, unsatisfied capabilities and invalid inputs according to governing contracts. The existing compatibility classifications and verification requirements govern support claims; architectural suitability for browser, terminal, desktop, mobile or other environments does not establish official support. Independent integrators verify their chosen environments. No specific platform support matrix, versioning convention, migration mechanism or support commitment is established.
-
-Approvals: [Decisions 1.3](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497639014), [1.4](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497712656) and [1.5](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497891688).
 
 ## Architectural Constraints and Invariants
 
@@ -421,20 +409,20 @@ Preserve approved engineering principles and constraints, including object-orien
 
 ## Subsystem Architecture Responsibilities
 
-The system-level architecture provides sufficient foundational boundaries for subsequent subsystem work. No separate system-level technical contract is necessary within the approved DOC-00099 scope. Establish applicable normative contracts and enduring decisions in their responsible subsequent stories; avoid duplicating normative content. Detailed subsystem designs and future implementation require their own approvals.
+The system-level architecture establishes foundational boundaries. The following subsystem documents and applicable contracts govern their responsibilities; detailed future design and implementation require applicable approval.
 
-| Story | Architecture and applicable contract responsibility |
+| Architecture | Applicable contract responsibility |
 | --- | --- |
-| [DOC-00100](https://github.com/ja-sanborn/asterweave/issues/100) | Engine organization, core/extension collaboration, lifecycle, encapsulation and extension contracts |
-| [DOC-00101](https://github.com/ja-sanborn/asterweave/issues/101) | Gameplay interactions, rules, outcomes, determinism and failure responsibilities |
-| [DOC-00102](https://github.com/ja-sanborn/asterweave/issues/102) | State ownership, mutation, isolation, time/randomness, persistence and saved-game contracts |
-| [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103) | Canonical definitions, validation, normalization and loading contracts — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
-| [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104) | Authoring language, independent conversion, integrated loading and diagnostics — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
-| [DOC-00105](https://github.com/ja-sanborn/asterweave/issues/105) | Public API, application integration, presentation and platform boundaries |
-| [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) | Build and distribution, precompiled artifact selection, encryption and packaging responsibilities |
-| [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) | Creator authoring, validation, playtesting and component integration |
+| [Engine Architecture](ENGINE_ARCHITECTURE.md) | Engine organization, core/extension collaboration, lifecycle, encapsulation and extension contracts |
+| [Gameplay Architecture](GAMEPLAY_ARCHITECTURE.md) | Gameplay interactions, rules, outcomes, determinism and failure responsibilities |
+| [State Architecture](STATE_ARCHITECTURE.md) | State ownership, mutation, isolation, time/randomness, persistence and saved-game contracts |
+| [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) | Canonical definitions, validation, normalization and loading contracts — see [Game Definition Architecture](GAME_DEFINITION_ARCHITECTURE.md) and applicable contracts |
+| [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) | Authoring language, independent conversion, integrated loading and diagnostics — see [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md) and applicable contracts |
+| [Application Integration Architecture](APPLICATION_INTEGRATION_ARCHITECTURE.md) | Public API, application integration, presentation and platform boundaries |
+| [Build Tool and Distribution Architecture](BUILD_TOOL_ARCHITECTURE.md) | Build and distribution, precompiled artifact selection, encryption and packaging responsibilities |
+| [Creator Architecture](CREATOR_ARCHITECTURE.md) | Creator authoring, validation, playtesting and component integration |
 
-These relationships do not activate the stories or modify native dependencies. Approval: [DOC-00099 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497930433).
+These technical relationships do not authorize development or modify native dependencies.
 
 ## Related Documentation
 
@@ -448,7 +436,6 @@ These relationships do not activate the stories or modify native dependencies. A
 - [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](contracts/CONVERSION_CONTRACT.md)
@@ -464,7 +451,6 @@ These relationships do not activate the stories or modify native dependencies. A
 - [Technical Contracts](contracts/README.md)
 - [ADR-00001 — Modular Engine-Centered System Architecture](decisions/ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
-- [DOC-00099 — Establish system architecture](https://github.com/ja-sanborn/asterweave/issues/99)
 
 ## Contributors
 

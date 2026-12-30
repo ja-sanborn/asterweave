@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-27
 
-**Approval Reference:** DEV-00206 [Decision 1](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128493331), [Decision 2](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128522358), [Decision 3](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128553379), [Decision 4](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128587227), [Decision 5](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128616232) and [Decision 6](https://github.com/ja-sanborn/asterweave/issues/206#issuecomment-8128648979).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -49,9 +47,8 @@ Acceptance gains conditional player and immutable field validation; earlier vali
 - [Game Definition Contract](../contracts/GAME_DEFINITION_CONTRACT.md)
 - [Gameplay Interaction Contract](../contracts/GAMEPLAY_INTERACTION_CONTRACT.md)
 - [State Contract](../contracts/STATE_CONTRACT.md)
-- [DEV-00206](https://github.com/ja-sanborn/asterweave/issues/206)
 
-This elaborates the previous ADRs without superseding their governing decisions. The DEV-00202 player-count and starting-location deferral and original limited validation subset are resolved for this increment; closed historical records remain preserved. Acceptance does not establish implementation, verified behavior, integration or release.
+This elaborates the previous ADRs without superseding their governing decisions. The authoritative acceptance player-count and starting-location deferral and original limited validation subset are resolved for this increment; closed historical records remain preserved. Acceptance does not establish implementation, verified behavior, integration or release.
 
 ## Contributors
 

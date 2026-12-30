@@ -77,15 +77,6 @@ Packaging layouts, resource representation and acquisition, host configuration, 
 - [ADR-00020](decisions/ADR-00020_GAMEPLAY_FOUNDATION_AND_COMPLETE_DISTRIBUTION.md)
 - [ADR-00018](decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md)
 - [Architecture](README.md)
-- [DOC-00106 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7541921011)
-- [DOC-00106 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542252970)
-- [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969)
-- [DOC-00106 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542425246)
-- [DOC-00106 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542558857)
-- [DOC-00106 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542600428)
-- [DOC-00106 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542648858)
-- [DOC-00106 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542723245)
-- [DOC-00106 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908)
 
 ## Contributors
 

@@ -2,7 +2,7 @@
 
 Asterweave welcomes meaningful contributions from people of all backgrounds and experience levels. Contributions may include research, documentation, defect reports, feature proposals, technical discussion, testing, source code and other work that supports the project.
 
-Asterweave is currently establishing its development foundations. Contributors should follow the requirements and standards that have been approved and established for the applicable work.
+Asterweave is in initial development with bounded source-level core capabilities and established engineering foundations. Contributors should follow the requirements and standards that have been approved and established for the applicable work.
 
 ## Purpose and Scope
 
@@ -311,7 +311,7 @@ Community assistance is provided on a best-effort basis within available project
 
 Asterweave does not establish guaranteed response times, resolution times, service-level commitments, dedicated support arrangements or production support obligations through this policy.
 
-The project is currently establishing its development foundations. The availability of community communication channels does not establish that planned capabilities are implemented, verified, released or supported.
+The project is in initial development; see the [project status](README.md#project-status) for current source-level capability boundaries. The availability of community communication channels does not establish that planned capabilities are implemented, verified, released or supported.
 
 ### Community Communication Responsibilities
 
