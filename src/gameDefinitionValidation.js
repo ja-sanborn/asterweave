@@ -15,10 +15,9 @@
 
 import { CompositionError, planComposition } from './coreComposition.js';
 import { DefinitionRejection, snapshotDefinition } from './definitionData.js';
-import { hasRole, isCanonicalObjectId } from './gameDefinition.js';
+import { hasRole, isCanonicalObjectId, supportsInitialPlacement } from './gameDefinition.js';
 
 const roles = new Set(['world', 'location', 'connection', 'player', 'character', 'object', 'container']);
-const placeableRoles = ['player', 'character', 'object', 'container'];
 const capabilities = new Set(['look', 'move']);
 
 // Track genuine accepted outcomes without retaining definitions or gameplay state.
@@ -184,7 +183,7 @@ function validateObject(object, path) {
     }
     if (Object.hasOwn(object, 'initialConditions')) {
         record(object.initialConditions, path + '.initialConditions',
-            placeableRoles.some(role => declared.includes(role)) ? ['locationId'] : []);
+            supportsInitialPlacement(declared) ? ['locationId'] : []);
     }
     if (Object.hasOwn(object, 'presentation')) {
         presentation(object.presentation, path + '.presentation', true);

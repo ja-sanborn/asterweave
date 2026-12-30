@@ -48,6 +48,24 @@ export function acknowledgment(object) {
 }
 
 /**
+ * Evaluate authored accessibility, with access permitted unless explicitly denied.
+ * @param {object} object - Disclosed canonical object.
+ * @returns {boolean} Whether detailed access is permitted.
+ */
+export function isAccessible(object) {
+    return object.properties?.accessible !== false;
+}
+
+/**
+ * Evaluate authored traversal eligibility, with traversal permitted by default.
+ * @param {object} connection - Disclosed canonical connection.
+ * @returns {boolean} Whether traversal is permitted.
+ */
+export function isTraversable(connection) {
+    return connection.roleConfig.connection.traversable !== false;
+}
+
+/**
  * Project permitted data, excluding all unrestricted authored fields.
  * @param {object} object - Disclosed canonical object.
  * @param {boolean} detailed - Whether long description and material are permitted.
@@ -55,7 +73,7 @@ export function acknowledgment(object) {
  * @returns {object} Disclosed information record.
  */
 function projection(object, detailed, material = detailed) {
-    if (object.properties?.accessible === false) {
+    if (!isAccessible(object)) {
         return { ...acknowledgment(object), accessible: false };
     }
     const information = { ...acknowledgment(object), roles: object.roles };
@@ -69,7 +87,7 @@ function projection(object, detailed, material = detailed) {
         information.material = object.properties.material;
     }
     if (hasRole(object, 'connection')) {
-        information.traversable = object.roleConfig.connection.traversable !== false;
+        information.traversable = isTraversable(object);
     } else if (['character', 'object', 'container'].some(role => hasRole(object, role))) {
         information.accessible = true;
     }
@@ -109,7 +127,7 @@ function evaluateLook(inputs, context) {
     if (Object.hasOwn(inputs, 'targetId')) {
         const target = lookTarget(view, inputs.targetId);
         return {
-            classification: target.properties?.accessible === false ? 'unavailable' : 'successful',
+            classification: isAccessible(target) ? 'successful' : 'unavailable',
             information: projection(target, true),
         };
     }
@@ -145,7 +163,7 @@ function evaluateMove(inputs, context) {
     const view = spatialView(context);
     const connection = view.connections.find(candidate => candidate.id === inputs.connectionId);
     const config = connection.roleConfig.connection;
-    if (config.traversable === false) {
+    if (!isTraversable(connection)) {
         return {
             classification: 'unavailable',
             information: { ...acknowledgment(connection), traversable: false },

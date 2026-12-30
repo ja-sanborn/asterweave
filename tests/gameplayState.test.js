@@ -205,3 +205,32 @@ test('separate notification participation neither grants mutation nor undoes coh
     assert.equal(state.integrity.getStatus(), 'usable');
     bus.owner.release();
 });
+
+test('canonical placement validation and authoritative state agree across supported roles', () => {
+    const input = definition();
+    input.requiredCapabilities = ['move'];
+    const providers = [{
+        id: 'move', revision: 'test', dependencies: [],
+        create() { assert.fail('State must not initialize providers.'); },
+    }];
+    input.objects.push(
+        { id: 'World', roles: ['world'] },
+        { id: 'Route', roles: ['connection'],
+            roleConfig: { connection: { fromLocationId: 'Hall', toLocationId: 'Garden' } } },
+    );
+    const placed = ['Player', 'Guide', 'Token', 'Chest', 'Box'];
+    const excluded = ['Hall', 'Garden', 'World', 'Route'];
+    for (const id of placed) {
+        input.objects.find(object => object.id === id).initialConditions = { locationId: 'Hall' };
+    }
+    const accepted = acceptGameDefinition(input, providers);
+    assert.equal(accepted.accepted, true);
+    const state = createGameplayState(accepted);
+    assert.deepEqual(state.inspection.getPlacements(), placed.map(id => change(id, 'Hall')));
+    for (const id of excluded) {
+        const invalid = structuredClone(input);
+        invalid.objects.find(object => object.id === id).initialConditions = { locationId: 'Hall' };
+        assert.equal(acceptGameDefinition(invalid, providers).accepted, false);
+        assert.throws(() => state.inspection.getEntityLocation(id), RangeError);
+    }
+});

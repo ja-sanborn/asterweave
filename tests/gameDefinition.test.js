@@ -215,3 +215,32 @@ test('fresh reference definitions and lookups are isolated and repeatable', () =
     assert.strictEqual(findObjectById(second, 'Box_1'), second.objects[6]);
     assert.strictEqual(findObjectById(second, 'Box_1'), second.objects[6]);
 });
+
+test('passive model operations reject accessors without invoking them', () => {
+    let calls = 0;
+    const getter = () => { calls += 1; return 'Target'; };
+    const object = { id: 'Target', roles: ['object'] };
+    const objects = Object.defineProperty([], '0', { get: getter });
+    const roles = Object.defineProperty([], '0', { get: getter });
+    const withGetter = key => Object.defineProperty({}, key, { get: getter });
+    for (const inspect of [
+        () => getObjects(withGetter('objects')),
+        () => getObjects({ objects }),
+        () => findObjectById({ objects: [withGetter('id')] }, 'Target'),
+        () => hasRole(withGetter('roles'), 'object'),
+        () => hasRole({ roles }, 'object'),
+        () => selectObjectsByRole({ objects: [withGetter('roles')] }, 'object'),
+        () => resolveReference({ objects: [withGetter('id')] }, 'Target'),
+        () => getObjects({ objects: Array(1) }),
+        () => hasRole({ roles: Array(1) }, 'object'),
+    ]) {
+        assert.throws(inspect, TypeError);
+    }
+    assert.equal(calls, 0);
+
+    const authored = Object.defineProperty([object], 'slice', { get: getter });
+    const declared = Object.defineProperty(['object'], 'includes', { get: getter });
+    assert.strictEqual(getObjects({ objects: authored })[0], object);
+    assert.equal(hasRole({ roles: declared }, 'object'), true);
+    assert.equal(calls, 0);
+});
