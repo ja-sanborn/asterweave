@@ -160,7 +160,7 @@ Identify ordinary living documentation through its approved repository-relative 
 
 Use Git history and applicable revision-specific references to identify particular document revisions.
 
-Use GitHub issue references, approved decision records and applicable implementation or verification evidence to establish development traceability.
+Maintain approval, implementation and verification traceability in GitHub issues, pull requests and Git history, linking governing documents from those records.
 
 Additional document identifiers or numbering systems must serve a demonstrated purpose. Do not introduce universal document identifiers, arbitrary document numbering or separate identification registries without an approved need.
 
@@ -176,7 +176,7 @@ Include information necessary to identify a document's purpose, responsibilities
 
 Present this information in the document's content or an appropriate metadata structure according to its purpose. A separate administrative metadata header is not required for ordinary living documentation.
 
-Use explicit status, approval references, applicable version information, supersession information and other identifying details when necessary to establish authority, applicability, lifecycle state or traceability.
+Use explicit status, applicable approval dates, version information, supersession information and other identifying details when necessary to establish authority, applicability, lifecycle state or traceability.
 
 Maintain required licensing, copyright and attribution information in accordance with applicable governing requirements.
 

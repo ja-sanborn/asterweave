@@ -301,7 +301,6 @@ Maintain the selected infrastructure, documentation, configuration and tests tog
 - [Security Policy](../../SECURITY.md)
 - [Test Resources](../../tests/README.md)
 - [Project License](../../LICENSE)
-- [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68)
 
 ## Contributors
 

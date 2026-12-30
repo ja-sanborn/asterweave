@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-07
 
-**Approval Reference:** [DOC-00102 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501291764); [DOC-00102 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501340840).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -28,6 +26,8 @@ Default omission and compatible baseline reconstruction support portable saves w
 
 Omit unchanged or restored default values, preserve explicit removals and necessary non-reconstructible conditions, reject incompatible or invalid saved data without altering existing authoritative state. Concrete schema, delta encoding, reconstruction, versioning and storage mechanisms remain deferred.
 
+Subsequent approved elaboration: the [Versioning Standards](../../development/VERSIONING_STANDARDS.md) establish a common Semantic Versioning convention with an independent saved-game format version domain. The [Saved-Game Contract](../contracts/SAVED_GAME_CONTRACT.md#compatibility-and-definition-association) retains the deferral of concrete saved-game identifiers, compatibility declarations and their schema representations. This elaborates the versioning context without superseding the original decision.
+
 This decision does not establish implementation, integration, verification, release or subsequent activation.
 
 ## Related Decisions and Documentation
@@ -40,7 +40,6 @@ This decision does not establish implementation, integration, verification, rele
 - [ADR-00006](ADR-00006_COORDINATED_STATE_CONSISTENCY_AND_FAILURE_INTEGRITY.md)
 - [ADR-00007](ADR-00007_CONTROLLED_RANDOMNESS_TIME_AND_SEMANTIC_DETERMINISM.md)
 - [Decision Records](README.md)
-- [DOC-00102 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501390033)
 
 No existing accepted ADR is superseded.
 

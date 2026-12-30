@@ -86,7 +86,7 @@ Use the following statuses:
 
 A deferred proposal remains Proposed unless another applicable lifecycle disposition is approved.
 
-Record applicable approval dates using the `YYYY-MM-DD` format and reference the authoritative approval or disposition record in GitHub Issues.
+Record applicable approval dates using the `YYYY-MM-DD` format; retain the authoritative approval or disposition record in GitHub Issues rather than embedding individual issue references in the ADR.
 
 Obtain applicable approval for material decision lifecycle changes. Preserve their rationale, conditions, effective scope and traceability.
 
@@ -102,7 +102,7 @@ Include the following principal content:
 
 - The stable ADR identifier and descriptive title.
 - Applicable decision lifecycle status.
-- Approval date and authoritative approval reference when applicable.
+- Approval date when applicable; approval and disposition evidence remains in the applicable development record.
 - Context, including the problem, relevant circumstances, decision scope, requirements, constraints, assumptions and decision drivers.
 - The decision, including the selected outcome and its applicable obligations, responsibilities, conditions and boundaries.
 - Alternatives considered, including their principal trade-offs, risks, advantages and disadvantages.
@@ -115,7 +115,7 @@ Use meaningful section headings and the approved Markdown, naming, metadata and 
 
 Prefer concise decision records over comprehensive design specifications or implementation journals.
 
-Use references to applicable authoritative requirements, contracts, architecture documents, approved issue records and supporting evidence rather than unnecessarily duplicating their contents.
+Use references to applicable authoritative requirements, contracts, architecture documents and related enduring decisions rather than unnecessarily duplicating their contents.
 
 Include additional sections where the complexity or responsibilities of the decision justify them. Do not impose formal scoring matrices, separate decision owners, administrative review schedules or other unnecessary metadata.
 
@@ -145,7 +145,7 @@ Do not silently rewrite an accepted ADR to represent a subsequent decision as it
 
 Meaning-preserving editorial corrections, reference repairs and clearly identified additions concerning subsequent decisions or evidence may be made within authorized maintenance.
 
-Record applicable lifecycle changes, approval references, effective boundaries and material subsequent information without obscuring the original decision.
+Record applicable lifecycle changes, approval dates, effective boundaries and material subsequent information without obscuring the original decision.
 
 Preserve allocated identifiers, historical records and applicable approval evidence, subject to governing security, confidentiality and information-protection requirements.
 
@@ -171,7 +171,7 @@ Maintain central documentation navigation to the ADR directory and use selective
 
 When adding or maintaining ADRs, assess and reconcile applicable catalog entries, decision relationships, governing documentation, issue references and downstream requirements.
 
-Verify ADR identifiers, filenames, content, lifecycle status, approval references, supersession relationships, affected documentation and catalog consistency under applicable documentation validation requirements.
+Verify ADR identifiers, filenames, content, lifecycle status, approval dates, supersession relationships, affected documentation and catalog consistency under applicable documentation validation requirements.
 
 Do not introduce ADR-generation tooling, automated numbering, an independent decision governance system or additional organizational structures without applicable approval.
 
@@ -185,8 +185,6 @@ The following illustrates the general ADR content structure. It does not establi
 **Status:** Applicable decision status
 
 **Approval Date:** YYYY-MM-DD, when applicable
-
-**Approval Reference:** Applicable GitHub issue and approved decision record
 
 ## Context
 
@@ -230,7 +228,7 @@ Identify whether related decisions are elaborated, constrained, partially supers
 
 Include this section when applicable.
 
-Identify the approved lifecycle change, its effective scope, the replacement decision where applicable, the approval reference and any remaining applicable provisions.
+Identify the approved lifecycle change, its effective scope, the replacement decision where applicable, the approval evidence in the development record and any remaining applicable provisions.
 
 Preserve the historical decision and rationale.
 ```

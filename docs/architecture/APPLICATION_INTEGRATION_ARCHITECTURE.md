@@ -1,6 +1,6 @@
 # Asterweave Application Integration Architecture
 
-This document establishes approved foundational application integration direction under the [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md#application-integration), [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md) and [System Architecture](SYSTEM_ARCHITECTURE.md). Consolidation: [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659). It explains logical relationships; the governing contracts preserve normative obligations. Approval is not implementation, verification or platform support.
+This document establishes approved foundational application integration direction under the [Functional Requirements](../requirements/FUNCTIONAL_REQUIREMENTS.md#application-integration), [Non-Functional Requirements](../requirements/NON_FUNCTIONAL_REQUIREMENTS.md) and [System Architecture](SYSTEM_ARCHITECTURE.md). It explains logical relationships; the governing contracts preserve normative obligations. Approval is not implementation, verification or platform support.
 
 ## Contents
 
@@ -21,27 +21,15 @@ This document establishes approved foundational application integration directio
 
 > The author defines the experience. The engine determines the gameplay outcome. The host determines its presentation.
 
-Approval: [DOC-00105 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506459251).
-
 > The host interprets player intent. The engine interprets gameplay intent.
-
-Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506544014).
 
 > Presentation reflects gameplay; it does not determine gameplay.
 
-Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506591735).
-
 > The host manages the player's session. The engine manages the game's existence and authoritative state.
-
-Approval: [DOC-00105 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506635032).
 
 > Compatibility is established through capabilities, contract conformance and evidence—not platform identity.
 
-Approval: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506687454).
-
 > The author defines both the game and its presentation data. The engine understands gameplay. The host converter understands presentation. The host delivers the experience.
-
-Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
 
 The canonical JSON game definition is the sole authored configuration authority; mutable gameplay state remains engine-owned. Presentation configuration is author-defined data, not executable gameplay or a competing definition. The engine understands supported gameplay semantics, not host-specific presentation semantics.
 
@@ -119,7 +107,7 @@ The [System Architecture](SYSTEM_ARCHITECTURE.md) establishes: Asterweave protec
 
 ## First-Party and Independent Integration
 
-First-party host converters are future product deliverables supporting applicable provided player-facing interfaces and Creator workflows. Independent hosts and converters use the same public API without requiring first-party converters or Creator during gameplay. Creator is development-time tooling, not a gameplay prerequisite. [DOC-00106](https://github.com/ja-sanborn/asterweave/issues/106) establishes [game preparation](BUILD_TOOL_ARCHITECTURE.md) and [complete distribution](DISTRIBUTION_ARCHITECTURE.md), including applicable converters, recovery and resources; [DOC-00107](https://github.com/ja-sanborn/asterweave/issues/107) addresses Creator reuse and authoring. These references do not activate subsequent work.
+First-party host converters are future product deliverables supporting applicable provided player-facing interfaces and Creator workflows. Independent hosts and converters use the same public API without requiring first-party converters or Creator during gameplay. Creator is development-time tooling, not a gameplay prerequisite. The applicable architecture governs [game preparation](BUILD_TOOL_ARCHITECTURE.md) and [complete distribution](DISTRIBUTION_ARCHITECTURE.md), including applicable converters, recovery and resources; [Creator Architecture](CREATOR_ARCHITECTURE.md) governs Creator reuse and authoring.
 
 ## Compatibility and Verification
 
@@ -127,7 +115,7 @@ Compatibility spans execution capabilities, public contracts, composition, canon
 
 ## Architectural Boundaries and Deferrals
 
-Concrete schemas, grammar, converter inventory, signatures, transport, rendering, session and storage mechanisms, security implementation, platform support matrices, versioning and migration remain subsequent design responsibilities. No mandatory host SDK, new dependencies, engine implementation, historical compatibility or universal platform support is established. Preserve existing state, gameplay, definition, language and conversion contracts.
+Beyond the established initial public engine interface and data contract, further concrete schemas, grammar, converter inventory, signatures, transport, rendering, session and storage mechanisms, security implementation, platform support matrices and migration remain subsequent design responsibilities. Apply the [Versioning Standards](../development/VERSIONING_STANDARDS.md) to applicable first-party version domains and the [Public Engine API Contract](contracts/PUBLIC_ENGINE_API_CONTRACT.md) to the established API version and compatibility declaration; further domain-specific compatibility details remain subsequent design responsibilities. No mandatory host SDK, new dependencies, engine implementation, historical compatibility or universal platform support is established. Preserve existing state, gameplay, definition, language and conversion contracts.
 
 The [approved initial public boundary](contracts/PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) specifies independently versioned JSON-compatible operation data, engine-owned establishment and stable logical instance access, explicit interaction and presentation queries, and protected classified outcomes. Hosts reconcile current information and interpret presentation; no public event subscription or transport is established by this increment.
 

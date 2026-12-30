@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-07
 
-**Approval Reference:** [DOC-00101 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499938976); [DOC-00101 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500287072).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -38,14 +36,6 @@ Acceptance establishes architectural direction, not implementation, integration,
 
 ## Related Decisions and Documentation
 
-- [DOC-00101 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499938976) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7499985556) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500021637) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500051312) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500162237) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500202546) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500247909) — approved gameplay design provisions.
-- [DOC-00101 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/101#issuecomment-7500287072) — approved contract and ADR disposition.
 - [ADR-00001 — Modular Engine-Centered System Architecture](ADR-00001_MODULAR_ENGINE_CENTERED_SYSTEM_ARCHITECTURE.md)
 - [ADR-00002 — Modular Core and Extension Architecture](ADR-00002_MODULAR_CORE_AND_EXTENSION_ARCHITECTURE.md)
 - [ADR-00003 — Event-Oriented Engine Collaboration](ADR-00003_EVENT_ORIENTED_ENGINE_COLLABORATION.md)

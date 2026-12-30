@@ -1,6 +1,6 @@
 # Presentation Contract
 
-This normative foundational contract governs host presentation, authored data consumption and host converter responsibilities. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) governs extensible presentation configuration and generic validation; the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) governs exposure and disclosure; the [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) governs host dependencies and security. No particular rendering mechanism, converter inventory or schema is established. Consolidation: [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659).
+This normative foundational contract governs host presentation, authored data consumption and host converter responsibilities. The [Game Definition Contract](GAME_DEFINITION_CONTRACT.md) governs extensible presentation configuration and generic validation; the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md) governs exposure and disclosure; the [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) governs host dependencies and security. No particular rendering mechanism, converter inventory or schema is established.
 
 ## Contents
 
@@ -39,9 +39,6 @@ This normative foundational contract governs host presentation, authored data co
 
 **Detailed design deferral.** Concrete presentation information schemas, notification mechanisms, resource associations, synchronization mechanisms, rendering strategies, localization mechanisms, interface layouts and accessibility implementations shall remain subsequent applicable design responsibilities.
 
-Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506591735).
-
-
 ## Host Converter Responsibilities
 
 **Host converter responsibility.** Host converters shall interpret applicable structured engine responses and authored presentation data and translate them into information appropriate for their respective hosts.
@@ -54,12 +51,9 @@ Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 **Detailed design deferral.** Concrete presentation data structures, parameter names, namespaces, language syntax, host converter interfaces, resource mappings, fallback behavior, first-party converter inventory and physical integration mechanisms shall remain subsequent applicable design responsibilities.
 
-Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
-
-
 ## Verification Expectations
 
-See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for applicable future implementation verification objectives. These are not evidence of implementation or verification.
+See the [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations) for enduring applicable verification objectives. The initial source-level public presentation query is covered by [public integration tests](../../../tests/publicEngine.test.js); broader host converters and presentation behavior require applicable verification when implemented.
 
 The [initial presentation-information query](PUBLIC_ENGINE_API_CONTRACT.md#initial-public-engine-integration) establishes explicit game-level or disclosure-scoped object configuration access, not an arbitrary object lookup or alternate Look. Object-level recognized descriptions remain governed by Look. Opaque conforming authored values retain their scope and author responsibility; hosts interpret them safely and acquire resources externally.
 
@@ -75,7 +69,6 @@ The [initial presentation-information query](PUBLIC_ENGINE_API_CONTRACT.md#initi
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Language and Runtime Standards](../../development/LANGUAGE_RUNTIME_STANDARDS.md)
-- [Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md)
 - [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)

@@ -4,7 +4,7 @@
 
 This document defines foundational product quality expectations and constraints for Asterweave, elaborating the approved [Product Overview](PRODUCT_OVERVIEW.md) and complementing the [Functional Requirements](FUNCTIONAL_REQUIREMENTS.md). It guides maintainers and human and AI contributors in subsequent architecture, technical contracts, development and verification. These are intended requirements, not claims of implemented, verified or officially supported capabilities.
 
-The [approved requirements decisions in DOC-00098](https://github.com/ja-sanborn/asterweave/issues/98) establish approval traceability. Existing governance and engineering standards remain authoritative for their respective subjects; this document establishes product-level expectations rather than duplicating detailed engineering practices. Material changes require applicable maintainer approval. Requirements approval does not authorize implementation. The [Product Glossary](GLOSSARY.md) provides informative terminology.
+Existing governance and engineering standards remain authoritative for their respective subjects; this document establishes product-level expectations rather than duplicating detailed engineering practices. Material changes require applicable maintainer approval. Requirements approval does not authorize implementation. The [Product Glossary](GLOSSARY.md) provides informative terminology.
 
 ## Contents
 
@@ -34,8 +34,6 @@ Universal compatibility with every JavaScript environment is not guaranteed. Spe
 
 **Verification expectations:** Inspect source and compiled artifacts for prohibited platform dependencies; demonstrate operation in applicable compatible environments without platform-specific engine implementations, extension portability, consumption of equivalent definitions and saves by compatible hosts, and gameplay without an inherent dependency on the development runtime or tooling. Support claims require appropriate execution evidence.
 
-Approval: [DOC-00098 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491188601).
-
 ## Offline Operation and Dependencies
 
 ### Offline Operation
@@ -53,8 +51,6 @@ First-party supporting applications and tools shall conform to applicable depend
 Entirely offline operation of Creator and the development environment is not established as mandatory. Automatic resource caching is reserved for application design. Cloud storage and synchronization are not required engine capabilities. Specific libraries and services require applicable evaluation and approval.
 
 **Verification expectations:** Demonstrate gameplay without network access, zero third-party runtime dependencies in core, extensions and compiled artifacts, offline loading of locally available encrypted definitions, execution of complete offline distributions using local resources, preservation of offline engine behavior by connected hosts and conformance of supporting dependencies to approval requirements. Actual offline execution evidence is required; static inspection alone is insufficient to establish offline capability.
-
-Approval: [DOC-00098 Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491224165).
 
 ## Determinism, Reliability and State Integrity
 
@@ -76,8 +72,6 @@ Random-number algorithms, seed representation and configuration, time-management
 
 **Verification expectations:** Evaluate equivalent conditions and intentional randomness against documented semantics, instance isolation, invalid interactions and recoverable failures, multi-entity consistency, integrity of persistence and restoration, extension reliability, and equivalence of compiled and uncompiled gameplay.
 
-Approval: [DOC-00098 Decision 2.3](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491260875).
-
 ## Security and Trust Boundaries
 
 The engine shall establish clear trust boundaries, validate externally supplied data, protect gameplay state and prevent unauthorized operations. Security shall be a foundational design consideration rather than something added retrospectively. The approved approach focuses on data validation, encapsulation and state integrity without unnecessary security infrastructure. Game definitions and saved data are JSON, and extensions are exclusively first-party. This is an architectural boundary against arbitrary authored executable code, not proof of isolation from hostile executable code in a shared execution environment or a guarantee that external JSON is safe.
@@ -97,11 +91,9 @@ User authentication and account management, role-based access control, third-par
 
 **Verification expectations:** Evaluate invalid JSON and API inputs, prevention of arbitrary authored code execution, preservation of protected state consistency and conformance of first-party components to applicable security standards. No security or sandbox guarantee is implied.
 
-Approval: [DOC-00098 Decision 2.4 — Revised Option B](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491360262).
-
 ## Compatibility and Interoperability
 
-Applicable host converters remain external to the portable engine. Their integration, presentation data preservation, validation responsibilities and compatibility evidence are governed by the [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md), [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) and [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md). The existing platform-independence, offline, dependency and verification requirements remain applicable. See [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+Applicable host converters remain external to the portable engine. Their integration, presentation data preservation, validation responsibilities and compatibility evidence are governed by the [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md), [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md) and [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md). The existing platform-independence, offline, dependency and verification requirements remain applicable.
 
 Engine compatibility shall be determined by applicable execution environment capabilities rather than specific device brands or platforms. Applicable execution requirements and compatibility limitations shall be documented. Core components, first-party extensions and supporting tools shall conform to their applicable shared technical contracts. Public integration contracts shall allow compatible applications to utilize engine functionality without depending on internal implementation details.
 
@@ -109,11 +101,9 @@ Canonical game definitions and saved-game data shall be interoperable across com
 
 Asterweave shall conform to the compatibility requirements of the [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md#7-compatibility-and-verification), including its authoritative officially supported, potentially compatible and incompatible classifications. Language conformance or successful development-runtime verification alone does not establish application compatibility. Independent integrators verify compatibility with their chosen environments. No competing classification or support policy is established here.
 
-Versioning conventions and deprecation policy remain for subsequent design; automated migration is deferred. Indefinite backward compatibility, multiple-version maintenance and compatibility with historical engine implementations are not required. Avoid historical definition, save-format and interface support commitments during initial development before an official supported baseline is established. Specific browser and device support matrices require subsequent applicable verification.
+Apply the [Versioning Standards](../development/VERSIONING_STANDARDS.md) and independent [definition format](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility) and [public API](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#independent-public-api-version) compatibility contracts. Deprecation policy and automated migration remain deferred. Indefinite backward compatibility, multiple-version maintenance and compatibility with historical engine implementations are not required. Avoid historical definition, save-format and interface support commitments before an official supported baseline is established. Specific browser and device support matrices require subsequent verification.
 
 **Verification expectations:** Demonstrate applicable component and host interoperability through documented contracts, portable equivalent definitions and saves, appropriate incompatible-data handling, source and compiled distribution compatibility, and appropriate evidence for published support claims.
-
-Approval: [DOC-00098 Decision 2.5](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491393986).
 
 ## Maintainability, Modularity and Composability
 
@@ -127,8 +117,6 @@ Asterweave shall conform to its applicable engineering and maintainability stand
 
 **Verification expectations:** Review appropriate responsibilities, dependency boundaries, encapsulation and adherence to engineering principles; demonstrate inclusion or exclusion of optional extensions without compromising unrelated functionality and consistent reuse of authoritative behavior. Applicable exceptions to the preferred object-oriented approach require justification and approval.
 
-Approval: [DOC-00098 Decision 2.6](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491424979).
-
 ## Performance and Resource Efficiency
 
 The engine shall provide responsive gameplay appropriate to supported workloads and execution environments. Implementations shall avoid unnecessary computation, memory allocation and resource retention. Resource consumption shall remain proportionate to applicable game complexity and active instances. Components shall release resources when applicable lifecycle responsibilities conclude. Engine release artifacts shall utilize minification. Prepared gameplay foundations shall exclude unrelated, unselected optional extensions while preserving the complete core and necessary dependencies.
@@ -140,8 +128,6 @@ Future evaluation should consider efficient definition loading and initializatio
 No numerical file-size, processing-time or world-size limit is established. Memory budgets require subsequent requirements; caching and indexing strategies require design. Object pooling is not required, parallel gameplay processing is not established, and benchmarking frameworks require subsequent evaluation. Avoid arbitrary limits on authored elements solely to simplify resource management.
 
 **Verification expectations:** Evaluate representative workloads against applicable approved responsiveness targets, resource release during lifecycle operations, exclusion of unrelated unselected optional extension artifacts, intended optimization benefits without regressions, and appropriate evidence for performance and resource claims.
-
-Approval: [DOC-00098 Decision 2.7](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491495738).
 
 ## Usability and Accessibility
 
@@ -166,8 +152,6 @@ Specific accessibility compliance levels are reserved for subsequent interface r
 
 **Verification expectations:** Demonstrate supported authoring without engine implementation code, meaningful authoring and game preparation diagnostics, sufficient integration documentation for independent development, equivalent gameplay through different supported interaction methods, and conformance of Creator and first-party interfaces to applicable approved usability and accessibility criteria.
 
-Approval: [DOC-00098 Decision 2.8](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491517401).
-
 ## Testability and Verifiability
 
 Engine components shall be designed to support verification of individual responsibilities and applicable collaborative behavior. Gameplay functionality shall be verifiable independently of player-facing interfaces, Creator and external services. Applicable gameplay behavior shall support reproducible verification under controlled equivalent conditions. Documented contracts shall provide sufficient behavioral expectations for verification of component and application integration.
@@ -187,22 +171,18 @@ Applicable gameplay outcomes, state changes and failure conditions shall be obse
 | Distribution | Gameplay equivalence, portability and offline operation. |
 | Host integration | Public contract conformance. |
 
-These are verification responsibilities, not a prescribed test-suite structure. A dedicated test-only public engine API and exposure of private implementation details are not required. Testability shall not compromise encapsulation by exposing unintended writable state. Additional testing frameworks are not established. Previous cancellation of permanent continuous integration infrastructure and deferral of CodeQL integration remain applicable; no new tooling, infrastructure or coverage policy is established here.
+These are verification responsibilities, not a prescribed test-suite structure. A dedicated test-only public engine API and exposure of private implementation details are not required. Testability shall not compromise encapsulation by exposing unintended writable state. Additional testing frameworks are not established. Permanent automated testing and CodeQL are governed by [Automated Verification](../development/infrastructure/AUTOMATED_VERIFICATION.md); this requirement introduces no competing tooling or coverage policy.
 
 **Verification expectations:** Demonstrate presentation-independent testability, verification of individual components and collaborations, reproducible outcomes under applicable controlled conditions, observable failure behavior and state integrity, preservation of applicable compiled gameplay semantics, and appropriate evidence supporting product claims.
 
-Approval: [DOC-00098 Decision 2.9](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491540629).
-
 ## Related Documentation
 
-- [DOC-00106 Decision 1.2.1 — Approved amendments](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969)
 - [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md)
 - [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md)
 - [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
@@ -215,9 +195,6 @@ Approval: [DOC-00098 Decision 2.9](https://github.com/ja-sanborn/asterweave/issu
 - [Testing Standards](../development/TESTING_STANDARDS.md)
 - [Documentation Standards](../development/DOCUMENTATION_STANDARDS.md)
 - [Security Policy](../../SECURITY.md)
-- [DOC-00093 Decision 5.3.3](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7401677740) — approved requirements document responsibilities.
-- [DOC-00093 Decision 5.3.9](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7402372774) — security and compatibility coverage.
-- [DOC-00098](https://github.com/ja-sanborn/asterweave/issues/98) — approved requirements and development scope.
 - [Central Documentation Index](../../DOC_INDEX.md)
 
 ## Contributors

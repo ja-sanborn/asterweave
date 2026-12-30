@@ -211,7 +211,7 @@ Assess affected documentation when discrepancies, outdated information, invalid 
 Evaluate applicable effects on:
 
 - Authoritative requirements, policies, standards, architecture documentation and technical contracts.
-- Enduring decision records, approval references, supersession relationships and historical information.
+- Enduring decision records, supersession relationships and historical information; approval evidence in development records.
 - Contributor instructions and applicable development, verification and completion requirements.
 - Central documentation navigation, directory README files, local catalogs and affected references.
 - Technical references, instructional material, examples, source documentation and public-facing information.
@@ -292,7 +292,7 @@ Do not introduce a dedicated archive directory, historical documentation hierarc
 
 Preserve applicable approved decisions, original decision rationale, requirements history, approval records, implementation references, verification evidence, legitimate development outcomes and approved exceptions.
 
-Use existing Git history, protected historical references, approved decision records and applicable development records to maintain historical traceability.
+Use existing Git history, protected historical references, approved decision records and applicable GitHub issues and pull requests to maintain historical traceability. Keep living documentation independent of individual user-story references without changing the historical records.
 
 Preserve the original substantive content of accepted ADRs in accordance with the approved technical decision documentation conventions.
 

@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-07
 
-**Approval Reference:** [DOC-00103 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504760945); [Decision 1.9](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504875567).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -28,6 +26,8 @@ Independent responsibilities permit internal refactoring and game evolution whil
 
 Unsupported formats and capabilities are rejected; saved-game compatibility remains separately governed. Concrete identifiers, version numbering, ranges, fingerprints, migration and deprecation mechanisms are deferred.
 
+Subsequent approved elaboration: the [Versioning Standards](../../development/VERSIONING_STANDARDS.md) establish the common Semantic Versioning convention while preserving independent version domains. The [Game Definition Contract](../contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility) establishes the initial canonical format 1.0 compatibility declaration, independent of the public API, engine release and author-defined game version. Remaining compatibility mechanisms, fingerprints, migration and deprecation retain their applicable deferrals. This elaborates rather than supersedes the original decision.
+
 Acceptance establishes architectural direction, not implementation, verification, integration, release or subsequent story activation.
 
 ## Related Decisions and Documentation
@@ -41,7 +41,6 @@ Acceptance establishes architectural direction, not implementation, verification
 - [ADR-00005 — Declarative Gameplay Model](ADR-00005_DECLARATIVE_GAMEPLAY_MODEL.md)
 - [ADR-00008 — Portable Saved-Game Representation and Restoration](ADR-00008_PORTABLE_SAVED_GAME_REPRESENTATION_AND_RESTORATION.md)
 - [Decision Records](README.md)
-- [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504930934)
 
 No existing accepted ADR is superseded.
 

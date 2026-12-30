@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-07
 
-**Approval Reference:** [DOC-00099 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497457553); related approvals and consolidation in [Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497930433).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
@@ -31,7 +29,6 @@ This is a logical architecture, not a selection of repository layout, package/pr
 ## Alternatives Considered
 
 | Subject | Alternatives and principal trade-offs |
-| --- | --- |
 | System model | Integrated application architecture simplifies centralized coordination but couples gameplay to authoring and presentation. Distributed service architecture permits independent service deployment but adds unjustified infrastructure, complexity and potential offline conflicts. The selected modular engine-centered approach preserves independent usability while requiring deliberate contracts. |
 | Component relationships | A central coordinator simplifies orchestration but introduces an unnecessary shared dependency. Broad peer collaboration permits flexibility but risks cycles, ambiguous ownership and coupling. Directed dependencies provide controlled responsibility boundaries while requiring dependency management. |
 | Information architecture | Representation-specific processing risks inconsistent gameplay and validation. A universal authoritative intermediate model adds transformation complexity. Canonical representation preserves shared semantics without prescribing internal optimized structures. |
@@ -58,15 +55,6 @@ Canonical information semantics support interoperable authoring, distribution an
 
 ## Related Decisions and Documentation
 
-| Approval | Relationship |
-| --- | --- |
-| [DOC-00099 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497457553) | Principal modular engine-centered model |
-| [DOC-00099 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497552880) | Directed responsibility and dependency boundaries |
-| [DOC-00099 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497639014) | Related canonical information architecture and logical data flows |
-| [DOC-00099 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497712656) | Deployment and portability consequences |
-| [DOC-00099 Decision 1.5 — Revised Option C](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497891688) | Security ownership and integrity consequences |
-| [DOC-00099 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/99#issuecomment-7497930433) | Consolidation, ADR allocation and contract disposition |
-
 - [System Architecture](../SYSTEM_ARCHITECTURE.md) — authoritative architectural responsibilities and constraints.
 - [Product Overview](../../requirements/PRODUCT_OVERVIEW.md)
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
@@ -81,13 +69,10 @@ No previous accepted ADR or approved requirement is superseded. The original alt
 
 **Disposition Date:** 2026-12-08
 
-**Disposition Reference:** [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969); [Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542838908).
-
 The original context and consequences concerning mandatory game-specific selective compilation and associated single-artifact expectations are superseded. The modular engine-centered system architecture, controlled directed dependencies, canonical representation model, capability-based execution, independent core and hosts, and consumer-owned security with engine-owned integrity remain effective. [ADR-00018 — Precompiled Modular Engine Distribution](ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) records the replacement decision: complete minified core, separately minified selected extension artifacts and necessary dependencies, reusable release artifacts and no mandatory per-game source compilation, minification or bundling. The original substantive decision, alternatives, rationale and consequences above are preserved as historical decision information. See the [Build Tool Contract](../contracts/BUILD_TOOL_CONTRACT.md) and [Distribution Contract](../contracts/DISTRIBUTION_CONTRACT.md) for current obligations.
 
 ## Contributors
 
 | Contributor | Type |
-| --- | --- |
 | JA Sanborn | Human |
 | ChatGPT/GPT/6.2 | AI |

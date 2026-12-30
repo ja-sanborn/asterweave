@@ -47,21 +47,61 @@ function requireRole(role) {
 }
 
 /**
+ * Read a required own data property without executing an accessor.
+ * @param {object} record - Candidate passive data.
+ * @param {string} key - Required property name.
+ * @returns {*} Original property value.
+ * @throws {TypeError} If the property is absent or not passive data.
+ */
+function requireDataValue(record, key) {
+    const descriptor = record !== null && typeof record === 'object' ?
+        Object.getOwnPropertyDescriptor(record, key) : undefined;
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
+        throw new TypeError('Expected an own data property.');
+    }
+    return descriptor.value;
+}
+
+/**
+ * Read a dense authored array without invoking accessors or caller-owned methods.
+ * @param {object} record - Candidate passive data.
+ * @param {string} key - Required array property.
+ * @returns {Array} Independent collection retaining original element identities.
+ * @throws {TypeError} If the collection is malformed or contains accessor elements.
+ */
+function readDataArray(record, key) {
+    const array = requireDataValue(record, key);
+    if (!Array.isArray(array)) {
+        throw new TypeError('Expected an authored array.');
+    }
+    const length = requireDataValue(array, 'length');
+    const values = [];
+    for (let index = 0; index < length; index += 1) {
+        values.push(requireDataValue(array, String(index)));
+    }
+    return values;
+}
+
+/**
+ * Determine whether validated declared roles support authoritative initial placement.
+ * @param {string[]} roles - Validated canonical role identifiers.
+ * @returns {boolean} Whether the object participates in entity placement.
+ */
+export function supportsInitialPlacement(roles) {
+    return ['player', 'character', 'object', 'container'].some(role => roles.includes(role));
+}
+
+/**
  * Access the authored collection in order without replacing canonical objects.
  * The returned array is independent; its elements are the original objects.
  * This operation does not validate or accept a definition for gameplay.
  *
  * @param {object} definition - In-memory canonical definition.
  * @returns {object[]} A new array containing the authored objects.
- * @throws {TypeError} If the definition has no own objects array.
+ * @throws {TypeError} If the definition has no dense own passive objects array.
  */
 export function getObjects(definition) {
-    if (definition === null || typeof definition !== 'object' ||
-        !Object.hasOwn(definition, 'objects') || !Array.isArray(definition.objects)) {
-        throw new TypeError('Expected a definition with an objects array.');
-    }
-
-    return definition.objects.slice();
+    return readDataArray(definition, 'objects');
 }
 
 /**
@@ -78,12 +118,10 @@ export function findObjectById(definition, id) {
     let match;
 
     for (const object of getObjects(definition)) {
-        if (object === null || typeof object !== 'object' || !Object.hasOwn(object, 'id')) {
-            throw new TypeError('Expected an authored object with an identifier.');
-        }
-        requireId(object.id);
+        const objectId = requireDataValue(object, 'id');
+        requireId(objectId);
 
-        if (object.id === id) {
+        if (objectId === id) {
             if (match !== undefined) {
                 throw new RangeError('Ambiguous authored object identifier.');
             }
@@ -100,16 +138,11 @@ export function findObjectById(definition, id) {
  * @param {object} object - Canonical authored object.
  * @param {string} role - Role identifier to compare exactly.
  * @returns {boolean} Whether the object's role array declares the role.
- * @throws {TypeError} If the query is invalid or the object has no own roles array.
+ * @throws {TypeError} If the query is invalid or the object has no dense own passive roles array.
  */
 export function hasRole(object, role) {
     requireRole(role);
-    if (object === null || typeof object !== 'object' ||
-        !Object.hasOwn(object, 'roles') || !Array.isArray(object.roles)) {
-        throw new TypeError('Expected an authored object with a roles array.');
-    }
-
-    return object.roles.includes(role);
+    return readDataArray(object, 'roles').includes(role);
 }
 
 /**

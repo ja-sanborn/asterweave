@@ -26,7 +26,7 @@ This normative foundational contract governs the authoritative first-party conve
 
 **Semantic preservation.** Successful conversion shall preserve applicable authored content, identities, relationships, rules, conditions, consequences, initial conditions, capability declarations and compatibility information.
 
-Applicable preservation of unfamiliar conforming authored presentation data is governed by the [Game Definition Contract — Extensible Presentation Configuration](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168). The authoritative language converter preserves data without interpreting host-specific presentation semantics; it is distinct from a [host converter](PRESENTATION_CONTRACT.md#host-converter-responsibilities). See [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+Applicable preservation of unfamiliar conforming authored presentation data is governed by the [Game Definition Contract — Extensible Presentation Configuration](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration). The authoritative language converter preserves data without interpreting host-specific presentation semantics; it is distinct from a [host converter](PRESENTATION_CONTRACT.md#host-converter-responsibilities). See [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
 
 **Deterministic translation.** Equivalent authoring inputs under equivalent applicable language, conversion and compatibility conditions shall produce semantically equivalent canonical game definitions.
 
@@ -51,8 +51,6 @@ Applicable preservation of unfamiliar conforming authored presentation data is g
 **Conversion integrity.** The converter shall not silently discard authored semantics, invent missing authored intent, repair invalid canonical definitions or represent incomplete or invalid conversion output as a successful definition.
 
 **Detailed design deferral.** Concrete parser architecture, tokenization, syntax trees, intermediate representations, transformation algorithms, reference-resolution mechanisms, validation coordination, serialization mechanisms and physical component organization shall remain subsequent detailed design responsibilities.
-
-Approval: [DOC-00104 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505603532).
 
 ## Validation, Diagnostics and Failure Integrity
 
@@ -90,8 +88,6 @@ Approval: [DOC-00104 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 
 **Detailed design deferral.** Concrete validation algorithms, processing order, diagnostic schemas, severity classifications, error codes, source-location representations, source-mapping mechanisms, language version identifiers, compatibility ranges, migration mechanisms, recovery strategies and resource limits shall remain subsequent detailed design responsibilities.
 
-Approval: [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505676207).
-
 ## Independent Conversion and Integration
 
 **Reusable conversion capability.** The authoritative converter shall provide reusable conversion functionality suitable for applicable independent authoring, application integration, game loading and game preparation workflows.
@@ -124,15 +120,11 @@ Approval: [DOC-00104 Decision 1.4](https://github.com/ja-sanborn/asterweave/issu
 
 **Detailed design deferral.** Concrete invocation mechanisms, command syntax, programmatic interface signatures, loading entry points, file extensions, execution environments, package organization, distribution mechanisms, serialization interfaces and application integration implementations shall remain subsequent detailed design responsibilities.
 
-Approval: [DOC-00104 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505782212).
-
 ## Semantic Debugging Correspondence
 
 Applicable conversion and execution integration capabilities shall preserve sufficient source correspondence to associate supported breakpoint locations and suspension outcomes with the relevant authored information.
 
 Applicable conversion shall retain or make available sufficient correspondence between authored source and canonical constructs to support the documented execution integration boundary. This correspondence is development-time information, not a competing gameplay definition or mandatory runtime source dependency. Identify unavailable or unsupported correspondence accurately; do not claim every source location is executable. Concrete source maps, representation and mapping algorithms remain deferred. See [Public Engine API Contract](PUBLIC_ENGINE_API_CONTRACT.md#development-time-debugging) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
-
-Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
 
 ## Verification Expectations
 
@@ -148,21 +140,17 @@ Subsequent authorized implementation verification shall address the following ob
 - Demonstrate automatic language-based loading without prior manual conversion or unnecessary intermediate file creation.
 - Demonstrate portable engine operation with canonical definitions without requiring the language or converter.
 
-Approval: [DOC-00104 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/104#issuecomment-7505838675).
-
 ## Related Documentation
 
 - [Creator Contract](CREATOR_CONTRACT.md)
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Presentation Contract](PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Game Definition Contract](GAME_DEFINITION_CONTRACT.md)
 - [Game Definition Loading Contract](GAME_DEFINITION_LOADING_CONTRACT.md)
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
-- [DOC-00104](https://github.com/ja-sanborn/asterweave/issues/104)
 - [Technical Contracts](README.md)
 - [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)
 - [ADR-00014](../decisions/ADR-00014_MODULAR_SEMANTIC_CONVERSION_ARCHITECTURE.md)

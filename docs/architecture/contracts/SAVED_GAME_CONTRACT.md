@@ -69,8 +69,6 @@ Saved-game representations shall remain distinct from live authoritative gamepla
 
 Saved-game portability shall not require access to Creator, the original authoring environment or the original host application.
 
-Approval: [DOC-00102 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501291764).
-
 ## Differential Persistence
 
 Differential persistence is relative to reconstructible authored defaults rather than earlier saves or historical changes. The following edge cases are illustrative; runtime creation or removal is not independently established as a capability.
@@ -104,11 +102,9 @@ Each canonical saved-game representation shall contain or identify sufficient ap
 
 Differential persistence shall preserve required representation identification, definition association, compatibility and gameplay continuation information independently of the omission of unchanged gameplay defaults.
 
-Approval: [DOC-00102 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501340840).
-
 ## Compatibility and Definition Association
 
-Compatibility includes saved representation interpretability, applicable definition, required engine capabilities, extension compatibility, preservation of gameplay semantics and applicable execution-environment compatibility. Exact version numbering and identifiers remain deferred. Automated migration is deferred; indefinite backward compatibility, historical engine compatibility and multiple-version maintenance are not required.
+Compatibility includes saved representation interpretability, applicable definition, required engine capabilities, extension compatibility, preservation of gameplay semantics and applicable execution-environment compatibility. Apply the [Versioning Standards](../../development/VERSIONING_STANDARDS.md) to the independent saved-game format version domain. Concrete saved-game format version identifiers, compatibility declarations and their schema representations remain deferred. Automated migration is deferred; indefinite backward compatibility, historical engine compatibility and multiple-version maintenance are not required.
 
 Saved-game representations shall contain or identify sufficient information to determine their applicable authored game definition and compatibility requirements.
 
@@ -122,8 +118,6 @@ Saved-game information shall not be accepted solely on the basis of matching ver
 
 Changes affecting saved-game representation or compatibility semantics shall be evaluated and documented according to applicable compatibility and development requirements.
 
-Approval: [DOC-00102 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501291764).
-
 ## Random and Time Continuation
 
 See [Randomness, Time and Reproducibility](STATE_CONTRACT.md#randomness-time-and-reproducibility) for controlled state and continuation semantics.
@@ -134,8 +128,6 @@ Producing a saved-game representation shall not independently advance gameplay-a
 
 Restoration shall reestablish applicable random and time conditions according to approved saved-game compatibility and restoration contracts.
 
-Approval: [DOC-00102 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501218733).
-
 ## Saved-Game Production
 
 Successful engine production does not establish successful physical storage.
@@ -145,8 +137,6 @@ Producing a saved-game representation shall not independently modify authoritati
 Saved-game production shall represent a coherent authoritative gameplay condition and shall not expose unintended partial authoritative changes as a completed saved-game representation.
 
 A failed saved-game production operation shall not be represented as successful and shall not compromise existing authoritative gameplay state.
-
-Approval: [DOC-00102 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501291764). Approval: [DOC-00102 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501340840).
 
 ## Validation and Restoration
 
@@ -190,8 +180,6 @@ Applicable restoration outcomes and subsequent notification failures shall be di
 
 Restoration shall preserve authored definition protection and shall not compromise the authoritative gameplay state or lifecycle responsibilities of independent game instances.
 
-Approval: [DOC-00102 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501340840).
-
 ## Security and Integration Boundaries
 
 The engine determines authoritative differences, produces, validates and reconstructs saved gameplay state, and communicates persistence outcomes. Host storage, retrieval, save slots if supported, optional storage encryption and physical storage failure handling remain outside engine responsibility. Autosave scheduling, if supported, is external under applicable authored policy. JSON syntax is not a security guarantee.
@@ -218,8 +206,6 @@ Saved-game production, validation and restoration shall conform to applicable de
 The engine shall provide applicable saved-game production, validation and restoration outcomes through documented contracts without exposing uncontrolled mutable access to authoritative gameplay state.
 
 Physical storage, retrieval, storage scheduling and storage failure handling shall remain external responsibilities, distinct from successful engine production or restoration of canonical saved-game information.
-
-Approval: [DOC-00102 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501291764). Approval: [DOC-00102 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/102#issuecomment-7501340840).
 
 ## Verification Expectations
 

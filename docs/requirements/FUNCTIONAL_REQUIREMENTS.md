@@ -4,7 +4,7 @@
 
 This document defines the foundational capabilities and responsibility boundaries of Asterweave, elaborating the approved [Product Overview](PRODUCT_OVERVIEW.md). It guides maintainers and human and AI contributors in subsequent architecture, technical contracts and development. These are intended product capabilities, not claims of implementation, verification, compatibility, release or availability.
 
-The [approved requirements decisions in DOC-00098](https://github.com/ja-sanborn/asterweave/issues/98) establish the approval traceability for these requirements. The Product Overview retains its approved product direction; the companion [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish product quality expectations and constraints. Existing project governance and engineering standards remain authoritative for their respective subjects. Changes to material requirements require applicable maintainer approval; requirements approval does not authorize implementation. The [Product Glossary](GLOSSARY.md) provides informative terminology.
+The Product Overview retains its approved product direction; the companion [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish product quality expectations and constraints. Existing project governance and engineering standards remain authoritative for their respective subjects. Changes to material requirements require applicable maintainer approval; requirements approval does not authorize implementation. The [Product Glossary](GLOSSARY.md) provides informative terminology.
 
 ## Contents
 
@@ -39,8 +39,6 @@ Asterweave shall support optional first-party extensions that augment engine cap
 
 **Verification expectations:** Demonstrate independent core use, a complete basic authored text-based game using the core and a compatible host without additional gameplay code, optional extension composition and reuse, authoring without source modification, and separation of engine, author and host responsibilities.
 
-Approval: [DOC-00098 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490093589).
-
 ## Game World and Entities
 
 The core shall support the following minimum world concepts. These describe capabilities, not prescribed classes, data structures or schema fields.
@@ -66,13 +64,11 @@ Basic possession and containment are core capabilities; advanced inventory mecha
 
 **Verification expectations:** Demonstrate connected locations, characters, objects, containers, applicable properties and relationships, and authorized changes in a core-only authored game. Games not requiring spatial exploration, containers or characters must not be forced to use them.
 
-Approval: [DOC-00098 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490143758).
-
 ## Gameplay Actions and Mechanics
 
 ### Minimum Core Gameplay Actions
 
-The core shall provide the following minimum semantic gameplay actions without optional extensions. These are capability requirements, not mandatory command keywords or necessarily distinct implementation mechanisms; implementations may share authoritative behavior where appropriate. Look combines the previously approved Observe and Examine information-access responsibilities without reducing required expressive coverage. A separate deeper examination action is not established by the initial increment. See [DEV-00200 Decision 4.2](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755216909).
+The core shall provide the following minimum semantic gameplay actions without optional extensions. These are capability requirements, not mandatory command keywords or necessarily distinct implementation mechanisms; implementations may share authoritative behavior where appropriate. Look combines the previously approved Observe and Examine information-access responsibilities without reducing required expressive coverage. A separate deeper examination action is not established by the initial increment.
 
 | Area | Action | Semantic capability |
 | --- | --- | --- |
@@ -107,8 +103,6 @@ Equivalent interactions originating from different input methods shall reuse the
 
 **Verification expectations:** Demonstrate all minimum actions in the core without optional extensions, including applicable authored conditions, consequences, feedback and integrity protections; equivalent behavior across interaction methods; and augmentation by first-party extensions. Different valid authored definitions shall be able to produce different game-specific results from the same supported action under applicable conditions without changing core implementation. Equivalent definitions and conditions retain equivalent semantics.
 
-Approvals: [DOC-00098 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490226912) and [Decision 1.4 (data-driven refinement)](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490301441).
-
 ## Narrative, Dialogue and Progression
 
 The core shall support eight foundational narrative capabilities: narrative content associated with applicable interaction outcomes, conditional narrative, narrative branching, authored dialogue, authored choices, progression, author-defined objectives and satisfaction conditions, and author-defined endings and completion conditions.
@@ -120,8 +114,6 @@ The core shall support authored dialogue involving the player and applicable cha
 The core shall support author-defined gameplay and narrative objectives, evaluation of authored conditions determining objective satisfaction, and author-defined completion conditions and alternative endings. Applicable narrative and objective progression shall be maintained as part of authoritative gameplay state. Games shall not be required to use dialogue, explicit objectives, branching narratives or predetermined endings. First-party extensions shall be able to augment narrative, dialogue and progression through documented contracts.
 
 **Verification expectations:** Demonstrate core-only linear narrative, branching choice-based experience, conditional character dialogue, objectives, alternative endings and a hybrid experience in which physical interactions influence narrative progression, without engine source changes or required presentation technology.
-
-Approval: [DOC-00098 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490301441).
 
 ## Gameplay State and Persistence
 
@@ -140,8 +132,6 @@ The engine shall validate externally supplied saved-game data before accepting i
 Host applications shall be responsible for physical storage and retrieval of saved-game data, including any applicable file storage, cloud synchronization or saved-game slot management. Autosave scheduling, if supported, belongs to the host or applicable authored policy. These allocations do not require cloud storage, autosave or slot management. Encryption of saved gameplay state is not a mandatory requirement; encrypted game definitions prepared for distribution remain separately required.
 
 **Verification expectations:** Demonstrate independent instances using the same definition, isolation of state changes, unchanged authored definitions, equivalent progress after restoration, saved-game transfer between compatible hosts, safe rejection of invalid restoration attempts and restart from applicable initial conditions.
-
-Approval: [DOC-00098 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490578479).
 
 ## Game Definitions and Loading
 
@@ -179,8 +169,6 @@ Normalization describes a responsibility, not a prescribed execution pipeline or
 
 **Verification expectations:** Demonstrate complete games authorable directly in JSON, different game-specific outcomes through distinct authored definitions using the same engine functionality, equivalent behavior across all three supported representations, safe identification and rejection of invalid, inconsistent or incompatible definitions, applicable initial state from valid definitions, and consistent authoritative validity requirements across authoring and runtime loading.
 
-Approval: [DOC-00098 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7490918254).
-
 ## Declarative Authoring and Conversion
 
 Asterweave shall provide a dedicated, human-readable declarative game authoring language that supports authoring without traditional programming knowledge. The language shall support expressing approved game definition capabilities, including applicable first-party extensions, sufficiently to author complete games without manual JSON editing to fill functional gaps. This includes world definition (locations and connections), entity definition (objects, characters and containers), properties and relationships, interaction configuration, declarative conditions, declarative consequences, narrative, dialogue and choices, progression (objectives, completion and endings), initial conditions, and required engine capabilities and extensions.
@@ -190,8 +178,6 @@ The language shall allow authors to describe game-specific content, conditions, 
 Asterweave shall provide a first-party converter translating the language into canonical JSON game definitions, independently usable without Creator. Creator shall utilize the authoritative converter rather than implement competing conversion behavior. Conversion shall preserve gameplay semantics of valid authored content and successful conversion shall produce conforming canonical definitions. The converter shall identify applicable authoring and conversion errors; failures shall provide actionable diagnostics identifying affected authored content where practicable and shall not represent invalid output as a valid definition. Applicable conversion inputs, outputs and outcomes shall be accessible through documented contracts. The core shall not require the language or converter to execute canonical JSON definitions. Runtime validation remains applicable after conversion.
 
 **Verification expectations:** Demonstrate complete game authoring in the language; conversion without Creator; equivalent directly authored JSON and language-authored gameplay; useful diagnostics for invalid authored content; conforming outputs; Creator reuse of conversion functionality; and execution of converted games without the language or converter.
-
-Approval: [DOC-00098 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491006846).
 
 ## Asterweave Creator
 
@@ -214,11 +200,9 @@ Creator architecture shall address coexistence of authoring approaches without c
 
 Creator shall support interactive testing of authored games using authoritative engine functionality. As applicable first-party host capabilities become available, Creator shall support embedded testing experiences with normal execution and breakpoint-based debugging, including controlled suspension, applicable gameplay state inspection and continuation of execution.
 
-The [Creator Architecture](../architecture/CREATOR_ARCHITECTURE.md) and [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md) elaborate these requirements. Approval: [DOC-00107 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561477734); [DOC-00107 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561679639); [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761); [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982).
+The [Creator Architecture](../architecture/CREATOR_ARCHITECTURE.md) and [Creator Contract](../architecture/contracts/CREATOR_CONTRACT.md) elaborate these requirements.
 
 **Verification expectations:** Demonstrate creating and maintaining a project, complete language-based authoring and, when the graphical enhancement is implemented, complete graphical game authoring, identification and correction of invalid authored information, playtesting and state inspection, authoritative game preparation, preparation of a playable experience using a provided interface and distribution without requiring players to install or run Creator. Applicable workflows preserve canonical definition requirements and gameplay semantics. Demonstrate applicable semantic breakpoint suspension, inspection and continuation and embedded first-party host testing at the applicable delivery scope; see the [Creator Contract verification expectations](../architecture/contracts/CREATOR_CONTRACT.md#verification-expectations).
-
-Approval: [DOC-00098 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491056865).
 
 ## Application Integration
 
@@ -232,13 +216,9 @@ Creator-prepared and independent hosts respect the same applicable validation, s
 
 **Verification expectations:** Demonstrate independent integration without engine modifications, equivalent gameplay across input methods, presentation without competing gameplay logic, host instance management and authoritative persistence, exchange of portable definitions and saves between compatible hosts, common first-party and independent contracts, and offline engine operation notwithstanding optional connected host functionality.
 
-Approval: [DOC-00098 Decision 1.9](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491108463).
-
 **First-party host converters.** Asterweave shall provide first-party host converters supporting its approved player-facing interface capabilities and applicable Creator playtesting and distribution preparation workflows.
 
 First-party and independently developed host converters participate through the common documented integration boundary; the [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md), [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md) and [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md) govern their respective responsibilities. The [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) establishes authored presentation data authority and generic validation. The [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md#author-defined-presentation-parameters) governs language coverage. Applicable Creator playtesting and distribution preparation reuse first-party host converters; independent hosts require neither Creator during gameplay nor first-party converters. See [future integration verification objectives](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
-
-Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
 
 <a name="compilation-and-distribution"></a>
 
@@ -276,9 +256,7 @@ A custom build tool does not require reimplementing every specialist mechanism. 
 
 **Verification expectations:** Demonstrate independent game preparation, Creator reuse of authoritative build functionality, complete core inclusion, explicit extension selection and dependency satisfaction, exclusion of unrelated unselected extensions, required artifact correctness and definition compatibility, equivalent applicable released and source gameplay, recovery and validation of encrypted definitions, independent gameplay without original authoring and development environments, and preservation of applicable offline, portability and dependency requirements. See [Build Tool Contract](../architecture/contracts/BUILD_TOOL_CONTRACT.md#verification-expectations) and [Distribution Contract](../architecture/contracts/DISTRIBUTION_CONTRACT.md#verification-expectations).
 
-Amendment: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) supersedes the identified compilation requirements; unaffected provisions remain applicable.
-
-Approval: [DOC-00098 Decision 1.10](https://github.com/ja-sanborn/asterweave/issues/98#issuecomment-7491152759).
+[ADR-00018](../architecture/decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) supersedes the identified compilation requirements; unaffected provisions remain applicable.
 
 ## Scope Boundaries and Deferred Capabilities
 
@@ -311,7 +289,6 @@ The [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish rela
 - [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Architecture](../architecture/AUTHORING_LANGUAGE_ARCHITECTURE.md)
 - [Authoring Language Contract](../architecture/contracts/AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](../architecture/contracts/CONVERSION_CONTRACT.md)
@@ -321,9 +298,6 @@ The [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md) establish rela
 - [Non-Functional Requirements](NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Documentation Standards](../development/DOCUMENTATION_STANDARDS.md)
-- [DOC-00093 Decision 5.3.3](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7401677740) — approved requirements document responsibilities.
-- [DOC-00093 Decision 5.8.1](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7403127362) — approved Product Overview amendments.
-- [DOC-00098](https://github.com/ja-sanborn/asterweave/issues/98) — approved requirements and development scope.
 - [Central Documentation Index](../../DOC_INDEX.md)
 
 ## Contributors

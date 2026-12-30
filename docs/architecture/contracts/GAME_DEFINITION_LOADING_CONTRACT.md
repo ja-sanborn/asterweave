@@ -20,7 +20,7 @@ This normative foundational contract governs the unified loading boundary outsid
 
 **Canonical convergence.** Successful normalization shall produce the canonical JSON-compatible game definition object model established in Decision 1.1.
 
-**Plain JSON loading.** Plain JSON normalization shall recover the canonical definition object without requiring authoring language conversion or decryption. The [Plain JSON Loading Contract](PLAIN_JSON_LOADING_CONTRACT.md) establishes the initial DEV-00208 standalone operation, duplicate-name and recoverable numeric integrity, structured outcomes and fixed representation-specific budgets; it does not establish complete multi-representation orchestration.
+**Plain JSON loading.** Plain JSON normalization shall recover the canonical definition object without requiring authoring language conversion or decryption. The [Plain JSON Loading Contract](PLAIN_JSON_LOADING_CONTRACT.md) establishes the initial plain JSON normalization standalone operation, duplicate-name and recoverable numeric integrity, structured outcomes and fixed representation-specific budgets; it does not establish complete multi-representation orchestration.
 
 **Language conversion.** Language-based game definition normalization shall utilize the authoritative first-party converter without establishing competing conversion or gameplay semantics.
 
@@ -32,7 +32,7 @@ See the [Conversion Contract](CONVERSION_CONTRACT.md#independent-conversion-and-
 
 **Semantic preservation.** Normalization shall preserve applicable authored content, identities, relationships, rules, initial conditions, capability declarations and compatibility information.
 
-Applicable preservation of unfamiliar conforming authored presentation data is governed by the [Game Definition Contract — Extensible Presentation Configuration](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration) and [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168). Normalization preserves that data across supported representations without introducing host-specific interpretation or relaxing canonical validation. See [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
+Applicable preservation of unfamiliar conforming authored presentation data is governed by the [Game Definition Contract — Extensible Presentation Configuration](GAME_DEFINITION_CONTRACT.md#extensible-presentation-configuration). Normalization preserves that data across supported representations without introducing host-specific interpretation or relaxing canonical validation. See [future integration verification objectives](PUBLIC_ENGINE_API_CONTRACT.md#verification-expectations).
 
 **Explicit declarations.** Normalization shall preserve the explicit capability declaration requirements established in Decision 1.4 and shall not silently repair incomplete canonical definitions.
 
@@ -53,8 +53,6 @@ Applicable preservation of unfamiliar conforming authored presentation data is g
 **Persistence separation.** Game definition loading shall remain distinct from saved-game restoration, which is governed by the approved State Architecture and Saved-Game Contract.
 
 **Implementation deferral.** Concrete loading interfaces, representation identifiers, format detection algorithms, file extensions, parsing mechanisms, conversion algorithms, cryptographic mechanisms and physical component organization remain subsequent detailed design responsibilities except for the approved initial [plain JSON elaboration](PLAIN_JSON_LOADING_CONTRACT.md).
-
-Approval: [DOC-00103 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504792190).
 
 ## Failures and Diagnostics
 
@@ -88,11 +86,7 @@ Approval: [DOC-00103 Decision 1.7](https://github.com/ja-sanborn/asterweave/issu
 
 **Canonical resource limits.** Apply the fixed initial acceptance safeguards defined by the [Game Definition Contract](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) regardless of source representation. Distinguish canonical acceptance resource failures from representation-specific resource failures. These limits do not replace parsing, conversion, decryption, physical acquisition or host security safeguards. The [initial plain JSON safeguards](PLAIN_JSON_LOADING_CONTRACT.md#resource-safeguards) are independent fixed pre-acceptance budgets. Direct object validation is not a hostile-code sandbox.
 
-Approval: [DEV-00202 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/202#issuecomment-7872877733).
-
 Apply the [definition acceptance and integrity obligations](GAME_DEFINITION_CONTRACT.md#definition-acceptance-and-integrity) also to loading and normalization. The engine remains responsible for authoritative acceptance; a successful normalization outcome is not game-instance readiness. Physical resource acquisition and applicable host or tool security remain outside portable engine responsibility.
-
-Approval: [DOC-00103 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504828172).
 
 ## Verification Expectations
 
@@ -103,13 +97,10 @@ Subsequent authorized implementation verification shall address the following ob
 - Demonstrate engine independence from conversion, decryption and physical resource access.
 - Provide appropriate structured diagnostics and protect sensitive information.
 
-Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/issues/103#issuecomment-7504930934).
-
 ## Related Documentation
 
 - [Application Integration Architecture](../APPLICATION_INTEGRATION_ARCHITECTURE.md)
 - [Presentation Contract](PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168)
 - [Authoring Language Contract](AUTHORING_LANGUAGE_CONTRACT.md)
 - [Conversion Contract](CONVERSION_CONTRACT.md)
 - [Authoring Language Architecture](../AUTHORING_LANGUAGE_ARCHITECTURE.md)
@@ -122,7 +113,6 @@ Approval: [DOC-00103 Decision 1.10](https://github.com/ja-sanborn/asterweave/iss
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Technical Contracts](README.md)
-- [DOC-00103](https://github.com/ja-sanborn/asterweave/issues/103)
 
 ## Contributors
 

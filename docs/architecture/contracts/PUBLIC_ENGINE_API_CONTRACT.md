@@ -1,6 +1,6 @@
 # Public Engine API Contract
 
-This normative foundational contract governs public engine integration, structured communication, information access, lifecycle exposure and compatibility. It establishes the approved initial communication data contract below without prescribing concrete callable signatures or transport. The [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](PRESENTATION_CONTRACT.md) govern consuming responsibilities; existing gameplay, state, definition and persistence contracts govern authoritative semantics. Consolidation: [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659).
+This normative foundational contract governs public engine integration, structured communication, information access, lifecycle exposure and compatibility. Its foundational communication requirements do not prescribe a transport; the initial public integration section establishes concrete callable signatures and representations. The [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md) and [Presentation Contract](PRESENTATION_CONTRACT.md) govern consuming responsibilities; existing gameplay, state, definition and persistence contracts govern authoritative semantics.
 
 ## Contents
 
@@ -45,9 +45,6 @@ This normative foundational contract governs public engine integration, structur
 
 **Detailed design.** The initial data contract is established below. Exact callable signatures and diagnostic schemas for subsequent increments, public event representations, serialization mechanisms, transport adapters and presentation mapping mechanisms remain applicable subsequent design or implementation responsibilities.
 
-Approval: [DOC-00105 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506459251).
-
-
 ## Semantic Interaction and Information Access
 
 **Interaction independence.** Engine gameplay capabilities shall remain independent of particular physical input devices, command languages, interface controls and presentation technologies.
@@ -64,9 +61,6 @@ Approval: [DOC-00105 Decision 1.1](https://github.com/ja-sanborn/asterweave/issu
 
 **Accessibility independence.** Public gameplay interaction capabilities shall not unnecessarily restrict alternative accessible input methods or require particular sensory or physical interaction mechanisms.
 
-Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506544014).
-
-
 ## Presentation Information and Disclosure
 
 **Presentation-independent information.** The engine shall expose applicable gameplay information through documented public contracts independently of particular rendering mechanisms, interface layouts and presentation technologies.
@@ -77,10 +71,7 @@ Approval: [DOC-00105 Decision 1.3](https://github.com/ja-sanborn/asterweave/issu
 
 **Information reconciliation.** Public integration contracts shall support obtaining sufficient applicable authoritative gameplay information to establish or reconcile host presentation following relevant gameplay and lifecycle operations.
 
-Approval: [DOC-00105 Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506591735).
-
-
-The approved [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) govern the applicable Look and Move domain information, protected references, outcome and consequence distinctions, authored feedback and permitted disclosure. Public integration shall preserve these distinctions without exposing private definition/state access or inferring actor or destination authority; the approved initial public request and response contract and explicit presentation exposure are established below by DEV-00207. This is approved design, not an implemented public interface.
+The approved [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#initial-world-observation-and-navigation) govern the applicable Look and Move domain information, protected references, outcome and consequence distinctions, authored feedback and permitted disclosure. Public integration shall preserve these distinctions without exposing private definition/state access or inferring actor or destination authority; the approved initial public request and response contract and explicit presentation exposure are established below. The designated source-level public interface implements this bounded contract; broader support requires applicable verification.
 
 ## Lifecycle Operations and Failure Semantics
 
@@ -89,9 +80,6 @@ The approved [initial exploration semantics](GAMEPLAY_INTERACTION_CONTRACT.md#in
 **Lifecycle operation access.** The engine shall expose applicable creation, restart, persistence, restoration, conclusion and release capabilities through documented public integration contracts.
 
 **Failure distinction.** Public integration and host behavior shall preserve applicable distinctions between resource acquisition failures, loading failures, validation failures, unsuccessful authored interactions, engine processing failures, physical storage failures and presentation failures.
-
-Approval: [DOC-00105 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506635032).
-
 
 ## Development-Time Debugging
 
@@ -102,8 +90,6 @@ Asterweave shall support applicable semantic breakpoint locations associated wit
 The engine shall determine supported safe suspension and continuation boundaries, preserving authoritative gameplay semantics and state integrity.
 
 Applicable documented integration shall support normal run and debug execution, breakpoint registration or equivalent configuration, supported suspension outcomes, read-only state inspection and controlled continuation for the intended test instance. Identify supported breakpoint correspondence and distinguish unsupported locations, suspension, failure, unsafe continuation and termination. Do not infer authoritative execution from narrative text. Development-time integration shall preserve the common public boundary, encapsulation, authoritative semantics, lifecycle and portability without requiring Creator or an active debugger during ordinary gameplay. Engine-controlled safe boundaries may be at supported coherent points associated with authored constructs; no suspension at every statement or processing stage is established. See the [State Contract](STATE_CONTRACT.md#debugger-suspension-integrity), [Conversion Contract](CONVERSION_CONTRACT.md#semantic-debugging-correspondence) and [Creator Contract](CREATOR_CONTRACT.md#playtesting-and-semantic-debugging).
-
-Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761).
 
 ## Contract Compatibility and Verification
 
@@ -133,25 +119,19 @@ Approval: [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issu
 
 **Detailed design.** Initial public API versioning and compatibility expressions are established below. Historical version support, deprecation policies, migration mechanisms, platform support matrices, integration test implementations and release-specific support commitments remain subsequent applicable responsibilities.
 
-Approval: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506687454).
-
-
 ## Host Independence and Presentation Data Exposure
 
 **Host independence.** The portable engine shall remain independent of host identities, host implementations, host converters and host-specific presentation semantics.
 
 **Presentation data exposure.** Public engine interfaces shall make applicable authored presentation data available alongside or through association with authoritative gameplay information and outcomes, preserving applicable information disclosure and encapsulation requirements.
 
-Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
-
-
 ## Initial Public Engine Integration
 
-Approved for [DEV-00207](https://github.com/ja-sanborn/asterweave/issues/207): [Decision 1](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163679949); [Decision 2](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8163935622); [Decision 3](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164365971); [Decision 4](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164533872); [Decision 5](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164602629); [Decision 6](https://github.com/ja-sanborn/asterweave/issues/207#issuecomment-8164720050). This bounded development contract elaborates [ADR-00015](../decisions/ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) and [ADR-00016](../decisions/ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md); see [ADR-00032](../decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md). Design approval alone does not establish verification, release or platform support. The designated initial callable interface and concrete representations are specified below.
+This bounded development contract elaborates [ADR-00015](../decisions/ADR-00015_COMMON_PUBLIC_ENGINE_INTEGRATION_BOUNDARY.md) and [ADR-00016](../decisions/ADR-00016_HOST_OWNED_INTEGRATION_AND_PRESENTATION.md); see [ADR-00032](../decisions/ADR-00032_MINIMAL_PUBLIC_ENGINE_INTEGRATION.md). Design approval alone does not establish verification, release or platform support. The designated initial callable interface and concrete representations are specified below.
 
 ### Boundary and instance establishment
 
-Only deliberately designated callable integration mechanisms and their documented data contracts are public. Existing exported definition, composition, state, lifecycle, processor, descriptor, notification and verification interfaces remain internal. Use a narrow boundary delegating to authoritative owners; no mandatory class hierarchy, universal dispatcher, global mutable registry, generalized injection, event bus or sandbox against arbitrary executable code. All applicable communication data are JSON-compatible in-memory records; callable association need not itself serialize. Physical parsing and normalization are DEV-00208, separate from definition acceptance. The approved [standalone plain JSON normalization contract](PLAIN_JSON_LOADING_CONTRACT.md) defines a separate loading operation; no loader export is added to the public engine module.
+Only deliberately designated callable integration mechanisms and their documented data contracts are public. Existing exported definition, composition, state, lifecycle, processor, descriptor, notification and verification interfaces remain internal. Use a narrow boundary delegating to authoritative owners; no mandatory class hierarchy, universal dispatcher, global mutable registry, generalized injection, event bus or sandbox against arbitrary executable code. All applicable communication data are JSON-compatible in-memory records; callable association need not itself serialize. Physical parsing and normalization are external loading responsibilities, separate from definition acceptance. The approved [standalone plain JSON normalization contract](PLAIN_JSON_LOADING_CONTRACT.md) defines a separate loading operation; no loader export is added to the public engine module.
 
 The engine accepts the canonical candidate definition authoritatively, selects trusted supported production descriptors according to accepted declarations, and creates a logical instance without establishing mutable state or initializing resources. Neither host claims of prior validation nor host-provided executable providers authorize acceptance. Reject malformed or incompatible establishment before publishing an instance. Explicit initialization establishes authoritative state before runtime composition; readiness follows successful establishment. Each public association addresses exactly one logical instance and survives restart without reviving retired execution participation, processors, subscriptions or derived information. No raw accepted definition, composition plan, lifecycle controller or state is exposed.
 
@@ -198,9 +178,9 @@ Return a bounded classified outcome, zero placement changes, applicable `informa
 
 ### Independent public API version
 
-Expose protected JSON-compatible `apiVersion: "1.0.0"` before instance establishment. This is an initial development contract version; not an engine release, format version or support claim. Apply the previously approved [Semantic Versioning principle](https://github.com/ja-sanborn/asterweave/issues/200#issuecomment-7755046857): major permits and is required for breaking contractual changes; minor is backward compatible; revision (patch) fixes defects without changing the approved contract or intended semantics.
+Expose protected JSON-compatible `apiVersion: "1.0.0"` before instance establishment. This is an initial development contract version; not an engine release, format version or support claim. Apply the [Versioning Standards](../../development/VERSIONING_STANDARDS.md): major permits and is required for breaking contractual changes; minor is backward compatible; revision (patch) fixes defects without changing the approved contract or intended semantics.
 
-Optional establishment requirement `requiredApiVersion` contains required non-negative integer `major` and optional non-negative integer `minor` (minimum, default zero). Reject malformed/null/extra/coerced values including revision/patch. Omission is allowed but makes no compatibility assertion. Explicit compatibility requires equal major and available minor at least requested minimum; patch-independent. Reject mismatched major or insufficient minor with distinct structured compatibility diagnostics before establishing resources. Do not negotiate, migrate, automatically accept higher majors or repeat requirement per operation. Independently evaluate canonical format, authored definition, capability, host, runtime and lifecycle conditions. Author-defined `gameVersion` remains author-defined; no canonical schema change. No historical API adapters, cross-major support, release/deprecation schedules or broader Foundation release governance established.
+Optional establishment requirement `requiredApiVersion` contains required non-negative integer `major` and optional non-negative integer `minor` (minimum, default zero). Reject malformed/null/extra/coerced values including revision/patch. Omission is allowed but makes no compatibility assertion. Explicit compatibility requires equal major and available minor at least requested minimum; patch-independent. Reject mismatched major or insufficient minor with distinct structured compatibility diagnostics before establishing resources. Do not negotiate, migrate, automatically accept higher majors or repeat requirement per operation. Independently evaluate canonical format, authored definition, capability, host, runtime and lifecycle conditions. Author-defined `gameVersion` remains author-defined; no canonical schema change. No historical API adapters, cross-major support or release/deprecation schedules are established.
 
 ### Illustrative independent consumer exchange
 
@@ -268,11 +248,11 @@ The example uses an already supplied canonical definition; it is not a parser. S
 
 ### Initial increment verification
 
-Trace all 22 DEV-00207 acceptance criteria to public-only independent consumers and contract-derived tests. Cover authoritative acceptance and trusted composition, explicit initialization and lifecycle matrix (including busy, rejected, failed and idempotent release), stable logical association across restart, independent instances, malformed envelopes and admission precedence, all seven semantic classifications where applicable, disclosure-equivalent negative cases, zero-change/self-traversal and no implicit Look, both foundational queries across independent spatial/nonspatial capability combinations, deterministic order, stale opportunity rejection, detached nested data, unfamiliar presentation parameters and recognized-description exclusion, external failure containment, equivalence of semantic requests, API version omission/default/minor/major/malformed/revision independence and separate definition/capability acceptance. Verify portability, native modules, offline operation and zero third-party engine runtime dependencies. Do not create privileged production test interfaces or claim implementation evidence from this design.
+Verify applicable initial public obligations using independent public-only consumers and contract-derived tests. Cover authoritative acceptance and trusted composition, explicit initialization and lifecycle matrix (including busy, rejected, failed and idempotent release), stable logical association across restart, independent instances, malformed envelopes and admission precedence, all seven semantic classifications where applicable, disclosure-equivalent negative cases, zero-change/self-traversal and no implicit Look, both foundational queries across independent spatial/nonspatial capability combinations, deterministic order, stale opportunity rejection, detached nested data, unfamiliar presentation parameters and recognized-description exclusion, external failure containment, equivalence of semantic requests, API version omission/default/minor/major/malformed/revision independence and separate definition/capability acceptance. Verify portability, native modules, offline operation and zero third-party engine runtime dependencies. Do not create privileged production test interfaces or claim implementation evidence from this design.
 
 ## Verification Expectations
 
-These objectives apply to subsequent authorized implementation; they do not establish implemented functionality, executed tests, release or official support. Verify through applicable public interfaces and approved testing standards; no dedicated test-only public API is established.
+These enduring objectives apply to the corresponding implemented capabilities. The [public-only integration suite](../../../tests/publicEngine.test.js) covers the initial source-level boundary; broader persistence, host, converter and platform obligations require verification when implemented. The objectives alone do not establish execution, release or official support. Verify through applicable public interfaces and approved testing standards; no dedicated test-only public API is established.
 
 - V01 — Independent host integration without engine source modifications
 - V02 — Common public contracts for first-party and independent hosts
@@ -300,8 +280,6 @@ These objectives apply to subsequent authorized implementation; they do not esta
 - V24 — Preserve strict gameplay validation alongside extensible presentation data.
 - V25 — Preserve gameplay integrity and applicable information disclosure when presentation conversion fails.
 
-Approvals: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506687454); [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
-
 ## Related Documentation
 
 - [Creator Contract](CREATOR_CONTRACT.md)
@@ -316,7 +294,6 @@ Approvals: [DOC-00105 Decision 1.6](https://github.com/ja-sanborn/asterweave/iss
 - [Functional Requirements](../../requirements/FUNCTIONAL_REQUIREMENTS.md)
 - [Non-Functional Requirements](../../requirements/NON_FUNCTIONAL_REQUIREMENTS.md)
 - [Language and Runtime Standards](../../development/LANGUAGE_RUNTIME_STANDARDS.md)
-- [Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Host Integration Contract](HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](PRESENTATION_CONTRACT.md)
 - [Testing Standards](../../development/TESTING_STANDARDS.md)

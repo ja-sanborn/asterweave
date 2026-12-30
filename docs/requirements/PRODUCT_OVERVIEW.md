@@ -166,7 +166,7 @@ Game definitions, saved state and other externally supplied information are not 
 
 The engine shall expose deliberate, documented public interfaces and data contracts. Internal implementations should be free to evolve without unnecessarily disrupting games and applications that depend upon supported contracts.
 
-Supported public interfaces and data contracts allow games, extensions and applications to use engine capabilities without depending unnecessarily on internal implementation details. Compatibility commitments must be defined and supported by evidence; documentation alone does not guarantee indefinite backward compatibility. Detailed interface and data specifications, versioning, deprecation and migration belong to subsequent approved work.
+Supported public interfaces and data contracts allow games, extensions and applications to use engine capabilities without depending unnecessarily on internal implementation details. Compatibility commitments must be defined and supported by evidence; documentation alone does not guarantee indefinite backward compatibility. Apply the [Versioning Standards](../development/VERSIONING_STANDARDS.md) to independent first-party version domains and the applicable contracts to established compatibility declarations. Further interface and data specifications, domain-specific compatibility details, deprecation and migration belong to subsequent approved work.
 
 ## Game Authoring
 
@@ -208,7 +208,7 @@ Prepared games shall preserve gameplay behavior, platform independence and offli
 
 The standalone Build Tool shall be independently executable and externally invoked by Creator. Authors and integrators supply equivalent configuration through common documented external contracts. Explicit extension selections and compatible artifacts, necessary dependencies and canonical requirements are validated; compilation and minification preserve gameplay semantics, security boundaries and portability. The resulting prepared gameplay foundation does not independently supply a host or player-facing interface.
 
-Approval: [DOC-00106 Decision 1.2.1](https://github.com/ja-sanborn/asterweave/issues/106#issuecomment-7542359969) — supersedes Product Principle 20's physical selective compilation and single-file requirements. See [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md) and [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
+[ADR-00018](../architecture/decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md) supersedes Product Principle 20's physical selective compilation and single-file requirements. See [Build Tool Architecture](../architecture/BUILD_TOOL_ARCHITECTURE.md) and [Distribution Architecture](../architecture/DISTRIBUTION_ARCHITECTURE.md).
 
 Encryption does not establish trust, prevent all modification or guarantee confidentiality in every execution environment. Encryption discourages casual viewing and modification, not deliberate reverse engineering. Specific encryption mechanisms, recovery information, artifact formats and tooling remain subject to detailed design.
 
@@ -226,7 +226,7 @@ A host application provides or coordinates the environment, player interface, in
 
 Creator is intended to offer selected player-facing interface and presentation options so authors can prepare playable experiences without developing their own host applications. HTML-based interfaces are a potential initial approach, not a mandatory technology. Interfaces prepared through Creator are intended to operate independently of Creator during gameplay and must respect the same engine boundaries and contracts as independently developed applications.
 
-Applicable first-party host converters support these workflows. Independently developed host converters may interpret author-defined presentation parameters without changes to the portable engine. Canonical JSON is the sole authored game configuration authority; host-specific data is preserved without engine interpretation. The [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md) and [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md) explain the distinction from the authoritative language converter. Approval: [DOC-00105 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506850168).
+Applicable first-party host converters support these workflows. Independently developed host converters may interpret author-defined presentation parameters without changes to the portable engine. Canonical JSON is the sole authored game configuration authority; host-specific data is preserved without engine interpretation. The [Application Integration Architecture](../architecture/APPLICATION_INTEGRATION_ARCHITECTURE.md) and [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md) explain the distinction from the authoritative language converter.
 
 Integrators may instead create their own hosts and UI/UX using documented engine contracts. They remain responsible for their execution environments, platform integrations and presentation. Optional network-dependent experiences, such as a Discord integration, may require connectivity to use that particular application; this does not introduce connectivity dependencies into the portable engine or change its offline-first requirements.
 
@@ -252,7 +252,6 @@ Normalization does not establish trust or remove applicable validation, compatib
 - [Public Engine API Contract](../architecture/contracts/PUBLIC_ENGINE_API_CONTRACT.md)
 - [Host Integration Contract](../architecture/contracts/HOST_INTEGRATION_CONTRACT.md)
 - [Presentation Contract](../architecture/contracts/PRESENTATION_CONTRACT.md)
-- [DOC-00105 Decision 1.8](https://github.com/ja-sanborn/asterweave/issues/105#issuecomment-7506907659)
 - [Asterweave Product Glossary](GLOSSARY.md)
 - [Central Documentation Index](../../DOC_INDEX.md)
 - [Requirements Documentation](README.md)

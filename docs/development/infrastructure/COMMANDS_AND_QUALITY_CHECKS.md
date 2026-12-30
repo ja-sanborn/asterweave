@@ -237,9 +237,8 @@ npm run test:coverage
 #### Focused File, Directory, Multiple Files and Name Selection
 
 ```sh
-node --test --test-isolation=process --test-reporter=spec tests/infrastructure/configuration.test.js
-node --test --test-isolation=process --test-reporter=spec "tests/infrastructure/**/*.test.js"
-node --test --test-isolation=process --test-reporter=spec --test-name-pattern="C01" tests/infrastructure/configuration.test.js
+node --test --test-isolation=process --test-reporter=spec tests/configuration.test.js
+node --test --test-isolation=process --test-reporter=spec --test-name-pattern="C01" tests/configuration.test.js
 ```
 
 When multiple actual test files exist, supply their repository-relative paths as distinct arguments. The maintained infrastructure inventory currently contains one test file; do not name nonexistent files as executable examples.
@@ -260,7 +259,7 @@ node --test --test-isolation=process --experimental-test-coverage --test-coverag
 #### Applicable Native Syntax and Git Diagnostics
 
 ```sh
-node --check tests/infrastructure/configuration.test.js
+node --check tests/configuration.test.js
 git diff --check
 git diff --cached --check
 git diff --check BASE_SHA HEAD_SHA
@@ -278,7 +277,7 @@ Select complementary verification methods according to the applicable approved r
 
 ### Maintained Smoke-test Resources
 
-Maintain `tests/infrastructure/configuration.test.js` and applicable directory documentation. [Decision 85.10](https://github.com/ja-sanborn/asterweave/issues/85#issuecomment-7367029140) retires the two synthetic tooling resources and cases T01–T06, preserving the historical bootstrap evidence and all unaffected requirements.
+Maintain `tests/configuration.test.js` and applicable directory documentation. The approved infrastructure maintenance policy retires the two synthetic tooling resources and cases T01–T06, preserving the historical bootstrap evidence and all unaffected requirements.
 
 Preserve the approved responsibility-oriented test organization, naming conventions and local supporting resource boundaries.
 
@@ -296,7 +295,7 @@ Reconcile affected verification expectations with subsequent explicitly approved
 
 ### Native Tooling Verification
 
-The six synthetic native tooling cases T01–T06 established native ES module execution, strict assertions, asynchronous completion, independently controlled mutable resources, native mocking, temporal control and resource lifecycle behavior during [ARCH-00068](https://github.com/ja-sanborn/asterweave/issues/68). Their recurring retention and execution requirements are superseded by Decision 85.10.
+The six synthetic native tooling cases T01–T06 established native ES module execution, strict assertions, asynchronous completion, independently controlled mutable resources, native mocking, temporal control and resource lifecycle behavior during the initial infrastructure establishment. They are not recurring requirements.
 
 Preserve native testing capability. Perform relevant tooling compatibility verification when material runtime or tooling changes warrant it, using independently justified expectations and actual observable results. Preserve applicable failure propagation, discovery, isolation, restoration and evidence requirements.
 
@@ -304,7 +303,7 @@ Do not represent synthetic tooling scenarios as implemented engine functionality
 
 ### Synthetic Supporting Resources
 
-The synthetic test-only native ES module used during initial infrastructure establishment is retired under Decision 85.10; preserve its historical purpose and evidence in ARCH-00068.
+The synthetic test-only native ES module used during initial infrastructure establishment is retired; preserve its historical purpose and evidence in the development records.
 
 Maintain only synthetic supporting resources necessary for applicable approved verification responsibilities. Preserve applicable coding, documentation, licensing and attribution requirements.
 
@@ -312,13 +311,13 @@ Do not establish production dependencies on test-only implementation or include 
 
 ### Intended Test Inventory
 
-Maintain the four principal configuration verification cases C01 through C04. The original ten-case inventory, including T01–T06, remains historical evidence of ARCH-00068; the recurring synthetic cases are retired under Decision 85.10.
+Maintain the four principal configuration verification cases C01 through C04. The original ten-case inventory, including T01–T06, remains historical development evidence; the recurring synthetic cases are retired.
 
 Reconcile actual discovered and executed test identities, applicable subtests, completion results and omissions against the intended verification responsibilities.
 
 Do not treat principal case inventory as an arbitrary mandatory minimum test count or assume that native reported totals exclude nested verification structures.
 
-Consult the [Infrastructure Tests README](../../../tests/infrastructure/README.md) for the maintained principal cases and local resources. Temporary initial probe implementation, workflow revisions, evidence retrieval and results belong in ARCH-00068. They are not ordinary recurring test responsibilities.
+Consult the [Tests README](../../../tests/README.md) for the maintained principal cases and local resources. Temporary initial probe implementation, workflow revisions, evidence retrieval and results belong in the historical development records. They are not ordinary recurring test responsibilities.
 
 ## Coding, Formatting and Quality Verification
 
@@ -358,7 +357,7 @@ Do not treat syntax verification as a substitute for applicable executable tests
 
 ### Initial Syntax Verification Inventory
 
-The initial three-resource native syntax verification inventory and its actual execution evidence remain in ARCH-00068. The current maintained infrastructure JavaScript inventory is `tests/infrastructure/configuration.test.js`.
+The initial three-resource native syntax verification inventory and its actual execution evidence remain in the historical development records. The current maintained infrastructure JavaScript inventory is `tests/configuration.test.js`.
 
 Perform applicable native syntax verification and preserve actual execution evidence for each intended resource.
 

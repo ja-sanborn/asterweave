@@ -151,9 +151,6 @@ test('authored properties, initial conditions and presentation remain unchanged'
     const before = createSpatialDefinition();
     const box = findObjectById(definition, 'Box_1');
     const player = findObjectById(definition, 'Visitor');
-    const simulatedState = { locationId: player.initialConditions.locationId };
-
-    simulatedState.locationId = 'Path';
 
     assert.equal(player.initialConditions.locationId, 'Gate');
     assert.equal(box.name, 'Box');
@@ -188,12 +185,10 @@ test('lookup uses authored identity, not names or cached runtime identity', () =
     assert.deepEqual(selectObjectsByRole(definition, 'character'), [replacement]);
 });
 
-test('non-spatial content and independent capability declarations require no placeholders', () => {
+test('non-spatial content requires no placeholders', () => {
     const definition = freezeData(createNonSpatialDefinition());
-    const moveOnly = { ...createSpatialDefinition(), requiredCapabilities: ['move'] };
 
     assert.deepEqual(definition.requiredCapabilities, []);
-    assert.deepEqual(moveOnly.requiredCapabilities, ['move']);
     assert.deepEqual(definition.formatVersion, { major: 1 });
     assert.equal(Object.hasOwn(definition, 'metadata'), false);
     assert.equal(Object.hasOwn(definition, 'presentation'), false);
@@ -214,4 +209,33 @@ test('fresh reference definitions and lookups are isolated and repeatable', () =
     assert.deepEqual(second.objects[6].presentation.illustration.palette, ['brown', 'gold']);
     assert.strictEqual(findObjectById(second, 'Box_1'), second.objects[6]);
     assert.strictEqual(findObjectById(second, 'Box_1'), second.objects[6]);
+});
+
+test('passive model operations reject accessors without invoking them', () => {
+    let calls = 0;
+    const getter = () => { calls += 1; return 'Target'; };
+    const object = { id: 'Target', roles: ['object'] };
+    const objects = Object.defineProperty([], '0', { get: getter });
+    const roles = Object.defineProperty([], '0', { get: getter });
+    const withGetter = key => Object.defineProperty({}, key, { get: getter });
+    for (const inspect of [
+        () => getObjects(withGetter('objects')),
+        () => getObjects({ objects }),
+        () => findObjectById({ objects: [withGetter('id')] }, 'Target'),
+        () => hasRole(withGetter('roles'), 'object'),
+        () => hasRole({ roles }, 'object'),
+        () => selectObjectsByRole({ objects: [withGetter('roles')] }, 'object'),
+        () => resolveReference({ objects: [withGetter('id')] }, 'Target'),
+        () => getObjects({ objects: Array(1) }),
+        () => hasRole({ roles: Array(1) }, 'object'),
+    ]) {
+        assert.throws(inspect, TypeError);
+    }
+    assert.equal(calls, 0);
+
+    const authored = Object.defineProperty([object], 'slice', { get: getter });
+    const declared = Object.defineProperty(['object'], 'includes', { get: getter });
+    assert.strictEqual(getObjects({ objects: authored })[0], object);
+    assert.equal(hasRole({ roles: declared }, 'object'), true);
+    assert.equal(calls, 0);
 });

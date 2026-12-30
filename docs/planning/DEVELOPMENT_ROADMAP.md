@@ -23,17 +23,15 @@ This roadmap identifies approved planning direction and references established d
 
 ## Planning Baseline and Principles
 
-The initial roadmap is grounded in the reconciled foundational documentation baseline at [1dac01f749ecf9e7968a659e4406134138dd6669](https://github.com/ja-sanborn/asterweave/commit/1dac01f749ecf9e7968a659e4406134138dd6669), established by [DOC-00118](https://github.com/ja-sanborn/asterweave/issues/118). The [approved planning handoff](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7564635220) identifies the applicable baseline, evidence and limitations. Historical decisions do not independently establish current requirements; apply explicit supersession, including [ADR-00018](../architecture/decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md).
+The roadmap follows the current foundational requirements, architecture, contracts and ADRs. Historical decisions do not independently establish current requirements; apply explicit supersession, including [ADR-00018](../architecture/decisions/ADR-00018_PRECOMPILED_MODULAR_ENGINE_DISTRIBUTION.md).
 
-Follow the capability-driven development organization established by [DOC-00108](https://github.com/ja-sanborn/asterweave/issues/108). Use architectural responsibilities to establish coverage and representative product experiences to demonstrate outcomes. Prefer incremental capability integration over isolated subsystem completion or broad simultaneous development. Develop the portable engine, applicable canonical definitions, authoritative state, gameplay behavior and public integration together from the earliest executable increment. Expand the working product without silently weakening approved contracts or earlier verified behavior.
+Follow the capability-driven development organization. Use architectural responsibilities to establish coverage and representative product experiences to demonstrate outcomes. Prefer incremental capability integration over isolated subsystem completion or broad simultaneous development. Develop the portable engine, applicable canonical definitions, authoritative state, gameplay behavior and public integration together from the earliest executable increment. Expand the working product without silently weakening approved contracts or earlier verified behavior.
 
-The core must ultimately support a complete basic text-based interactive fiction game with a compatible host and authored definition, without optional extensions or additional game-specific engine code. The approved minimum includes all 21 semantic gameplay actions and eight foundational narrative capabilities. An early executable subset does not redefine that minimum. Equivalent interactions use the same authoritative gameplay behavior, independently of presentation.
+The core must ultimately support a complete basic text-based interactive fiction game with a compatible host and authored definition, without optional extensions or additional game-specific engine code. The approved minimum includes all [minimum semantic gameplay actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics) and eight foundational narrative capabilities. An early executable subset does not redefine that minimum. Equivalent interactions use the same authoritative gameplay behavior, independently of presentation.
 
 Preserve direct JSON authoring, independently usable conversion and game preparation, and independent host integration. Creator progressively reuses these capabilities; it does not become a gameplay prerequisite. Sample games demonstrate generic engine behavior rather than dictate it.
 
-Planning approval: [Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7565207433) and [Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7565277958).
-
-The established backlog follows [DOC-00110 Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7573664555), [DOC-00110 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7573869152) and [DOC-00110 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7602391429), with verified creation and reconciliation under [DOC-00110 Decision 2.2](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7603469041). The native Theme hierarchy supersedes the original informal-only grouping. [DOC-00110 Decision 3.1](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7604584787) authorizes reconciliation of this roadmap with that established backlog. Apply the integrated [Theme governance](../development/ISSUE_MANAGEMENT.md) and [verified Foundation closure return](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7604462840).
+Native Theme organization and direct issue dependencies govern the actionable backlog; see [Issue Management](../development/ISSUE_MANAGEMENT.md).
 
 ## Development Areas
 
@@ -43,7 +41,7 @@ The following areas collectively account for the approved product scope. Their i
 | --- | --- |
 | DA-01 — Core Engine Foundations | Establish the portable, independently usable core, component collaboration, composition, lifecycle, integrity boundaries and foundational execution. |
 | DA-02 — Game Definitions, Validation and Loading | Establish canonical JSON definitions, authoritative validity requirements, compatibility and unified normalization of supported representations. Preserve direct JSON authoring. |
-| DA-03 — World and Gameplay Mechanics | Establish worlds, locations, entities, relationships, declarative rules, conditions and consequences, and all 21 approved minimum core semantic gameplay actions. |
+| DA-03 — World and Gameplay Mechanics | Establish worlds, locations, entities, relationships, declarative rules, conditions and consequences, and all [minimum semantic gameplay actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics). |
 | DA-04 — Narrative, Dialogue and Progression | Establish all eight approved foundational narrative capabilities, including conditional storytelling, branching, dialogue, choices, objectives and completion conditions, within the core. |
 | DA-05 — State Management and Persistence | Establish authoritative state, instance isolation, controlled mutation, consistency, deterministic semantics, portable differential saved games and restoration. Integrate state from the beginning. |
 | DA-06 — First-Party Engine Extensions | Establish optional extension participation, dependency handling, collaboration and augmentation of authoritative behavior. Demonstrate composition without compromising core independence or filling gaps in mandatory core functionality. |
@@ -55,8 +53,6 @@ The following areas collectively account for the approved product scope. Their i
 | DA-12 — Sample Games and Reference Experiences | Establish representative authored games and integration examples demonstrating supported capabilities and enabling learning, without committing to particular games or game-specific engine requirements. |
 
 The [System Architecture](../architecture/SYSTEM_ARCHITECTURE.md) governs all areas. The architecture index and technical contracts establish applicable responsibilities and boundaries. The principal architecture coverage is engine (DA-01, DA-06), gameplay (DA-03, DA-04), state (DA-05), game definitions (DA-02), authoring (DA-08), application integration (DA-07, DA-09), Build Tool (DA-10), distribution (DA-09, DA-10) and Creator (DA-11). DA-12 demonstrates the applicable capabilities across areas.
-
-Approved coverage: [Decision 1.2](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7565277958).
 
 ## Cross-Cutting Engineering Considerations
 
@@ -76,7 +72,7 @@ Apply the nine non-functional requirement domains throughout applicable developm
 
 Use finalized ECMAScript, native ES modules and the approved Node.js 26.x LTS development direction in accordance with the [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md). Evaluate and obtain approval for applicable supporting application and development dependencies. The engine must not inherently depend on the development runtime.
 
-Apply existing development, coding, testing, documentation, security, licensing and contribution standards. Dedicated enabling work may be justified, but does not reopen completed infrastructure decisions. Preserve the [EPIC-00053 handoff](https://github.com/ja-sanborn/asterweave/issues/53#issuecomment-7383961727), including canceled permanent CI infrastructure and deferred CodeQL integration.
+Apply existing development, coding, testing, documentation, security, licensing and contribution standards. Dedicated enabling work may be justified, but does not reopen completed infrastructure decisions. Apply [Automated Verification](../development/infrastructure/AUTOMATED_VERIFICATION.md) for permanent automated testing and CodeQL.
 
 ## Planning Dependencies and Recommended Sequencing
 
@@ -135,21 +131,19 @@ Favor focused sequential development for the single-maintainer, AI-assisted proj
 
 | Theme | Preferred Epic Sequence |
 | --- | --- |
-| [THEME-00129 — Engine Foundations](https://github.com/ja-sanborn/asterweave/issues/129) | [EPIC-00136](https://github.com/ja-sanborn/asterweave/issues/136)–[EPIC-00138](https://github.com/ja-sanborn/asterweave/issues/138) |
-| [THEME-00130 — Core Gameplay](https://github.com/ja-sanborn/asterweave/issues/130) | [EPIC-00139](https://github.com/ja-sanborn/asterweave/issues/139)–[EPIC-00145](https://github.com/ja-sanborn/asterweave/issues/145) |
-| [THEME-00131 — Engine Extensibility](https://github.com/ja-sanborn/asterweave/issues/131) | [EPIC-00146](https://github.com/ja-sanborn/asterweave/issues/146)–[EPIC-00147](https://github.com/ja-sanborn/asterweave/issues/147) |
-| [THEME-00132 — Scripting Language and Conversion](https://github.com/ja-sanborn/asterweave/issues/132) | [EPIC-00148](https://github.com/ja-sanborn/asterweave/issues/148)–[EPIC-00150](https://github.com/ja-sanborn/asterweave/issues/150) |
-| [THEME-00133 — Build Tool and Game Loading](https://github.com/ja-sanborn/asterweave/issues/133) | [EPIC-00151](https://github.com/ja-sanborn/asterweave/issues/151)–[EPIC-00154](https://github.com/ja-sanborn/asterweave/issues/154) |
-| [THEME-00134 — Player Applications and Distribution](https://github.com/ja-sanborn/asterweave/issues/134) | [EPIC-00155](https://github.com/ja-sanborn/asterweave/issues/155)–[EPIC-00156](https://github.com/ja-sanborn/asterweave/issues/156) |
-| [THEME-00135 — Asterweave Creator](https://github.com/ja-sanborn/asterweave/issues/135) | [EPIC-00157](https://github.com/ja-sanborn/asterweave/issues/157)–[EPIC-00164](https://github.com/ja-sanborn/asterweave/issues/164) |
+| [THEME-00129 — Engine Foundations](https://github.com/ja-sanborn/asterweave/issues/129) | core engine execution → canonical game definitions and validation → declarative gameplay rules and state |
+| [THEME-00130 — Core Gameplay](https://github.com/ja-sanborn/asterweave/issues/130) | world exploration → possession and containment → interactive objects → narrative and choice-based gameplay → characters and dialogue → game progression and completion → saved games and restoration |
+| [THEME-00131 — Engine Extensibility](https://github.com/ja-sanborn/asterweave/issues/131) | optional engine composition → extension gameplay integration |
+| [THEME-00132 — Scripting Language and Conversion](https://github.com/ja-sanborn/asterweave/issues/132) | declarative world authoring → declarative gameplay authoring → declarative narrative authoring |
+| [THEME-00133 — Build Tool and Game Loading](https://github.com/ja-sanborn/asterweave/issues/133) | engine release artifacts → encrypted game definitions and recovery → the Asterweave Build Tool → unified game definition loading |
+| [THEME-00134 — Player Applications and Distribution](https://github.com/ja-sanborn/asterweave/issues/134) | first-party player applications → complete game distribution |
+| [THEME-00135 — Asterweave Creator](https://github.com/ja-sanborn/asterweave/issues/135) | Creator project management and script editing → Creator validation and script playtesting → Creator embedded player testing → Creator semantic debugging → Creator Build Tool integration → Creator graphical world designer → Creator graphical gameplay authoring → Creator graphical narrative authoring |
 
-Within each range, follow the approved ascending epic order. Complete the JSON-based core before supporting products; establish optional extension capabilities, then standalone scripting-language authoring and conversion before the Build Tool. For game preparation and loading, establish release artifacts ([EPIC-00151](https://github.com/ja-sanborn/asterweave/issues/151)), reusable encrypted definition preparation and recovery ([EPIC-00152](https://github.com/ja-sanborn/asterweave/issues/152)), standalone Build Tool preparation ([EPIC-00153](https://github.com/ja-sanborn/asterweave/issues/153)) and unified loading ([EPIC-00154](https://github.com/ja-sanborn/asterweave/issues/154)) in that preferred order. Establish first-party player applications and complete distribution, then Creator.
+Within each Theme, follow the listed capability order. Complete the JSON-based core before supporting products; establish optional extension capabilities, then standalone scripting-language authoring and conversion before the Build Tool. For game preparation and loading, establish release artifacts (engine release artifacts), reusable encrypted definition preparation and recovery (encrypted game definitions and recovery), standalone Build Tool preparation (the Asterweave Build Tool) and unified loading (unified game definition loading) in that preferred order. Establish first-party player applications and complete distribution, then Creator.
 
 Progress from directly authored plain JSON gameplay to encrypted JSON loading and subsequently direct unencrypted script loading. Standalone script conversion precedes the Build Tool, but direct script loading is a later loading capability. Normalize supported representations outside the portable core, which consumes validated canonical JSON-compatible definitions.
 
 The six capability-level groupings above continue to describe coordinated development and overlap opportunities, not whole-epic completion gates or an alternative execution order. Change the preferred sequence only through applicable approved decisions; actual prerequisites, available contracts and bounded integrated increments govern readiness.
-
-Approved epic order and relationships: [DOC-00110 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7573869152); native Theme organization: [DOC-00110 Decision 2.1](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7602391429).
 
 ### Coordinated and Overlapping Development
 
@@ -169,11 +163,9 @@ Creator externally invokes the standalone Build Tool and reuses applicable autho
 
 For each increment, establish bounded scope, resolve applicable detailed design, implement and integrate the capability, verify behavior and applicable contracts, and demonstrate and document outcomes. Preserve earlier verified behavior and expand applicable contract coverage without weakening obligations. Resolve material requirements or contract amendments through the applicable Design approval process. Do not undertake speculative detailed design or proceed without sufficient approved requirements.
 
-Approved relationships and progression: [Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7565383407).
-
 ## Capability Milestones
 
-All twelve capability milestones are planned outcomes at this baseline. Their identifiers do not establish native milestones, version numbers, fixed delivery phases or release commitments. Principal area and epic mappings are nonexclusive. Milestones may span multiple epics, and a single epic may contribute to multiple milestones. The linked principal epics identify development contributions, not an exhaustive list of prerequisites, additional acceptance criteria, closure gates or evidence of achievement. Apply the existing capability prerequisites and applicable upstream capabilities.
+The twelve capability milestones define intended outcomes, not claims of current achievement. Their identifiers do not establish native milestones, version numbers, fixed delivery phases or release commitments. Principal area and epic mappings are nonexclusive. Milestones may span multiple epics, and a single epic may contribute to multiple milestones. The named principal epic capabilities identify development contributions, not an exhaustive list of prerequisites, additional acceptance criteria, closure gates or evidence of achievement. Apply the existing capability prerequisites and applicable upstream capabilities.
 
 ### Engine and Gameplay
 
@@ -181,7 +173,7 @@ All twelve capability milestones are planned outcomes at this baseline. Their id
 
 Primary areas: DA-01, DA-02, DA-03, DA-05, DA-07.
 
-Principal epics: [EPIC-00136](https://github.com/ja-sanborn/asterweave/issues/136).
+Principal epics: core engine execution.
 
 A small directly authored JSON game executes through the portable core using a compatible host or verification harness. Demonstrate bounded canonical definition validation, independent instance creation, supported interactions, authorized state changes and structured outcomes through the public integration boundary.
 
@@ -189,15 +181,15 @@ A small directly authored JSON game executes through the portable core using a c
 
 Primary areas: DA-01, DA-02, DA-03, DA-04, DA-05, DA-07.
 
-Principal epics: [EPIC-00136](https://github.com/ja-sanborn/asterweave/issues/136)–[EPIC-00144](https://github.com/ja-sanborn/asterweave/issues/144).
+Principal epics: core engine execution → canonical game definitions and validation → declarative gameplay rules and state → world exploration → possession and containment → interactive objects → narrative and choice-based gameplay → characters and dialogue → game progression and completion.
 
-Demonstrate all 21 minimum semantic gameplay actions and eight foundational narrative capabilities, authored worlds, conditions, consequences and progression, complete basic text-based games without optional extensions or additional game-specific engine code, and representative choice-based and hybrid gameplay. This is the complete approved minimum core capability commitment, distinct from CM-01.
+Demonstrate all [minimum semantic gameplay actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics) and eight foundational narrative capabilities, authored worlds, conditions, consequences and progression, complete basic text-based games without optional extensions or additional game-specific engine code, and representative choice-based and hybrid gameplay. This is the complete approved minimum core capability commitment, distinct from CM-01.
 
 **CM-03 — Reliable and Persistent Gameplay**
 
 Primary areas: DA-01, DA-02, DA-05, DA-07.
 
-Principal epics: [EPIC-00136](https://github.com/ja-sanborn/asterweave/issues/136), [EPIC-00138](https://github.com/ja-sanborn/asterweave/issues/138), [EPIC-00145](https://github.com/ja-sanborn/asterweave/issues/145).
+Principal epics: core engine execution, declarative gameplay rules and state, saved games and restoration.
 
 Demonstrate independent instance isolation, preservation of authored definitions, applicable state consistency and failure integrity, reproducible behavior under equivalent conditions, canonical differential saved-game production and restoration, safe rejection of invalid or incompatible saved data and exchange between compatible hosts.
 
@@ -205,7 +197,7 @@ Demonstrate independent instance isolation, preservation of authored definitions
 
 Primary areas: DA-01, DA-05, DA-06.
 
-Principal epics: [EPIC-00146](https://github.com/ja-sanborn/asterweave/issues/146)–[EPIC-00147](https://github.com/ja-sanborn/asterweave/issues/147).
+Principal epics: optional engine composition → extension gameplay integration.
 
 Demonstrate independent core operation, explicit optional first-party extension participation and dependency handling, authoritative behavior reuse, applicable extension lifecycle and state integrity, and inclusion or exclusion of optional capabilities without unrelated failures.
 
@@ -215,7 +207,7 @@ Demonstrate independent core operation, explicit optional first-party extension 
 
 Primary areas: DA-05, DA-07.
 
-Principal epics: [EPIC-00136](https://github.com/ja-sanborn/asterweave/issues/136)–[EPIC-00147](https://github.com/ja-sanborn/asterweave/issues/147) as applicable.
+Principal epics: core engine execution → canonical game definitions and validation → declarative gameplay rules and state → world exploration → possession and containment → interactive objects → narrative and choice-based gameplay → characters and dialogue → game progression and completion → saved games and restoration → optional engine composition → extension gameplay integration as applicable.
 
 Demonstrate independent compatible application integration without engine source modification, structured requests, responses and authoritative outcomes, equivalent gameplay across applicable input methods, external presentation and platform services, and appropriate validation, failure handling and state encapsulation.
 
@@ -223,7 +215,7 @@ Demonstrate independent compatible application integration without engine source
 
 Primary areas: DA-02, DA-08.
 
-Principal epics: [EPIC-00148](https://github.com/ja-sanborn/asterweave/issues/148)–[EPIC-00150](https://github.com/ja-sanborn/asterweave/issues/150).
+Principal epics: declarative world authoring → declarative gameplay authoring → declarative narrative authoring.
 
 Demonstrate complete game authoring using supported declarative constructs, independent conversion to conforming canonical JSON, equivalent directly authored JSON and language-authored gameplay, meaningful authoring and conversion diagnostics, and execution of converted games without requiring Creator or the converter.
 
@@ -231,7 +223,7 @@ Demonstrate complete game authoring using supported declarative constructs, inde
 
 Primary areas: DA-07, DA-09.
 
-Principal epics: [EPIC-00155](https://github.com/ja-sanborn/asterweave/issues/155).
+Principal epics: first-party player applications.
 
 Demonstrate playable authored experiences through provided player-facing interfaces and applicable first-party host converters using the same public engine contracts as independent integrators. Verify interpretation of applicable presentation configuration, host-owned interaction and platform services, absence of competing gameplay logic, and applicable usability and accessibility.
 
@@ -241,7 +233,7 @@ Demonstrate playable authored experiences through provided player-facing interfa
 
 Primary areas: DA-02, DA-06, DA-10.
 
-Principal epics: [EPIC-00151](https://github.com/ja-sanborn/asterweave/issues/151)–[EPIC-00153](https://github.com/ja-sanborn/asterweave/issues/153).
+Principal epics: engine release artifacts → encrypted game definitions and recovery → the Asterweave Build Tool.
 
 Demonstrate independent standalone Build Tool preparation of a host-independent gameplay foundation using compatible precompiled release artifacts. Verify complete minified core inclusion, separate selected extension artifacts and necessary dependencies, exclusion of unrelated unselected extensions, a separate encrypted canonical JSON definition, applicable recovery and validation, and equivalent source and released gameplay semantics.
 
@@ -249,7 +241,7 @@ Demonstrate independent standalone Build Tool preparation of a host-independent 
 
 Primary areas: DA-02, DA-07, DA-09, DA-10.
 
-Principal epics: [EPIC-00152](https://github.com/ja-sanborn/asterweave/issues/152)–[EPIC-00156](https://github.com/ja-sanborn/asterweave/issues/156) with applicable upstream artifacts.
+Principal epics: encrypted game definitions and recovery → the Asterweave Build Tool → unified game definition loading → first-party player applications → complete game distribution with applicable upstream artifacts.
 
 Demonstrate a complete prepared game using appropriate engine artifacts, host, applicable loader and required resources. Verify encrypted definition recovery, validated execution and actual offline gameplay in applicable compatible environments, without inherent dependence on Creator, the Build Tool, the development runtime or source repository. Substantiate applicable compatibility and distribution claims.
 
@@ -259,7 +251,7 @@ Demonstrate a complete prepared game using appropriate engine artifacts, host, a
 
 Primary areas: DA-08, DA-11.
 
-Principal epics: [EPIC-00157](https://github.com/ja-sanborn/asterweave/issues/157)–[EPIC-00158](https://github.com/ja-sanborn/asterweave/issues/158).
+Principal epics: Creator project management and script editing → Creator validation and script playtesting.
 
 Demonstrate project creation, opening, modification and saving; complete language-based authoring; reuse of authoritative conversion and validation; meaningful diagnostics; interactive script testing using isolated engine instances; and applicable gameplay state inspection.
 
@@ -267,7 +259,7 @@ Demonstrate project creation, opening, modification and saving; complete languag
 
 Primary areas: DA-07, DA-08, DA-09, DA-10, DA-11.
 
-Principal epics: [EPIC-00159](https://github.com/ja-sanborn/asterweave/issues/159)–[EPIC-00161](https://github.com/ja-sanborn/asterweave/issues/161).
+Principal epics: Creator embedded player testing → Creator semantic debugging → Creator Build Tool integration.
 
 Demonstrate embedded testing using actual applicable first-party hosts, normal execution and source-aware semantic breakpoint debugging with safe suspension, inspection and continuation, explicit extension and compatible release selection, external Build Tool invocation, and preparation of independently playable distributions. Preserve applicable authored information, isolated test state and authoritative execution semantics.
 
@@ -275,7 +267,7 @@ Demonstrate embedded testing using actual applicable first-party hosts, normal e
 
 Primary areas: DA-08, DA-11.
 
-Principal epics: [EPIC-00162](https://github.com/ja-sanborn/asterweave/issues/162)–[EPIC-00164](https://github.com/ja-sanborn/asterweave/issues/164).
+Principal epics: Creator graphical world designer → Creator graphical gameplay authoring → Creator graphical narrative authoring.
 
 This is an approved future enhancement, not an initial Creator prerequisite. Demonstrate complete graphical authoring, graphical creation and modification of applicable game elements, valid property and relationship editing, controlled transformation of the same authoritative declarative script, preservation of unaffected authored information, sequential graphical and language editing, and reuse of conversion, validation and playtesting capabilities.
 
@@ -284,8 +276,6 @@ This is an approved future enhancement, not an initial Creator prerequisite. Dem
 Use the approved capability-level prerequisites to guide milestone progression. Persistence and extension capabilities can mature alongside foundational gameplay; language authoring, first-party hosts and game preparation can overlap where applicable capabilities are available. Initial Creator authoring and playtesting may be demonstrated before complete player-facing distribution. No milestone number or recommended progression establishes a mandatory whole-area or whole-milestone completion gate.
 
 DA-12 contributes throughout applicable milestones: a small directly authored game, foundational text adventure, branching and hybrid experiences, save and restoration examples, optional capability demonstrations, equivalent JSON and language experiences, compatible host integration, independently playable prepared games, and Creator authoring, testing and preparation. These are illustrative demonstration categories, not specific games or required genres or mechanics. Reuse cohesive reference resources when beneficial.
-
-Approved milestones: [Decision 1.4](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7565487456).
 
 ## Milestone Achievement and Evidence
 
@@ -318,7 +308,7 @@ Capability achievement is not release readiness. Release versioning, availabilit
 | DA-11 | CM-10–12 |
 | DA-12 | Throughout applicable milestones |
 
-The approved high-level coverage and established epic allocation account for the major product domains and all nine cross-cutting non-functional requirement domains. No major approved product domain or planning-blocking deficiency was identified as unresolved in the scoped foundational, roadmap and epic planning reviews. The approved epic coverage reconciliation under [DOC-00110 Decision 1.3](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7573869152) retains all twelve areas and milestones, all 21 minimum core semantic actions, eight foundational narrative capabilities, cross-cutting quality obligations and reference experiences. This is planning coverage, not detailed design, implementation verification or evidence of capability achievement.
+The approved high-level coverage and established epic allocation account for the major product domains and all nine cross-cutting non-functional requirement domains. No major approved product domain or planning-blocking deficiency was identified as unresolved in the scoped foundational, roadmap and epic planning reviews. The approved capability coverage retains all twelve areas and milestones, all [minimum semantic gameplay actions](../requirements/FUNCTIONAL_REQUIREMENTS.md#gameplay-actions-and-mechanics), eight foundational narrative capabilities, cross-cutting quality obligations and reference experiences. This is planning coverage, not detailed design, implementation verification or evidence of capability achievement.
 
 ## Deferred Considerations and Unresolved Design
 
@@ -346,7 +336,7 @@ Resolve applicable material design dependencies before implementing the affected
 | Engine organization | Concrete modules, classes, composition, extension discovery and collaboration mechanisms. |
 | Gameplay | Action representation, rule evaluation, command vocabulary, parser placement and execution semantics. |
 | State and persistence | Internal representations, mutation, randomness and time mechanisms, differential encoding and saved-game schemas. |
-| Game definitions | Additional gameplay schemas, expressions, further compatibility and migration mechanisms. The foundational structure, identifiers, capability declarations and format compatibility are established by the [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md) under [DEV-00200](https://github.com/ja-sanborn/asterweave/issues/200). |
+| Game definitions | Additional gameplay schemas, expressions, further compatibility and migration mechanisms. The foundational structure, identifiers, capability declarations and format compatibility are established by the [Game Definition Contract](../architecture/contracts/GAME_DEFINITION_CONTRACT.md). |
 | Authoring language | Grammar, keywords, parsing, conversion algorithms, invocation and diagnostics. |
 | Public integration | API signatures, request and response structures, host converter interfaces and storage adapters. |
 | Release preparation | Compiler and minifier evaluation, artifact metadata and compatibility verification. |
@@ -359,17 +349,15 @@ Preserve approved constraints while resolving these subjects. Game definition en
 
 ### Established Boundaries
 
-Preserve the portable engine's zero third-party runtime dependency requirement, declarative model without arbitrary authored executable code, external presentation and platform-service responsibilities, and offline engine operation without mandatory online services. A third-party extension ecosystem is not established. Historical engine compatibility is not required. Preserve canceled permanent CI infrastructure and deferred CodeQL integration. Do not establish speculative release dates, platform commitments or delivery promises.
-
-Approved consolidation: [Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/108#issuecomment-7565543815).
+Preserve the portable engine's zero third-party runtime dependency requirement, declarative model without arbitrary authored executable code, external presentation and platform-service responsibilities, and offline engine operation without mandatory online services. A third-party extension ecosystem is not established. Historical engine compatibility is not required. Apply [Automated Verification](../development/infrastructure/AUTOMATED_VERIFICATION.md) for permanent automated testing and CodeQL. Do not establish speculative release dates, platform commitments or delivery promises.
 
 ## Development Backlog and Handoff
 
-[DOC-00110 — Establish development epics](https://github.com/ja-sanborn/asterweave/issues/110) under [EPIC-00056](https://github.com/ja-sanborn/asterweave/issues/56) establishes the approved development backlog derived from the foundational requirements, architecture, contracts, ADRs and roadmap. The verified backlog comprises eight native Themes, 29 approved development epics, 31 Theme-to-Epic memberships and 36 direct development epic prerequisites, including the two foundation-root prerequisites. [THEME-00128 — Project Foundations](https://github.com/ja-sanborn/asterweave/issues/128) groups [EPIC-00053](https://github.com/ja-sanborn/asterweave/issues/53) and [EPIC-00056](https://github.com/ja-sanborn/asterweave/issues/56); their existing outcomes and relationships remain intact. The seven product development Themes are linked in the [preferred epic sequence](#preferred-epic-sequence).
+The native GitHub backlog is authoritative for approved epic objectives, relationships, status and development evidence. Use the Themes in the preferred sequence to navigate their constituent epics; do not duplicate mutable backlog inventories here.
 
-The [approved epic definitions and relationships](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7573869152), [native creation and verification](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7603223561), [backlog reconciliation](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7603469041) and [accepted Theme governance closure return](https://github.com/ja-sanborn/asterweave/issues/110#issuecomment-7604462840) establish the current planning baseline. Native Theme sub-issues and direct issue dependencies are authoritative; reference them rather than maintain a competing inventory or reproduce approved epic bodies. All 29 product development epics are inactive at this planning baseline. Their acceptance does not authorize activation.
+Initial canonical acceptance, composition, state and lifecycle, Look and Move, public integration and standalone plain JSON recovery are implemented at source level. The integrated authored-game demonstration remains outstanding; these bounded capabilities do not establish CM-01 achievement.
 
-The original roadmap under DOC-00108 was accepted independently of subsequent epic definition, creation, native dependencies and backlog reconciliation. Final roadmap reconciliation acceptance and the verified handoff into subsequent Build planning require the applicable DOC-00110 completion decisions. Once separately authorized, Build defines small independently verifiable stories within the approved epic objectives, resolves applicable detailed design and prerequisites, and implements bounded increments under the governing requirements and contracts. Refer material scope, requirement, architecture or contract changes to Design for approval; preserve the backlog and prior decisions. Story definition, detailed design, activation, implementation and release commitments require their own applicable approvals. Maintain the roadmap as high-level planning direction and reconcile material changes through approved decisions and issue scope.
+Define bounded, independently verifiable work under the governing requirements and contracts, resolve prerequisites and obtain applicable approval. Reconcile material scope, architecture and contract changes through the applicable governance process. Story definition, activation, implementation and release commitments remain distinct authorizations.
 
 ## Related Documentation
 
@@ -385,9 +373,6 @@ The original roadmap under DOC-00108 was accepted independently of subsequent ep
 - [Documentation Standards](../development/DOCUMENTATION_STANDARDS.md)
 - [Programming Language and Runtime Standards](../development/LANGUAGE_RUNTIME_STANDARDS.md)
 - [Development Documentation](../development/README.md)
-- [Original planning direction — Decision 5.3.10](https://github.com/ja-sanborn/asterweave/issues/93#issuecomment-7402412095)
-- [DOC-00108 — Establish development roadmap](https://github.com/ja-sanborn/asterweave/issues/108)
-- [DOC-00110 — Establish development epics](https://github.com/ja-sanborn/asterweave/issues/110)
 
 ## Contributors
 

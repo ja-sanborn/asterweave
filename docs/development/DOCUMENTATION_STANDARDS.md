@@ -24,6 +24,7 @@ This standard governs documentation practices. It does not independently establi
 
 - [Purpose and Scope](#purpose-and-scope)
 - [Documentation Authority and Responsibilities](#documentation-authority-and-responsibilities)
+- [Living Documentation and Development Traceability](#living-documentation-and-development-traceability)
 - [Authority, Precedence and Conflict Resolution](#authority-precedence-and-conflict-resolution)
 - [Documentation Organization and Placement](documentation/ORGANIZATION_AND_METADATA.md#documentation-organization-and-placement)
 - [Documentation Navigation and Directory README Files](documentation/ORGANIZATION_AND_METADATA.md#documentation-navigation-and-directory-readme-files)
@@ -95,6 +96,10 @@ Maintain a single authoritative location for each governing requirement where pr
 
 External specifications and references govern project requirements only to the extent that their applicable provisions have been adopted through approved project decisions or are otherwise binding. Informative external guidance does not independently establish project requirements.
 
+## Living Documentation and Development Traceability
+
+Living documentation establishes current, self-contained requirements, contracts, standards, guidance and enduring decisions. Individual user stories and approval-comment references do not govern its technical content. GitHub issues and pull requests preserve issue-specific approvals, authorization, scope, criteria, progress and evidence; Git history preserves revisions. Development records reference governing documents. Preserve legitimate governance requirements, Theme/Epic navigation, applicable release references, licensing, attribution and historical records without rewriting history. See [Development and Decision References](documentation/REFERENCES_AND_NAVIGATION.md#development-and-decision-references).
+
 ## Authority, Precedence and Conflict Resolution
 
 Apply all applicable approved requirements according to their subject and scope. Do not infer precedence solely from a document's filename, location, directory depth, publication date, revision date, formatting or author.
@@ -139,7 +144,6 @@ Approval of documentation, a requirement or a design does not independently auth
 ## Documentation Navigation and Directory README Files
 
 [Read the authoritative documentation navigation and directory readme files requirements](documentation/ORGANIZATION_AND_METADATA.md#documentation-navigation-and-directory-readme-files).
-
 
 ## Document Naming and Identification
 
@@ -194,16 +198,13 @@ Clearly distinguish illustrative examples, informative explanations, recommendat
 
 [Read the authoritative technical examples and code presentation requirements](documentation/PRESENTATION.md#technical-examples-and-code-presentation).
 
-
 ## Diagrams, Visual Resources and Accessibility
 
 [Read the authoritative diagrams, visual resources and accessibility requirements](documentation/PRESENTATION.md#diagrams-visual-resources-and-accessibility).
 
-
 ## Formatting Conformity and Maintenance
 
 [Read the authoritative formatting conformity and maintenance requirements](documentation/PRESENTATION.md#formatting-conformity-and-maintenance).
-
 
 ## Documentation Audiences and Content Responsibilities
 
@@ -216,21 +217,17 @@ Clearly distinguish illustrative examples, informative explanations, recommendat
 
 [Read the authoritative public-facing documentation requirements](documentation/AUDIENCES_AND_RESPONSIBILITIES.md#public-facing-documentation).
 
-
 ## Human and AI Contributor Documentation
 
 [Read the authoritative human and ai contributor documentation requirements](documentation/AUDIENCES_AND_RESPONSIBILITIES.md#human-and-ai-contributor-documentation).
-
 
 ## Technical Reference and Instructional Documentation
 
 [Read the authoritative technical reference and instructional documentation requirements](documentation/AUDIENCES_AND_RESPONSIBILITIES.md#technical-reference-and-instructional-documentation).
 
-
 ## Audience Navigation and Information Protection
 
 [Read the authoritative audience navigation and information protection requirements](documentation/AUDIENCES_AND_RESPONSIBILITIES.md#audience-navigation-and-information-protection).
-
 
 ## Technical Decision Documentation
 
@@ -268,46 +265,37 @@ Clearly distinguish illustrative examples, informative explanations, recommendat
 
 [Read the authoritative external references and supporting sources requirements](documentation/REFERENCES_AND_NAVIGATION.md#external-references-and-supporting-sources).
 
-
 ## Documentation Navigation and Indexing
 
 [Read the authoritative documentation navigation and indexing requirements](documentation/REFERENCES_AND_NAVIGATION.md#documentation-navigation-and-indexing).
-
 
 ## Reference Maintenance and Verification
 
 [Read the authoritative reference maintenance and verification requirements](documentation/REFERENCES_AND_NAVIGATION.md#reference-maintenance-and-verification).
 
-
 ## Human and AI Documentation Accountability
 
 [Read the authoritative human and ai documentation accountability requirements](documentation/CONTRIBUTOR_ACCOUNTABILITY.md#human-and-ai-documentation-accountability).
-
 
 ## Documentation Accuracy and Generated Material
 
 [Read the authoritative documentation accuracy and generated material requirements](documentation/CONTRIBUTOR_ACCOUNTABILITY.md#documentation-accuracy-and-generated-material).
 
-
 ## Research, Evidence and Verification Accountability
 
 [Read the authoritative research, evidence and verification accountability requirements](documentation/CONTRIBUTOR_ACCOUNTABILITY.md#research-evidence-and-verification-accountability).
-
 
 ## Transparency and Material AI Involvement
 
 [Read the authoritative transparency and material ai involvement requirements](documentation/CONTRIBUTOR_ACCOUNTABILITY.md#transparency-and-material-ai-involvement).
 
-
 ## Documentation Licensing, Provenance and Attribution
 
 [Read the authoritative documentation licensing, provenance and attribution requirements](documentation/CONTRIBUTOR_ACCOUNTABILITY.md#documentation-licensing-provenance-and-attribution).
 
-
 ## Documentation Information Protection and Untrusted Content
 
 [Read the authoritative documentation information protection and untrusted content requirements](documentation/CONTRIBUTOR_ACCOUNTABILITY.md#documentation-information-protection-and-untrusted-content).
-
 
 ## Documentation Review and Approval
 

@@ -125,10 +125,10 @@ Avoid unnecessary branch-name length, redundant terminology and transient inform
 
 Do not encode contributor identity, AI tool identity, development status, issue priority, conversation identity or implementation dates in ordinary working branch names unless an expressly approved specialized requirement establishes otherwise.
 
-Illustrative conforming branch names include:
+Illustrative naming templates (replace NNNNN with the approved five-digit identifier) include:
 
-- `docs/arch-00066`
-- `docs/arch-00066-git-workflow`
+- `docs/doc-NNNNN`
+- `docs/doc-NNNNN-contract-update`
 
 These examples establish the naming structure and do not independently authorize creation of the identified branches.
 

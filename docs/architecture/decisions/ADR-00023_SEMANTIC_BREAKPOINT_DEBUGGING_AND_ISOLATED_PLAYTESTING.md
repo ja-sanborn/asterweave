@@ -4,8 +4,6 @@
 
 **Approval Date:** 2026-12-09
 
-**Approval Reference:** [DOC-00107 Decision 1.1](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561477734); [DOC-00107 Decision 1.5](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7561870761); [DOC-00107 Decision 1.7](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562109982); [ADR allocation](https://github.com/ja-sanborn/asterweave/issues/107#issuecomment-7562138117).
-
 Recorded by AI Agent: ChatGPT/GPT/6.2
 
 ## Context
