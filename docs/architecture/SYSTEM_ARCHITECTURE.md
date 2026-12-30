@@ -386,7 +386,7 @@ Interoperability is governed by shared authoritative semantics and applicable do
 | Compiled artifacts | Preserve applicable gameplay semantics and integration contracts |
 | Execution environments | Satisfy applicable runtime capability requirements |
 
-Identify and handle applicable incompatible information, unsatisfied capabilities and invalid inputs according to governing contracts. The existing compatibility classifications and verification requirements govern support claims; architectural suitability for browser, terminal, desktop, mobile or other environments does not establish official support. Independent integrators verify their chosen environments. No specific platform support matrix, versioning convention, migration mechanism or support commitment is established.
+Identify and handle applicable incompatible information, unsatisfied capabilities and invalid inputs according to governing contracts. The existing compatibility classifications and verification requirements govern support claims; architectural suitability for browser, terminal, desktop, mobile or other environments does not establish official support. Independent integrators verify their chosen environments. Apply the [Versioning Standards](../development/VERSIONING_STANDARDS.md) to independent first-party version domains and the applicable contracts to compatibility declarations. No specific platform support matrix, migration mechanism or support commitment is established.
 
 ## Architectural Constraints and Invariants
 

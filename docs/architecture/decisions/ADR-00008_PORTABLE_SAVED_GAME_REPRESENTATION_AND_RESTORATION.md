@@ -26,6 +26,8 @@ Default omission and compatible baseline reconstruction support portable saves w
 
 Omit unchanged or restored default values, preserve explicit removals and necessary non-reconstructible conditions, reject incompatible or invalid saved data without altering existing authoritative state. Concrete schema, delta encoding, reconstruction, versioning and storage mechanisms remain deferred.
 
+Subsequent approved elaboration: the [Versioning Standards](../../development/VERSIONING_STANDARDS.md) establish a common Semantic Versioning convention with an independent saved-game format version domain. The [Saved-Game Contract](../contracts/SAVED_GAME_CONTRACT.md#compatibility-and-definition-association) retains the deferral of concrete saved-game identifiers, compatibility declarations and their schema representations. This elaborates the versioning context without superseding the original decision.
+
 This decision does not establish implementation, integration, verification, release or subsequent activation.
 
 ## Related Decisions and Documentation

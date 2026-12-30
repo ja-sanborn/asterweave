@@ -166,7 +166,7 @@ Game definitions, saved state and other externally supplied information are not 
 
 The engine shall expose deliberate, documented public interfaces and data contracts. Internal implementations should be free to evolve without unnecessarily disrupting games and applications that depend upon supported contracts.
 
-Supported public interfaces and data contracts allow games, extensions and applications to use engine capabilities without depending unnecessarily on internal implementation details. Compatibility commitments must be defined and supported by evidence; documentation alone does not guarantee indefinite backward compatibility. Detailed interface and data specifications, versioning, deprecation and migration belong to subsequent approved work.
+Supported public interfaces and data contracts allow games, extensions and applications to use engine capabilities without depending unnecessarily on internal implementation details. Compatibility commitments must be defined and supported by evidence; documentation alone does not guarantee indefinite backward compatibility. Apply the [Versioning Standards](../development/VERSIONING_STANDARDS.md) to independent first-party version domains and the applicable contracts to established compatibility declarations. Further interface and data specifications, domain-specific compatibility details, deprecation and migration belong to subsequent approved work.
 
 ## Game Authoring
 

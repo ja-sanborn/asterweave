@@ -165,7 +165,7 @@ For each increment, establish bounded scope, resolve applicable detailed design,
 
 ## Capability Milestones
 
-The twelve capability milestones define intended outcomes, not claims of current achievement. Their identifiers do not establish native milestones, version numbers, fixed delivery phases or release commitments. Principal area and epic mappings are nonexclusive. Milestones may span multiple epics, and a single epic may contribute to multiple milestones. The linked principal epics identify development contributions, not an exhaustive list of prerequisites, additional acceptance criteria, closure gates or evidence of achievement. Apply the existing capability prerequisites and applicable upstream capabilities.
+The twelve capability milestones define intended outcomes, not claims of current achievement. Their identifiers do not establish native milestones, version numbers, fixed delivery phases or release commitments. Principal area and epic mappings are nonexclusive. Milestones may span multiple epics, and a single epic may contribute to multiple milestones. The named principal epic capabilities identify development contributions, not an exhaustive list of prerequisites, additional acceptance criteria, closure gates or evidence of achievement. Apply the existing capability prerequisites and applicable upstream capabilities.
 
 ### Engine and Gameplay
 

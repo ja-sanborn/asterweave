@@ -104,7 +104,7 @@ Differential persistence shall preserve required representation identification, 
 
 ## Compatibility and Definition Association
 
-Compatibility includes saved representation interpretability, applicable definition, required engine capabilities, extension compatibility, preservation of gameplay semantics and applicable execution-environment compatibility. Exact version numbering and identifiers remain deferred. Automated migration is deferred; indefinite backward compatibility, historical engine compatibility and multiple-version maintenance are not required.
+Compatibility includes saved representation interpretability, applicable definition, required engine capabilities, extension compatibility, preservation of gameplay semantics and applicable execution-environment compatibility. Apply the [Versioning Standards](../../development/VERSIONING_STANDARDS.md) to the independent saved-game format version domain. Concrete saved-game format version identifiers, compatibility declarations and their schema representations remain deferred. Automated migration is deferred; indefinite backward compatibility, historical engine compatibility and multiple-version maintenance are not required.
 
 Saved-game representations shall contain or identify sufficient information to determine their applicable authored game definition and compatibility requirements.
 

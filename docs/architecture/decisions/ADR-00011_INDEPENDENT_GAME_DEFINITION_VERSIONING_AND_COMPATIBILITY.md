@@ -26,6 +26,8 @@ Independent responsibilities permit internal refactoring and game evolution whil
 
 Unsupported formats and capabilities are rejected; saved-game compatibility remains separately governed. Concrete identifiers, version numbering, ranges, fingerprints, migration and deprecation mechanisms are deferred.
 
+Subsequent approved elaboration: the [Versioning Standards](../../development/VERSIONING_STANDARDS.md) establish the common Semantic Versioning convention while preserving independent version domains. The [Game Definition Contract](../contracts/GAME_DEFINITION_CONTRACT.md#versioning-and-compatibility) establishes the initial canonical format 1.0 compatibility declaration, independent of the public API, engine release and author-defined game version. Remaining compatibility mechanisms, fingerprints, migration and deprecation retain their applicable deferrals. This elaborates rather than supersedes the original decision.
+
 Acceptance establishes architectural direction, not implementation, verification, integration, release or subsequent story activation.
 
 ## Related Decisions and Documentation
