@@ -125,7 +125,8 @@ These starting points do not limit the governing requirements. Follow all applic
 | [Pull Request Template](.github/pull_request_template.md) | Canonical operational template for authorized development pull requests, contribution review and applicable verification evidence. |
 | [Source Code](src/README.md) | Source code organization and responsibilities. |
 | [Tests](tests/README.md) | Test resource organization and responsibilities. |
-| [Samples](samples/README.md) | Samples, examples and demonstration resources. |
+| [Samples](samples/README.md) | Instructional samples, sample game definitions, illustrative integrations and associated resources. |
+| `demos/` — Approved location | Complete executable demonstration games and associated resources. Directory navigation will be added when the resources are established. |
 | [GitHub Issues](https://github.com/ja-sanborn/asterweave/issues) | Authoritative development backlog, approved issue scope, decisions and verification evidence. |
 | [GitHub Discussions](https://github.com/ja-sanborn/asterweave/discussions) | General community questions, assistance, exploratory ideas and project-related conversations. |
 
