@@ -66,7 +66,8 @@ Apply the following established repository resource placement boundaries.
 |---|---|
 | `src/` | First-party product source code and associated implementation resources. |
 | `tests/` | Test implementations, test-specific data, fixtures, test doubles, utilities and supporting verification resources. |
-| `samples/` | Approved public examples, demonstration games, illustrative integrations and associated demonstration resources. |
+| `samples/` | Approved public instructional examples, sample game definitions, illustrative integrations and associated resources. |
+| `demos/` | Approved complete executable demonstration games and associated resources, including separately approved game-local verification resources. |
 | `docs/` | Authoritative project documentation, requirements, architecture, technical contracts, development standards and general instructional resources. |
 
 Maintain test implementations and test-specific supporting resources in `tests/` unless a separately approved resource placement requirement establishes another location.
@@ -240,19 +241,33 @@ Distinguish resources intended primarily to demonstrate approved capabilities fr
 
 Maintain test-only fixtures and supporting verification resources in the applicable test organization.
 
-Maintain approved public examples and demonstration resources in `samples/`.
+Maintain approved public instructional examples, sample game definitions and illustrative integrations in `samples/`.
+
+Maintain approved complete executable demonstration games and their associated resources in `demos/`.
 
 A public demonstration resource may also serve as an input or subject of applicable verification.
 
 Where an approved sample or demonstration resource provides an appropriate verification subject, tests may reference that resource rather than unnecessarily duplicate it.
 
-Preserve the sample's principal demonstration responsibility and applicable documentation, licensing and maintenance requirements.
+Preserve the sample's or demonstration's principal responsibility and applicable documentation, licensing and maintenance requirements.
 
 Do not make the correctness of essential focused tests unnecessarily dependent on incidental changes to public demonstration content.
 
 Assess whether changes to a shared demonstration resource could invalidate verification assumptions, expected results or previously established evidence.
 
 Use dedicated test fixtures where stable controlled inputs, deliberately invalid content, specialized representations or independent maintenance responsibilities justify separation from demonstration resources.
+
+Maintain the specifically approved Asterweave Museum end-to-end verification implementations and associated test-only resources within the demonstration's own directory, in accordance with [ARCH-00230](https://github.com/ja-sanborn/asterweave/issues/230).
+
+Keep these verification resources separate from playable resources and exclude them from ordinary static serving and publication.
+
+Exercise the actual authored game through documented public engine interfaces using independently established expected outcomes.
+
+Use an explicit, documented execution procedure for the game-local verification resources. Preserve the existing engine test suite, its resource placement and canonical test discovery configuration.
+
+Do not duplicate comprehensive engine regression verification solely because a complete executable demonstration is introduced. Reuse applicable existing verification evidence subject to its established scope, revision, environment and limitations.
+
+Do not interpret the approved Asterweave Museum verification arrangement as a general requirement for automated verification of every demonstration game or as authorization to establish additional verification locations or technologies without applicable approval.
 
 Do not treat the existence of sample content, fixture data or illustrative integrations as evidence of successfully implemented or verified product capabilities.
 
