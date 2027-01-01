@@ -25,7 +25,9 @@ Maintain affected verification resources alongside applicable implementation and
 
 ## Boundaries
 
-Production implementation belongs in `src/`. Public examples and demonstration resources belong in `samples/`.
+Production implementation belongs in `src/`. Public instructional examples belong in `samples/`, and complete executable demonstration games belong in `demos/`.
+
+Maintain the canonical test suite and its supporting verification resources in `tests/`. Maintain separately approved game-local verification resources within their associated demonstration directory in accordance with the [test organization and resource placement requirements](../docs/development/testing/ORGANIZATION_AND_NAMING.md#test-organization-and-resource-placement). Preserve the approved [test discovery boundary](../docs/development/infrastructure/TESTING_FACILITIES.md#discovery-boundary-preservation).
 
 Keep test-only implementations and supporting resources separate from production implementation and distributions.
 
