@@ -40,7 +40,9 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_COND
 
 ## Repository Organization
 
-Consult the applicable directory README before introducing or reorganizing resources: [src/](src/README.md) for first-party implementation, [docs/](docs/README.md) for project documentation, [tests/](tests/README.md) for verification resources, and [samples/](samples/README.md) for examples.
+Consult the applicable directory README before introducing or reorganizing resources: [src/](src/README.md) for first-party implementation, [docs/](docs/README.md) for project documentation, [tests/](tests/README.md) for ordinary verification resources, and [samples/](samples/README.md) for instructional examples. For complete executable demonstration games and associated resources under `demos/`, consult the applicable demonstration directory README once established.
+
+Apply the authoritative [source organization and resource placement requirements](docs/development/coding/ORGANIZATION_AND_NAMING.md#source-organization-and-resource-placement) and [test organization and resource placement requirements](docs/development/testing/ORGANIZATION_AND_NAMING.md#test-organization-and-resource-placement), including applicable separately approved game-local verification arrangements.
 
 Apply [documentation organization and placement](docs/development/documentation/ORGANIZATION_AND_METADATA.md#documentation-organization-and-placement), [navigation and directory README requirements](docs/development/documentation/ORGANIZATION_AND_METADATA.md#documentation-navigation-and-directory-readme-files) and applicable directory responsibilities. Obtain approval for material organizational changes; avoid speculative hierarchies, maintain affected navigation and verify references. Distinguish organization from implementation.
 
