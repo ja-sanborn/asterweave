@@ -2,26 +2,28 @@
 
 ## Purpose
 
-This directory contains samples, examples and demonstration resources illustrating the use of Asterweave and its supported capabilities.
+This directory contains instructional samples and examples illustrating the use of Asterweave and its supported capabilities.
 
 ## Responsibilities
 
-Maintain approved demonstration resources, including:
+Maintain approved instructional and illustrative resources, including:
 
-- Sample game definitions and demonstration games.
+- Sample game definitions.
 - Example integrations.
 - Illustrative source code.
-- Associated demonstration resources and sample-specific instructions.
+- Associated sample resources and sample-specific instructions.
 
 Samples should accurately identify the capabilities they demonstrate and relevant compatibility requirements.
 
-Apply the applicable [Coding Standards](../docs/development/CODE_STYLE.md) to first-party sample source code and supporting implementation resources. Preserve the intended illustrative purpose, meaningful content and applicable specialized representations of demonstration resources.
+Apply the applicable [Coding Standards](../docs/development/CODE_STYLE.md) to first-party sample source code and supporting implementation resources. Preserve the intended illustrative purpose, meaningful content and applicable specialized representations of sample resources.
 
 ## Boundaries
 
 Samples do not independently establish product requirements, technical contracts or verified engine behavior.
 
-Production implementation belongs in `src/`. Test-only fixtures and verification resources belong in `tests/`.
+Production implementation belongs in `src/`. Complete executable demonstration games belong in `demos/` in accordance with the approved [source organization and resource placement requirements](../docs/development/coding/ORGANIZATION_AND_NAMING.md#source-organization-and-resource-placement).
+
+Test-only fixtures and verification resources belong in `tests/` unless a separately approved resource placement requirement establishes another location, in accordance with the applicable [Testing Standards](../docs/development/testing/ORGANIZATION_AND_NAMING.md#test-organization-and-resource-placement).
 
 Preserve applicable licensing and attribution requirements. Do not commit private game content, local saves or generated distributions.
 

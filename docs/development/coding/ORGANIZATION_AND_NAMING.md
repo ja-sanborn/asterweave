@@ -36,9 +36,12 @@ Apply the following resource placement boundaries:
 | Location | Principal responsibility |
 |---|---|
 | `src/` | First-party product source code and associated implementation resources. |
-| `tests/` | Test implementations, test-specific data, fixtures, utilities and supporting verification resources. |
-| `samples/` | Approved illustrative source code, example integrations, demonstration games and associated resources. |
+| `tests/` | Test implementations, test-specific data, fixtures, utilities and supporting verification resources, subject to separately approved placement requirements. |
+| `samples/` | Approved instructional examples, illustrative source code, sample game definitions, example integrations and associated resources. |
+| `demos/` | Approved complete executable demonstration games and associated resources, subject to the approved verification-resource placement requirements. |
 | `docs/` | Project documentation, authoritative standards, requirements, architecture, technical contracts and instructional resources. |
+
+Keep complete executable demonstrations separate from instructional samples and portable engine implementation. Preserve the approved placement and separation of verification resources in the [Testing Standards — Test Organization and Naming](../testing/ORGANIZATION_AND_NAMING.md#test-organization-and-resource-placement).
 
 Maintain application-specific markup, styling, data, configuration and other supporting resources alongside their associated implementations where appropriate.
 

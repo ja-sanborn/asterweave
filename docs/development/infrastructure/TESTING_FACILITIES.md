@@ -257,6 +257,8 @@ Do not automatically discover supporting modules, test fixtures, documentation, 
 
 Evaluate and explicitly approve any necessary specialized resource placement or discovery exception before adoption.
 
+Maintain separately approved game-local verification resources outside ordinary automated test discovery in accordance with the applicable Testing Standards. Do not extend canonical test discovery or supplementary production coverage configuration solely to include such demonstration verification resources.
+
 Verify applicable discovery behavior following material changes to test organization, naming or execution configuration.
 
 ### Test Identification
@@ -284,6 +286,10 @@ Permit appropriately scoped focused execution using explicit test files, approve
 Establish the intended verification scope before relying on focused execution results.
 
 Identify applicable selection arguments, restrictions, relevant dependencies and material omissions.
+
+Execute separately approved game-local automated verification through an explicit, documented procedure using applicable approved native verification facilities.
+
+Distinguish game-local verification execution and evidence from canonical full-suite and supplementary production coverage execution. Successful execution of either verification scope does not independently establish successful execution or satisfaction of the other.
 
 Do not treat focused verification as a substitute for broader verification required by applicable integration, regression, review or completion obligations.
 

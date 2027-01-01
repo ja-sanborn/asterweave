@@ -21,7 +21,9 @@ Follow the applicable [Coding Standards](../docs/development/CODE_STYLE.md) and 
 
 Preserve engine platform independence in accordance with the approved programming language and runtime standards.
 
-Maintain test implementations and test-specific resources in `tests/`, demonstration resources in `samples/`, and project documentation in `docs/`.
+Maintain ordinary test implementations and test-specific resources in `tests/`, instructional samples in `samples/`, complete executable demonstrations in `demos/`, and project documentation in `docs/`, in accordance with the approved [source organization and resource placement requirements](../docs/development/coding/ORGANIZATION_AND_NAMING.md#source-organization-and-resource-placement).
+
+Maintain separately approved game-local verification resources within their associated demonstration directory in accordance with the applicable [Testing Standards](../docs/development/testing/ORGANIZATION_AND_NAMING.md#test-organization-and-resource-placement).
 
 Do not introduce unapproved architectural structures, technologies or dependencies.
 

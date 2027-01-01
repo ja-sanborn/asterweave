@@ -131,7 +131,7 @@ Favor focused sequential development for the single-maintainer, AI-assisted proj
 
 | Theme | Preferred Epic Sequence |
 | --- | --- |
-| [THEME-00129 — Engine Foundations](https://github.com/ja-sanborn/asterweave/issues/129) | core engine execution → canonical game definitions and validation → declarative gameplay rules and state |
+| [THEME-00129 — Engine Foundations](https://github.com/ja-sanborn/asterweave/issues/129) | core engine execution → first executable authored game → documentation and demonstrations website → canonical game definitions and validation → declarative gameplay rules and state |
 | [THEME-00130 — Core Gameplay](https://github.com/ja-sanborn/asterweave/issues/130) | world exploration → possession and containment → interactive objects → narrative and choice-based gameplay → characters and dialogue → game progression and completion → saved games and restoration |
 | [THEME-00131 — Engine Extensibility](https://github.com/ja-sanborn/asterweave/issues/131) | optional engine composition → extension gameplay integration |
 | [THEME-00132 — Scripting Language and Conversion](https://github.com/ja-sanborn/asterweave/issues/132) | declarative world authoring → declarative gameplay authoring → declarative narrative authoring |
@@ -139,7 +139,9 @@ Favor focused sequential development for the single-maintainer, AI-assisted proj
 | [THEME-00134 — Player Applications and Distribution](https://github.com/ja-sanborn/asterweave/issues/134) | first-party player applications → complete game distribution |
 | [THEME-00135 — Asterweave Creator](https://github.com/ja-sanborn/asterweave/issues/135) | Creator project management and script editing → Creator validation and script playtesting → Creator embedded player testing → Creator semantic debugging → Creator Build Tool integration → Creator graphical world designer → Creator graphical gameplay authoring → Creator graphical narrative authoring |
 
-Within each Theme, follow the listed capability order. Complete the JSON-based core before supporting products; establish optional extension capabilities, then standalone scripting-language authoring and conversion before the Build Tool. For game preparation and loading, establish release artifacts (engine release artifacts), reusable encrypted definition preparation and recovery (encrypted game definitions and recovery), standalone Build Tool preparation (the Asterweave Build Tool) and unified loading (unified game definition loading) in that preferred order. Establish first-party player applications and complete distribution, then Creator.
+Within each Theme, follow the listed preferred epic order. Complete the JSON-based core before supporting products; establish optional extension capabilities, then standalone scripting-language authoring and conversion before the Build Tool. For game preparation and loading, establish release artifacts (engine release artifacts), reusable encrypted definition preparation and recovery (encrypted game definitions and recovery), standalone Build Tool preparation (the Asterweave Build Tool) and unified loading (unified game definition loading) in that preferred order. Establish first-party player applications and complete distribution, then Creator.
+
+Following completion of [EPIC-00209 — Demonstrate the first executable authored game](https://github.com/ja-sanborn/asterweave/issues/209), establish [EPIC-00234 — Establish the Asterweave documentation and demonstrations website](https://github.com/ja-sanborn/asterweave/issues/234) before activating subsequent development epics. Read-only planning may proceed earlier. Subsequent epic planning shall account for applicable website alignment responsibilities. Reuse the separately managed shared GitHub Pages infrastructure established through [ARCH-00236](https://github.com/ja-sanborn/asterweave/issues/236), which may proceed independently when separately authorized. Optional publication of the first executable demonstration is not a prerequisite for CM-01 achievement. These arrangements do not establish additional capability milestones or automatic dependency relationships across the development backlog.
 
 Progress from directly authored plain JSON gameplay to encrypted JSON loading and subsequently direct unencrypted script loading. Standalone script conversion precedes the Build Tool, but direct script loading is a later loading capability. Normalize supported representations outside the portable core, which consumes validated canonical JSON-compatible definitions.
 
@@ -173,7 +175,7 @@ The twelve capability milestones define intended outcomes, not claims of current
 
 Primary areas: DA-01, DA-02, DA-03, DA-05, DA-07.
 
-Principal epics: core engine execution.
+Principal epics: [core engine execution](https://github.com/ja-sanborn/asterweave/issues/136) → [first executable authored game](https://github.com/ja-sanborn/asterweave/issues/209).
 
 A small directly authored JSON game executes through the portable core using a compatible host or verification harness. Demonstrate bounded canonical definition validation, independent instance creation, supported interactions, authorized state changes and structured outcomes through the public integration boundary.
 
